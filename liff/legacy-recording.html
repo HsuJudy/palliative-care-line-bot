@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>永恆的道別 - 遺言錄製</title>
+  <link rel="stylesheet" href="css/legacy-recording.css">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loading-content">
+      <div class="loading-icon">🕊️</div>
+      <p>正在載入...</p>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div id="app" class="app-container" style="display: none;">
+    <!-- Theme Selection Screen -->
+    <div id="themeSelection" class="screen active">
+      <div class="screen-header">
+        <h1>🕊️ 永恆的道別</h1>
+        <p class="subtitle">選擇一個主題，開始錄製您的遺言</p>
+      </div>
+      
+      <div class="theme-grid" id="themeGrid">
+        <!-- Themes will be loaded dynamically -->
+      </div>
+    </div>
+
+    <!-- Recording Mode Selection Screen -->
+    <div id="modeSelection" class="screen">
+      <div class="screen-header">
+        <button class="btn-back" onclick="goBackToTheme()">
+          ← 返回
+        </button>
+        <h2 id="selectedThemeName">主題</h2>
+        <p class="subtitle">選擇錄製模式</p>
+      </div>
+      
+      <div class="mode-options">
+        <button class="mode-card" onclick="selectMode('audio')">
+          <div class="mode-icon">🎤</div>
+          <div class="mode-title">錄音</div>
+          <div class="mode-desc">僅錄製聲音</div>
+        </button>
+        <button class="mode-card" onclick="selectMode('video')">
+          <div class="mode-icon">🎥</div>
+          <div class="mode-title">錄影</div>
+          <div class="mode-desc">錄製影像與聲音</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Guide Questions Screen -->
+    <div id="guideScreen" class="screen">
+      <div class="screen-header">
+        <button class="btn-back" onclick="goBackToMode()">
+          ← 返回
+        </button>
+        <h2 id="guideThemeName">引導問題</h2>
+      </div>
+      
+      <div class="guide-content">
+        <div class="guide-intro">
+          <p>以下是一些建議的問題，幫助您思考想說的話：</p>
+        </div>
+        <div class="guide-questions" id="guideQuestions">
+          <!-- Questions will be loaded dynamically -->
+        </div>
+        <button class="btn-primary" onclick="startRecording()">
+          開始錄製
+        </button>
+      </div>
+    </div>
+
+    <!-- Recording Screen -->
+    <div id="recordingScreen" class="screen">
+      <div class="recording-header">
+        <div class="recording-status">
+          <div class="recording-indicator">
+            <span class="pulse-dot"></span>
+            <span>錄製中</span>
+          </div>
+          <div class="recording-timer" id="recordingTimer">00:00</div>
+        </div>
+      </div>
+      
+      <div class="recording-content">
+        <!-- Audio/Video Preview -->
+        <div class="media-preview" id="mediaPreview">
+          <video id="videoPreview" autoplay muted playsinline style="display: none;"></video>
+          <audio id="audioPreview" style="display: none;"></audio>
+          <div class="audio-visualizer" id="audioVisualizer" style="display: none;">
+            <canvas id="audioCanvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Recording Controls -->
+        <div class="recording-controls">
+          <button class="btn-control btn-pause" id="pauseBtn" onclick="pauseRecording()">
+            ⏸️ 暫停
+          </button>
+          <button class="btn-control btn-stop" id="stopBtn" onclick="stopRecording()">
+            ⏹️ 停止
+          </button>
+          <button class="btn-control btn-restart" id="restartBtn" onclick="restartRecording()">
+            🔄 重錄
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Preview Screen -->
+    <div id="previewScreen" class="screen">
+      <div class="screen-header">
+        <h2>預覽錄製內容</h2>
+      </div>
+      
+      <div class="preview-content">
+        <div class="media-preview" id="previewMedia">
+          <video id="previewVideo" controls style="display: none;"></video>
+          <audio id="previewAudio" controls style="display: none;"></audio>
+        </div>
+        
+        <!-- Audio Processing Options (僅在 audio 模式下顯示) -->
+        <div id="audioProcessingOptions" class="processing-options" style="display: none;">
+          <h3>音訊處理選項</h3>
+          <div class="option-item">
+            <label class="switch">
+              <input type="checkbox" id="enableDenoising" checked>
+              <span class="slider"></span>
+            </label>
+            <div class="option-text">
+              <strong>啟用降噪</strong>
+              <p>自動移除背景噪音（建議開啟）</p>
+            </div>
+          </div>
+          
+          <div class="option-item">
+            <label class="switch">
+              <input type="checkbox" id="enableEnhancement" checked>
+              <span class="slider"></span>
+            </label>
+            <div class="option-text">
+              <strong>音質增強</strong>
+              <p>提升語音清晰度與音量標準化</p>
+            </div>
+          </div>
+          
+          <div class="option-item">
+            <label>品質等級</label>
+            <select id="qualityLevel">
+              <option value="low">標準品質（處理速度快）</option>
+              <option value="medium" selected>平衡品質</option>
+              <option value="high">最佳品質（處理時間較長）</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="preview-actions">
+          <button class="btn-secondary" onclick="goBackToRecording()">
+            ← 重新錄製
+          </button>
+          <button class="btn-secondary" onclick="saveDraft()">
+            💾 儲存草稿
+          </button>
+          <button class="btn-primary" onclick="uploadRecording()">
+            ✓ 確認上傳
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Processing Status Screen -->
+    <div id="processingStatusScreen" class="screen">
+      <div class="screen-header">
+        <h2>正在處理音訊</h2>
+      </div>
+      
+      <div class="processing-content">
+        <div class="processing-spinner">🔄</div>
+        <p id="processingMessage">正在降噪與增強音質...</p>
+        <div class="progress-bar">
+          <div id="processingProgress" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <p class="processing-hint">這可能需要一些時間，請稍候...</p>
+      </div>
+    </div>
+
+    <!-- Success Screen -->
+    <div id="successScreen" class="screen">
+      <div class="success-content">
+        <div class="success-icon">✓</div>
+        <h2>錄製完成</h2>
+        <p>您的遺言已成功儲存</p>
+        <button class="btn-primary" onclick="resetApp()">
+          錄製新的遺言
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error Message -->
+  <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+  <!-- LIFF SDK -->
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <!-- Legacy Recording Script -->
+  <script src="js/legacy-recording.js"></script>
+</body>
+</html>
+

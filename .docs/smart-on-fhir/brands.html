@@ -1,0 +1,860 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>User-access Brands and Endpoints - SMART App Launch v2.2.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/hl7.css" rel="stylesheet"/>
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+<link href="assets/css/smart.css" rel="stylesheet"/>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script src="assets/js/prism.js"></script>
+
+    <style type="text/css">h2{--heading-prefix:"8"}
+    h3,h4,h5,h6{--heading-prefix:"8.0"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="hl7-nav">
+          <a id="hl7-logo" no-external="true" href="http://hl7.org">
+            <img height="50" alt="Visit the HL7 website" src="assets/images/hl7-logo-header.png"/>
+          </a>
+        </div>
+        <div id="family-nav">
+          <a id="family-logo" no-external="true" href="http://hl7.org/fhir"><img height="50" alt="Visit the FHIR website" src="assets/images/fhir-logo-www.png"/> </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+
+        <div id="project-nav">
+          <a id="project-logo" no-external="true" href="http://smarthealthit.org"><img height="55" alt="Visit the SMART Health IT website" src="assets/images/smart-logo.png"/> </a>
+        </div>
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">SMART App Launch</span>
+            <br/>
+            <span style="display:inline-block;">2.2.0 - STU 2.2
+
+
+
+  <img alt="International flag" src="assets/images/001.svg" height="16" title="International"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Overview</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Apps
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="app-launch.html">Intro</a>
+      </li>
+      <li>
+        <a href="app-launch.html#register-app-with-ehr">Register App</a>
+      </li>
+      <li>
+        <a href="app-launch.html#launch-app-standalone-launch">Standalone Launch</a>
+      </li>
+      <li>
+        <a href="app-launch.html#launch-app-ehr-launch">EHR Launch</a>
+      </li>
+      <li>
+        <a href="app-launch.html#retrieve-well-knownsmart-configuration">Discovery</a>
+      </li>
+      <li>
+        <a href="app-launch.html#obtain-authorization-code">Request Authorization Code</a>
+      </li>
+      <li>
+        <a href="app-launch.html#obtain-access-token">Request Access Token</a>
+      </li>
+      <li>
+        <a href="app-launch.html#access-fhir-api">Access FHIR API</a>
+      </li>
+      <li>
+        <a href="scopes-and-launch-context.html">Scopes and Launch Context</a>
+      </li>
+      <li>
+        <a href="app-state.html">Persisting App State</a>
+      </li>
+      <li>
+        <a href="task-launch.html">Task Requesting Launch</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Backend Services
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="backend-services.html">Backend Services</a>
+      </li>
+      <li>
+        <a href="token-introspection.html">Token Introspection</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Authentication
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="client-confidential-asymmetric.html">Client Authentication - Asymmetric (public key)</a>
+      </li>
+      <li>
+        <a href="client-confidential-symmetric.html">Client Authentication - Symmetric (shared secret)</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="conformance.html">Conformance</a>
+  </li>
+ <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Brands
+    <span class="badge" style="background: none; border: 1px solid white; font-size: .75em; vertical-align: middle; margin-left: 5px;">New</span>
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="brands.html">User-Access Brands and Endpoints</a>
+      </li>
+      <li>
+        <a href="example-brands.html">User-Access Brand Examples</a>
+      </li>
+    </ul>
+  </li><li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">See also
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="artifacts.html">Artifacts</a>
+      </li>
+      <li>
+        <a href="best-practices.html">Best Practices</a>
+      </li>
+      <li>
+        <a href="examples.html">Examples</a>
+      </li>
+      <li>
+        <a href="references.html">References</a>
+      </li>
+      <li>
+        <a href="http://hl7.org/fhir/smart-app-launch/history.html">History</a>
+      </li>
+    </ul>
+  </li> 
+</ul>
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>User-access Brands and Endpoints</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">This page is part of the Smart App Launch Implementation Guide (v2.2.0: <a no-external="true" href="https://confluence.hl7.org/display/HL7/HL7+Balloting" title="Standard for Trial-Use">STU</a> 2.2) based on <a no-external="true" href="http://hl7.org/fhir/R4">FHIR (HL7® FHIR® Standard) R4</a>. This is the current published version.  For a full list of available versions, see the <a no-external="true" href="http://hl7.org/fhir/smart-app-launch/history.html">Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>User-access Brands and Endpoints</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#introduction" id="markdown-toc-introduction">Introduction</a></li>
+  <li><a href="#brands-and-endpoints" id="markdown-toc-brands-and-endpoints">Brands and Endpoints</a></li>
+  <li><a href="#design-goals" id="markdown-toc-design-goals">Design goals</a></li>
+  <li><a href="#brand-information" id="markdown-toc-brand-information">Brand Information</a></li>
+  <li><a href="#conformance-overview" id="markdown-toc-conformance-overview">Conformance Overview</a></li>
+  <li><a href="#fhir-profiles" id="markdown-toc-fhir-profiles">FHIR Profiles</a></li>
+  <li><a href="#rules-and-best-practices" id="markdown-toc-rules-and-best-practices">Rules And Best Practices</a></li>
+</ul>
+
+</div>
+<h3 id="introduction">Introduction</h3>
+
+<p>The specification defines FHIR profiles for <a href="http://hl7.org/fhir/R4/endpoint.html">Endpoint</a>, <a href="http://hl7.org/fhir/R4/organization.html">Organization</a>, and <a href="http://hl7.org/fhir/R4/bundle.html">Bundle</a> resources that help users connect their apps to health data providers. It outlines the process for data providers to publish FHIR Endpoint and Organization resources, where each Organization includes essential branding information such as the organization’s name, logo, and user access details. Apps present branded Organizations to help users select the right data providers.</p>
+
+<p>By following this specification, EHR systems, healthcare providers, payers, and app developers can ensure a consistent and recognizable user experience when connecting users to health records across various platforms and services.</p>
+
+<p>The <a href="example-brands.html">User-Access Brand Examples</a> illustrate how providers can represent diverse scenarios.</p>
+
+<h3 id="brands-and-endpoints">Brands and Endpoints</h3>
+
+<p>This specification supports a model User Experience (UX) where apps display a collection of cards or tiles, each representing a “User-Access Brand” that users can recognize and connect to. App developers are not expected to follow this model UX precisely; the model exists to keep the design grounded and establish a shared vocabulary.</p>
+
+<p>In this model, a healthcare <strong>provider, payer, or other organization</strong> exposing a user-facing FHIR API can <strong>decide which brands to publish</strong> in association with their FHIR endpoints. Each Brand includes data describing the organization (e.g., organization name and logo that a user would recognize) together with details about their user access portals (e.g., name, logo, and description in terms that users would recognize) as well as the API endpoints associated with these portals.</p>
+
+<p>Using this model, an <strong>app</strong> can:</p>
+
+<ul>
+  <li><strong>Display</strong> the Brands it has collected (e.g., as cards or tiles in a UX).</li>
+  <li>Allow users to <strong>filter or search</strong> Brands based on names, locations, or categories.</li>
+  <li>Allow users to <strong>select</strong> Brands (and more specifically portals) where they have data available.</li>
+  <li>Guide users to <strong>connect</strong> to FHIR endpoints for the selected portals.</li>
+</ul>
+
+<h3 id="design-goals">Design goals</h3>
+<ul>
+  <li>Health Data Providers can publish Brand details (name, logo, etc.) that users will recognize.</li>
+  <li>Brands can be associated with one or more user access portals.</li>
+  <li>Portals can be associated with one or more FHIR endpoints.</li>
+  <li>Apps display Brands to create a “connect to my health records” UX.</li>
+  <li>All details can be published in aggregate (e.g., by EHR vendor, by region, or globally).</li>
+</ul>
+
+<h3 id="brand-information">Brand Information</h3>
+
+<div style="display: flex; align-items: top; background-color: #fff2ff; border-left: 5px solid #ffa0ff; padding: 8px; justify-content: left;">
+  <img src="information-svgrepo-com.svg" width="15" height="15" style="margin-right: 8px; margin-top: .2em;" />
+  
+The overview tables and annotated examples on this page are intended for convenience and clarity. In case of any discrepancies, the formal profiles should be considered the definitive source of truth.
+
+</div>
+
+<h4 id="information-included-in-each-brand">Information Included In Each Brand</h4>
+
+<p>Each Brand includes the following information intended to support an app-based card or tile UX:</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Description</th>
+      <th>Cardinality</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Name</td>
+      <td>Primary name for the organization to display on a card, e.g., “General Hospital”</td>
+      <td>1..1</td>
+    </tr>
+    <tr>
+      <td>User-facing website for this Brand</td>
+      <td>note this is distinct from an access portal, described under “Access Details” below</td>
+      <td>1..1</td>
+    </tr>
+    <tr>
+      <td>Logo</td>
+      <td>to be displayed on a card, and link to logo use terms/agreements</td>
+      <td>0..1</td>
+    </tr>
+    <tr>
+      <td>Aliases</td>
+      <td>e.g., former names like “General Health Associates” for filtering/search</td>
+      <td>0..*</td>
+    </tr>
+    <tr>
+      <td>Identifiers</td>
+      <td>supporting cross-publisher references or links to external data sets such as the NPI Registry.</td>
+      <td>0..*</td>
+    </tr>
+    <tr>
+      <td>Locations</td>
+      <td>Places associated with the Brand (e.g., states, cities, or street addresses)</td>
+      <td>0..*</td>
+    </tr>
+    <tr>
+      <td>Categories</td>
+      <td>clinical, insurance, laboratory, imaging, pharmacy, network, aggregator — for filtering/search</td>
+      <td>0..*</td>
+    </tr>
+    <tr>
+      <td>Portal Details</td>
+      <td>describes a portal this Brand offers to users <strong>See the table below</strong>.</td>
+      <td>0..*</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="portal-details">Portal Details</h4>
+
+<p>The details of the User Access Brand communicated to the user.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Description</th>
+      <th>Cardinality</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Portal name</td>
+      <td>e.g., “Patient Gateway” or “MyChildrens Portal”</td>
+      <td>0..1</td>
+    </tr>
+    <tr>
+      <td>Portal logo</td>
+      <td>to be displayed on a card for Brands that have a portal logo in addition to their brand logo</td>
+      <td>0..1</td>
+    </tr>
+    <tr>
+      <td>Portal URL</td>
+      <td>where users can manage accounts with this provider.</td>
+      <td>0..1</td>
+    </tr>
+    <tr>
+      <td>User-facing description</td>
+      <td>explaining the subset of users eligible to connect, or the data available in a user-friendly language</td>
+      <td>0..1</td>
+    </tr>
+    <tr>
+      <td>API Endpoints</td>
+      <td>FHIR API Endpoints associated with the portal</td>
+      <td>0..*</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="relationships-among-brands-portals-and-endpoints">Relationships Among Brands, Portals, and Endpoints</h4>
+
+<p>Commonly, a single Brand is typically associated with a single Portal that offers a single FHIR Endpoint. But all of the following cases are supported by this conceptual model:</p>
+
+<ul>
+  <li><em>One Brand is associated with one Portal</em>
+    <ul>
+      <li>e.g., a primary care practice with a single EHR providing user access</li>
+    </ul>
+  </li>
+  <li><em>One Brand is associated with multiple Portals</em>
+    <ul>
+      <li>e.g., a hospital may offer more than one patient portal for legacy purposes</li>
+      <li>e.g., a tertiary cancer center may offer one patient portal for adults and another for pediatric patients</li>
+      <li>Because Brand information may be published in multiple places, Organizations include the same <code class="highlighter-rouge">identifier</code> to facilitate matching, merging, and de-duplication. Apps can merge Brands into a single target Brand’s card by displaying the target Brand’s title and logo. Within the Brand’s card, the app displays a distinct “connect” button for each set of Portal Details.</li>
+    </ul>
+  </li>
+  <li><em>One Portal is associated with one Endpoint</em>
+    <ul>
+      <li>e.g., an EHR-based portal that provides access to patient data through a single FHIR R4 endpoint</li>
+    </ul>
+  </li>
+  <li><em>One Portal is associated with multiple FHIR Endpoints</em>
+    <ul>
+      <li>e.g., a national lab’s portal might have one Endpoint for FHIR R4 and another for FHIR R2.</li>
+      <li>e.g., a health system’s portal might have one Endpoint for laboratory results and another for imaging results.</li>
+    </ul>
+  </li>
+  <li><em>Multiple Brands are associated with the same Portal</em>
+    <ul>
+      <li>e.g., a regional health system that patients recognize under distinct brands associated with specific hospitals or clinics – even though all these paths lead to the same portal and FHIR Endpoints.</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="conformance-overview">Conformance Overview</h3>
+
+<div style="display: flex; align-items: top; background-color: #fff2ff; border-left: 5px solid #ffa0ff; padding: 8px; justify-content: left;">
+  <img src="information-svgrepo-com.svg" width="15" height="15" style="margin-right: 8px; margin-top: .2em;" />
+  
+This conformance overview is intended for convenience and clarity. In case of any discrepancies, the formal profiles should be considered the definitive source of truth.
+
+</div>
+
+<ul>
+  <li><strong>Health Data Provider</strong>. Any organization that offers SMART on FHIR access to its users and wishes to appear as a branded entity in user-facing apps. A Health Data Provider works with a Brand Bundle Publisher and SMART on FHIR Server to manage Organization and Endpoint details.
+    <ul>
+      <li>RECOMMENDED to define an Organization identifier where <code class="highlighter-rouge">system</code> is <code class="highlighter-rouge">urn:ietf:rfc:3986</code> and <code class="highlighter-rouge">value</code> is the HTTPS URL for the brand’s primary web presence, omitting any “www.” prefix from the domain and omitting any path component</li>
+    </ul>
+  </li>
+  <li><strong>Brand Bundle Publisher</strong>. Any organization hosting or enabling management of a User Access Brand Bundle.
+    <ul>
+      <li>SHALL publish at least a “primary brand” that references each FHIR endpoint in the Brand Bundle</li>
+      <li>SHOULD support the publication of a more detailed Brand hierarchy</li>
+      <li>SHALL populate <code class="highlighter-rouge">Bundle.timestamp</code> to advertise the timestamp of the last change to the contents</li>
+      <li>SHOULD populate <code class="highlighter-rouge">Bundle.entry.resource.meta.lastUpdated</code> with a more detailed timestamp if the system tracks updates per Resource.</li>
+      <li>SHALL support Cross-Origin Resource Sharing (CORS) for all GET requests to the artifacts described in this guide.</li>
+      <li>SHOULD include a weak <code class="highlighter-rouge">ETag</code> header in all Brand Bundle HTTP responses</li>
+      <li>SHALL allow Health Data Providers to manage all data elements marked “Must-Support” in the “<a href="StructureDefinition-user-access-brand.html">User Access Brand</a>” and “<a href="StructureDefinition-user-access-endpoint.html">User Access Endpoint</a>” profiles
+        <ul>
+          <li>SHALL support customer-supplied Organization identifiers (<code class="highlighter-rouge">system</code> and <code class="highlighter-rouge">value</code>)</li>
+          <li>MAY provide a Data Absent Reason of <code class="highlighter-rouge">asked-declined</code> or <code class="highlighter-rouge">asked-unknown</code> in a Brand Bundle</li>
+          <li>SHALL NOT use Data Absent Reasons other than <code class="highlighter-rouge">asked-declined</code> or <code class="highlighter-rouge">asked-unknown</code> in a Brand Bundle</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li><strong>SMART on FHIR Server</strong>. Any SMART on FHIR server that supports discovery of a User Access Brand Bundle.
+    <ul>
+      <li>SHOULD include <code class="highlighter-rouge">user_access_brand_bundle</code> and <code class="highlighter-rouge">user_access_brand_identifier</code> properties in the SMART configuration JSON response</li>
+      <li>When populating <code class="highlighter-rouge">user_access_brand_bundle</code>
+        <ul>
+          <li>SHOULD link to a Bundle that includes only Brands and Endpoints affiliated with the Health Data Provider responsible for this SMART on FHIR server</li>
+          <li>MAY link to a Bundle with Brands or Endpoints for additional Health Data Providers</li>
+          <li>SHALL populate <code class="highlighter-rouge">user_access_brand_identifier</code> in SMART configuration JSON response if the <code class="highlighter-rouge">user_access_brand_bundle</code> refers to a Bundle with multiple Brands.</li>
+        </ul>
+      </li>
+      <li>When populating <code class="highlighter-rouge">user_access_brand_identifier</code>
+        <ul>
+          <li>SHALL include a <code class="highlighter-rouge">value</code></li>
+          <li>SHOULD include a <code class="highlighter-rouge">system</code></li>
+          <li>SHALL ensure this identifier matches exactly one <code class="highlighter-rouge">Organization.identifier</code> in the referenced Brand Bundle</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li><strong>App</strong>. Any SMART on FHIR app that leverages a User Access Brand Bundle.
+    <ul>
+      <li>SHOULD provide an <code class="highlighter-rouge">If-None-Match</code> header in all Brand Bundle requests to avoid re-fetching data that have not changed</li>
+      <li>SHOULD cache Brand Bundle responses by ETag</li>
+      <li>SHALL select FHIR resources linked from the <code class="highlighter-rouge">.well-known/smart-configuration</code> if they differ from the resources in a vendor-consolidated Brand Bundle</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="fhir-profiles">FHIR Profiles</h3>
+
+<p>An app assembles its collection of Brands (typically as an offline, configuration-time process) by gathering FHIR <code class="highlighter-rouge">UserAccessEndpoint</code> (Endpoints) and <code class="highlighter-rouge">UserAccessBrand</code> (Organizations) resources from:</p>
+
+<ul>
+  <li>Vendor-consolidated Brand Bundles that are openly published (e.g., in the context of a national EHR Certification program)</li>
+  <li>Brand Bundles linked from <code class="highlighter-rouge">.well-known/smart-configuration</code> for known endpoints</li>
+</ul>
+
+<p>For fine-grained organizational management, apps SHALL select the FHIR resources linked from <code class="highlighter-rouge">.well-known/smart-configuration</code> if they differ from the resources in a vendor-consolidated Brand Bundle.</p>
+
+<h4 id="brand-profile-organization">Brand Profile (Organization)</h4>
+
+<p>See <a href="StructureDefinition-user-access-brand.html">Formal Profile</a>.</p>
+
+<p>This annotated example illustrates how a Brand is represented as a FHIR Organization.</p>
+
+<div class="language-js highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="c1">// A Brand is represented as a FHIR Organization</span>
+  <span class="dl">"</span><span class="s2">resourceType</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">Organization</span><span class="dl">"</span><span class="p">,</span>
+  <span class="dl">"</span><span class="s2">id</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">good-health</span><span class="dl">"</span><span class="p">,</span>
+  <span class="c1">// The primary name by which users recognize this brand</span>
+  <span class="dl">"</span><span class="s2">name</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">Good Health</span><span class="dl">"</span><span class="p">,</span>
+  <span class="c1">// Additional names or former names that users may recognize</span>
+  <span class="dl">"</span><span class="s2">alias</span><span class="dl">"</span> <span class="p">:</span> <span class="p">[</span><span class="dl">"</span><span class="s2">Goodie Bag Health</span><span class="dl">"</span><span class="p">],</span>
+  <span class="c1">// Any valid status is allowed, but publishers should consider filtering </span>
+  <span class="c1">// their published list to only include active brands.</span>
+  <span class="dl">"</span><span class="s2">active</span><span class="dl">"</span> <span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+  <span class="c1">// This guide provides a vocabulary for loosely categorizing the type of</span>
+  <span class="c1">// data available at user access API endpoints. Multiple categories</span>
+  <span class="c1">// can be included here.</span>
+  <span class="dl">"</span><span class="s2">type</span><span class="dl">"</span> <span class="p">:</span> <span class="p">[{</span>
+    <span class="dl">"</span><span class="s2">coding</span><span class="dl">"</span> <span class="p">:</span> <span class="p">[{</span>
+      <span class="dl">"</span><span class="s2">system</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">http://terminology.hl7.org/CodeSystem/organization-type</span><span class="dl">"</span><span class="p">,</span>
+      <span class="dl">"</span><span class="s2">code</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">prov</span><span class="dl">"</span><span class="p">,</span>
+      <span class="dl">"</span><span class="s2">display</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">Healthcare Provider</span><span class="dl">"</span>
+    <span class="p">}]</span>
+  <span class="p">}],</span>
+  <span class="dl">"</span><span class="s2">extension</span><span class="dl">"</span> <span class="p">:</span> <span class="p">[{</span>
+    <span class="c1">// (0..1) `organization-brand` extension conveys branding details that</span>
+    <span class="c1">// are not part of FHIR's core data model</span>
+    <span class="dl">"</span><span class="s2">url</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">http://hl7.org/fhir/StructureDefinition/organization-brand</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">extension</span><span class="dl">"</span> <span class="p">:</span> <span class="p">[{</span>
+      <span class="c1">// (0..*) Link to the logo (uses `https:` or  `data:` schme for inline)</span>
+      <span class="c1">// * optimized for display as a 1 in / 2.54 cm square</span>
+      <span class="c1">// * formatted as SVG or 1024x1024 pixel PNG with transparent background</span>
+      <span class="c1">// * legible at small sizes</span>
+      <span class="dl">"</span><span class="s2">url</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">brandLogo</span><span class="dl">"</span><span class="p">,</span>
+      <span class="dl">"</span><span class="s2">valueUrl</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">https://goodhealth.example.org/images/logo.svg</span><span class="dl">"</span>
+    <span class="p">},{</span>
+      <span class="c1">// (0..*) Link to the license agreement for the logo, if applicable.</span>
+      <span class="c1">// Developers must review and agree to the linked logo license terms</span>
+      <span class="c1">// prior to using the logo in their applications.</span>
+      <span class="dl">"</span><span class="s2">url</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">brandLogoLicense</span><span class="dl">"</span><span class="p">,</span>
+      <span class="dl">"</span><span class="s2">valueUrl</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">https://goodhealth.example.org/license.html</span><span class="dl">"</span>
+    <span class="p">},</span> <span class="p">{</span>
+      <span class="c1">// (0..*) Link to a Brand Bundle where additional information about</span>
+      <span class="c1">// this Brand may be available.</span>
+      <span class="dl">"</span><span class="s2">url</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">brandBundle</span><span class="dl">"</span><span class="p">,</span>
+      <span class="dl">"</span><span class="s2">valueUrl</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">https://goodhealth.example.org/branding.json</span><span class="dl">"</span>
+    <span class="p">}]</span>
+  <span class="p">},</span>
+  <span class="p">{</span>
+    <span class="c1">// (0..*) `organization-portal` extension conveys details about a</span>
+    <span class="c1">// portal associated with this brand. This extension repeats when</span>
+    <span class="c1">// more than one portal is associated with this brand.</span>
+    <span class="dl">"</span><span class="s2">url</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">http://hl7.org/fhir/StructureDefinition/organization-portal</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">extension</span><span class="dl">"</span> <span class="p">:</span> <span class="p">[{</span>
+      <span class="c1">// (0..1) Name of the portal as shown to users</span>
+      <span class="dl">"</span><span class="s2">url</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">portalName</span><span class="dl">"</span><span class="p">,</span>
+      <span class="dl">"</span><span class="s2">valueString</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">GoodHealthCentral</span><span class="dl">"</span>
+    <span class="p">},</span>
+    <span class="p">{</span>
+      <span class="c1">// (0..1) Describes the portal and its intended audience. May be used to help</span>
+      <span class="c1">// users select the right portal if multiple options are available.</span>
+      <span class="dl">"</span><span class="s2">url</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">portalDescription</span><span class="dl">"</span><span class="p">,</span>
+      <span class="dl">"</span><span class="s2">valueMarkdown</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">GoodHealthCentral is available for our primary care patients.</span><span class="dl">"</span>
+    <span class="p">},</span>
+    <span class="p">{</span>
+      <span class="c1">// (0..1) Link to the portal website.</span>
+      <span class="dl">"</span><span class="s2">url</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">portalUrl</span><span class="dl">"</span><span class="p">,</span>
+      <span class="dl">"</span><span class="s2">valueUrl</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">https://goodhealthcentral.example.org</span><span class="dl">"</span>
+    <span class="p">},</span>
+    <span class="p">{</span>
+      <span class="c1">// (0..1) Logo for the portal (see descriptions for brandLogo above)</span>
+      <span class="dl">"</span><span class="s2">url</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">portalLogo</span><span class="dl">"</span><span class="p">,</span>
+      <span class="dl">"</span><span class="s2">valueUrl</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">https://goodhealthcentral.example.org/logo.png</span><span class="dl">"</span>
+    <span class="p">},{</span>
+      <span class="c1">// (0..1) License for the portal logo (see description for brandLogoLicense above)</span>
+      <span class="dl">"</span><span class="s2">url</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">portalLogoLicense</span><span class="dl">"</span><span class="p">,</span>
+      <span class="dl">"</span><span class="s2">valueUrl</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">https://goodhealthcentral.example.org/logo-license.html</span><span class="dl">"</span>
+    <span class="p">},</span>
+    <span class="p">{</span>
+      <span class="c1">// (0..*) Endpoint associated with this portal. This extension repeat</span>
+      <span class="c1">// when more than one endpoint is associated with this portal.</span>
+      <span class="c1">// (The `reference` is to an Endpoint that appears in the same</span>
+      <span class="c1">// Brand Bundle as this Organization) </span>
+      <span class="dl">"</span><span class="s2">url</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">portalEndpoint</span><span class="dl">"</span><span class="p">,</span>
+      <span class="dl">"</span><span class="s2">valueReference</span><span class="dl">"</span> <span class="p">:</span> <span class="p">{</span>
+        <span class="dl">"</span><span class="s2">reference</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">Endpoint/goodhealth-r4</span><span class="dl">"</span>
+      <span class="p">}</span>
+    <span class="p">},{</span>
+      <span class="dl">"</span><span class="s2">url</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">portalEndpoint</span><span class="dl">"</span><span class="p">,</span>
+      <span class="dl">"</span><span class="s2">valueReference</span><span class="dl">"</span> <span class="p">:</span> <span class="p">{</span>
+        <span class="dl">"</span><span class="s2">reference</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">Endpoint/goodhealth-r2</span><span class="dl">"</span>
+      <span class="p">}</span>
+    <span class="p">}]</span>
+  <span class="p">}],</span>
+  <span class="c1">// Apps can use a Brand’s Organization.identifier to merge content published</span>
+  <span class="c1">// in multiple sources. To facilitate robust matching, EHRs SHALL support</span>
+  <span class="c1">// customer-supplied identifiers (system and value). It is RECOMMENDED that</span>
+  <span class="c1">// each Brand include an identifier where system is `urn:ietf:rfc: 3986` </span>
+  <span class="c1">// (meaning the identifier is a URL) and value is the HTTPS URL for the</span>
+  <span class="c1">// Brand’s primary web presence, omitting any "www." prefix and any path.</span>
+  <span class="c1">// Of course, additional Identifiers may be included as well.</span>
+  <span class="dl">"</span><span class="s2">identifier</span><span class="dl">"</span> <span class="p">:</span> <span class="p">[{</span>
+    <span class="dl">"</span><span class="s2">system</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">urn:ietf:rfc:3986</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">value</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">https://examplelabs.org</span><span class="dl">"</span>
+  <span class="p">}],</span>
+  <span class="c1">// telecom with value conveying the primary public website for the Brand.</span>
+  <span class="c1">// Note this is distinct from the user access portal website.</span>
+  <span class="dl">"</span><span class="s2">telecom</span><span class="dl">"</span> <span class="p">:</span> <span class="p">[{</span>
+    <span class="dl">"</span><span class="s2">system</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">url</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">value</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">https://brand.example.com</span><span class="dl">"</span>
+  <span class="p">}],</span>
+  <span class="c1">// Locations (e.g., zip codes and/or street addresses) associated with the Brand.</span>
+  <span class="c1">// The following combinations are allowed, and as a best practice to ensure</span>
+  <span class="c1">// consistent worldwide adoption, the Address.country data element SHOULD be</span>
+  <span class="c1">// populated inside any of these with an ISO 3166-1 alpha-2 country code.</span>
+<span class="p">:</span>
+  <span class="c1">// * State</span>
+  <span class="c1">// * City, state</span>
+  <span class="c1">// * City, state, zip code</span>
+  <span class="c1">// * Street address, city, state, zip code</span>
+  <span class="c1">// * Zip code alone</span>
+  <span class="dl">"</span><span class="s2">address</span><span class="dl">"</span> <span class="p">:</span> <span class="p">[{</span>
+    <span class="dl">"</span><span class="s2">city</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">Boston</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">state</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">MA</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">postalCode</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">02111</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">country</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">US</span><span class="dl">"</span>
+  <span class="p">},</span> <span class="p">{</span>
+    <span class="dl">"</span><span class="s2">postalCode</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">02139</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">country</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">US</span><span class="dl">"</span>
+  <span class="p">}],</span>
+  <span class="c1">// These endpoints are already listed above in association with their portal.</span>
+  <span class="c1">// They are repeated here as a convenience for clients that do not know how</span>
+  <span class="c1">// to interpret User Access Brands.</span>
+  <span class="dl">"</span><span class="s2">endpoint</span><span class="dl">"</span><span class="p">:</span> <span class="p">[{</span>
+    <span class="dl">"</span><span class="s2">reference</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">Endpoint/goodhealth-r2</span><span class="dl">"</span>
+  <span class="p">},</span> <span class="p">{</span>
+    <span class="dl">"</span><span class="s2">reference</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">Endpoint/goodhealth-r4</span><span class="dl">"</span>
+  <span class="p">}]</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h4 id="endpoint-profile">Endpoint Profile</h4>
+
+<p>See <a href="StructureDefinition-user-access-endpoint.html">Formal Profile</a>.</p>
+
+<p>This annotated example illustrates how an Endpoint is represented.</p>
+
+<div class="language-js highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="dl">"</span><span class="s2">resourceType</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">Endpoint</span><span class="dl">"</span><span class="p">,</span>
+  <span class="dl">"</span><span class="s2">id</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">goodhealth-r4</span><span class="dl">"</span><span class="p">,</span>
+  <span class="c1">// FHIR Base URL for the User Access Endpoint</span>
+  <span class="dl">"</span><span class="s2">address</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">https://fhir.goodhealth.example.org/r4</span><span class="dl">"</span><span class="p">,</span>
+  <span class="c1">// Any valid status is allowed, but publishers should consider filtering </span>
+  <span class="c1">// their published list to only include active endpoints.</span>
+  <span class="dl">"</span><span class="s2">status</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">active</span><span class="dl">"</span><span class="p">,</span>
+  <span class="c1">// Name for the User Access Endpoint. This value may contain</span>
+  <span class="c1">// technical details like FHIR API Version designations, so apps should prefer</span>
+  <span class="c1">// displaying the `Organization.name` from an associated UserAccessBrand, </span>
+  <span class="c1">// rather than displaying this value to users.</span>
+  <span class="dl">"</span><span class="s2">name</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">FHIR R4 Endpoint for GoodHealth</span><span class="dl">"</span><span class="p">,</span>
+  <span class="c1">// Fixed value indicating FHIR API Endpoint</span>
+  <span class="dl">"</span><span class="s2">connectionType</span><span class="dl">"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="dl">"</span><span class="s2">code</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">hl7-fhir-rest</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">system</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">http://terminology.hl7.org/CodeSystem/endpoint-connection-type</span><span class="dl">"</span>
+  <span class="p">},</span>
+  <span class="dl">"</span><span class="s2">extension</span><span class="dl">"</span><span class="p">:</span> <span class="p">[</span>
+    <span class="p">{</span>
+      <span class="c1">// (1..*) The User Access Endpoint's FHIR Version. This Extension</span>
+      <span class="c1">// is a denormalization to help clients focus on supported endpoints.</span>
+      <span class="dl">"</span><span class="s2">url</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">http://hl7.org/fhir/StructureDefinition/endpoint-fhir-version</span><span class="dl">"</span><span class="p">,</span>
+      <span class="dl">"</span><span class="s2">valueCode</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">4.0.1</span><span class="dl">"</span>
+    <span class="p">}</span>
+  <span class="p">],</span>
+  <span class="c1">// Contact information for the endpoint. This will include at least one</span>
+  <span class="c1">// URL for a website where developers can configure access to this endpoint.</span>
+  <span class="dl">"</span><span class="s2">contact</span><span class="dl">"</span><span class="p">:</span> <span class="p">[</span>
+    <span class="p">{</span>
+      <span class="dl">"</span><span class="s2">system</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">url</span><span class="dl">"</span><span class="p">,</span>
+      <span class="dl">"</span><span class="s2">value</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">https://dev-portal.goodhealth.example.org</span><span class="dl">"</span>
+    <span class="p">}</span>
+  <span class="p">],</span>
+  <span class="c1">// Some `payloadType` is required by FHIR R4. It can be populated with a </span>
+  <span class="c1">// placeholder value like the one shown here.</span>
+  <span class="dl">"</span><span class="s2">payloadType</span><span class="dl">"</span> <span class="p">:</span> <span class="p">[</span>
+    <span class="p">{</span>
+      <span class="dl">"</span><span class="s2">coding</span><span class="dl">"</span> <span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span>
+          <span class="dl">"</span><span class="s2">system</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">http://terminology.hl7.org/CodeSystem/endpoint-payload-type</span><span class="dl">"</span><span class="p">,</span>
+          <span class="dl">"</span><span class="s2">code</span><span class="dl">"</span> <span class="p">:</span> <span class="dl">"</span><span class="s2">none</span><span class="dl">"</span>
+        <span class="p">}</span>
+      <span class="p">]</span>
+    <span class="p">}</span>
+  <span class="p">]</span>
+<span class="p">}</span>
+
+</code></pre></div></div>
+
+<h4 id="brand-bundle-profile">Brand Bundle Profile</h4>
+
+<p>JSON FHIR Bundle (type: <code class="highlighter-rouge">collection</code>) of Organizations and Endpoints that is hosted at a stable, publicly available, publicly disclosed location.</p>
+
+<p>For background and context, see <strong><a href="brands.html#brand-bundle-profile">User Access Brands Overview</a></strong>.</p>
+
+<p>Bundle Entries include:</p>
+<ul>
+  <li><a href="StructureDefinition-user-access-endpoint.html">User Access Endpoint Profile</a> resources.</li>
+  <li><a href="StructureDefinition-user-access-brand.html">User Access Brand (Organization)</a> resources. Vendors SHALL publish at least a “primary brand” for each endpoint and SHOULD support the publication of a more detailed Brand hierarchy.</li>
+</ul>
+
+<p>Brand Bundles SHALL populate <code class="highlighter-rouge">Bundle.timestamp</code> to advertise the timestamp of the last change to the contents. In addition, Brand Bundles SHOULD populate <code class="highlighter-rouge">Bundle.entry.resource.meta.lastUpdated</code> with a more detailed timestamp if the system tracks updates per Resource.</p>
+
+<div class="language-js highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="dl">"</span><span class="s2">resourceType</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">Bundle</span><span class="dl">"</span><span class="p">,</span>
+  <span class="dl">"</span><span class="s2">id</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">example</span><span class="dl">"</span><span class="p">,</span>
+  <span class="c1">// Brand Bundles are always published as "collection"</span>
+  <span class="dl">"</span><span class="s2">type</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">collection</span><span class="dl">"</span><span class="p">,</span>
+  <span class="c1">// Brand Bundles always include a timestamp that apps can use to recognize</span>
+  <span class="c1">// if contents have changed since the last time they fetched the bundle.</span>
+  <span class="dl">"</span><span class="s2">timestamp</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">2023-09-05T20:00:43.241070-07:00</span><span class="dl">"</span><span class="p">,</span>
+  <span class="dl">"</span><span class="s2">entry</span><span class="dl">"</span><span class="p">:</span> <span class="p">[</span> <span class="cm">/* Organizations and Endpoints here */</span> <span class="p">]</span>
+<span class="p">}</span> 
+</code></pre></div></div>
+
+<p><a href="StructureDefinition-user-access-brands-bundle.html">Formal Profile</a></p>
+
+<h5 id="brand-bundle-examples">Brand Bundle Examples</h5>
+
+<p>Brands and Endpoints are compiled together and published in a Brand Bundle.</p>
+
+<p>The <a href="example-brands.html">User-Access Brand Examples</a> illustrate how providers can represent diverse scenarios including:</p>
+
+<ul>
+  <li>National laboratory with many locations</li>
+  <li>Regional health system with independently branded affiliated practices that share a patient portal</li>
+  <li>Cancer center affiliated with one portal for adult patients and another portal for pediatric patients</li>
+  <li>Clinical organization that has recently merged and still uses distinct brands</li>
+</ul>
+
+<h3 id="rules-and-best-practices">Rules And Best Practices</h3>
+
+<h4 id="consistent-identifiers-for-organizations">Consistent Identifiers for Organizations</h4>
+
+<p>Apps can use a Brand’s <code class="highlighter-rouge">Organization.identifier</code> element to merge content published in multiple sources. To facilitate robust matching, EHRs SHALL support customer-supplied identifiers (<code class="highlighter-rouge">system</code> and <code class="highlighter-rouge">value</code>). It is RECOMMENDED that each Brand include an identifier where <code class="highlighter-rouge">system</code> is <code class="highlighter-rouge">urn:ietf:rfc: 3986</code> (meaning the identifier is a URL) and <code class="highlighter-rouge">value</code> is the HTTPS URL for the Brand’s primary web presence, omitting any “www.” prefix from the domain and omitting any path component. For example, since the main web presence of Boston Children’s Hospital is https://www.childrenshospital.org/, a recommended identifier would be</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{"system": "urn:ietf:rfc:3986", "value": "https://childrenshospital.org"}
+</code></pre></div></div>
+
+<h4 id="managing-cross-origin-resource-sharing-cors-for-fhir-resources">Managing Cross Origin Resource Sharing (CORS) For FHIR Resources</h4>
+
+<p>Publishers SHALL support <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Origin">Cross-Origin Resource Sharing (CORS)</a> for all GET requests to the artifacts described in this guide.</p>
+
+<h4 id="caching-brand-bundles">Caching Brand Bundles</h4>
+
+<p>Publishers SHOULD include a weak <code class="highlighter-rouge">ETag</code> header in all HTTP responses. Clients SHOULD cache responses by ETag and SHOULD provide an <code class="highlighter-rouge">If-None-Match</code> header in all requests to avoid re-fetching data that have not changed. See <a href="https://www.hl7.org/fhir/http.html#cread">https://www.hl7.org/fhir/http.html#cread</a> for background.</p>
+
+<h4 id="metadata-in-well-knownsmart-configuration">Metadata in <code class="highlighter-rouge">.well-known/smart-configuration</code></h4>
+
+<p>To ensure that SMART apps can discover Brand information directly from a FHIR endpoint’s base URL, FHIR servers supporting this IG SHOULD include the following properties in the SMART configuration JSON response:</p>
+
+<ul>
+  <li><code class="highlighter-rouge">user_access_brand_bundle</code> URL of a Brand Bundle. The Bundle entries include any Brand and “peer endpoints” associated with this FHIR endpoint.</li>
+  <li><code class="highlighter-rouge">user_access_brand_identifier</code>: FHIR Identifier for this server’s primary Brand within the Bundle. Publishers SHALL populate this property if the referenced Brand Bundle includes more than one Brand. When present, this identifier SHALL consist of a <code class="highlighter-rouge">value</code> and SHOULD have a <code class="highlighter-rouge">system</code>.</li>
+</ul>
+
+<p>The Brand Bundle SHALL include exactly one Brand with an <code class="highlighter-rouge">Organization.identifier</code> that matches the primary Brand identifier from SMART configuration JSON.</p>
+
+<p>The Brand Bundle SHOULD include only the Brands and Endpoints associated with the SMART on FHIR server that links to the Bundle. However, the Brand Bundle MAY have additional Brands or Endpoints (e.g., supporting a publication pattern where endpoints from a given vendor might point to a comprehensive, centralized vendor-managed list).</p>
+
+<p>Note that the presence of an Endpoint in the Brand Bundle does not provide an implicit authorization to access the Endpoint. Clients that require access to the data provided by the FHIR Endpoints in the Brand Bundle can use SMART Configuration metadata to determine authorization requirements.</p>
+
+<h5 id="example-well-knownsmart-configuration">Example <code class="highlighter-rouge">.well-known/smart-configuration</code></h5>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="c1">// details at http://hl7.org/fhir/smart-app-launch/conformance.html</span>
+  <span class="dl">"</span><span class="s2">user_access_brand_bundle</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">https://example.org/brands.json</span><span class="dl">"</span><span class="p">,</span>
+  <span class="dl">"</span><span class="s2">user_access_brand_identifier</span><span class="dl">"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="dl">"</span><span class="s2">system</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">urn:ietf:rfc:3986</span><span class="dl">"</span><span class="p">,</span>
+    <span class="dl">"</span><span class="s2">value</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">https://example.org</span><span class="dl">"</span>
+  <span class="p">},</span>
+  <span class="c1">// ...</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Dereferencing the <code class="highlighter-rouge">user_access_brand_bundle</code> URL above would return a Brand Bundle.</p>
+
+<h4 id="must-support-definition-ms-and-data-absent-reasons">Must-Support Definition (<code class="highlighter-rouge">MS</code>) and Data Absent Reasons</h4>
+
+<p>User Access Brand profile elements labeled as “must support” mean publishers must provide a way for Brands to populate the value. For example, marking a Brand’s “address” as <code class="highlighter-rouge">0..* MS</code> means that a publisher needs to give Brands a way to supply multiple addresses, even if some choose not to provide any.</p>
+
+<p>An EHR that publishes a Brand Bundle may not have some required data elements (Brand Website, Portal Website, Portal Name). If the EHR has asked, but a Brand administrator has not supplied a value, the EHR MAY provide a <a href="http://hl7.org/fhir/StructureDefinition/data-absent-reason">Data Absent Reason</a> of <code class="highlighter-rouge">asked-declined</code> or <code class="highlighter-rouge">asked-unknown</code>. The EHR SHALL NOT use other Data Absent Reasons.</p>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2020+ <a style="color:var(--footer-hyperlink-text-color)" href="http://www.hl7.org/Special/committees/fiwg">HL7 International / FHIR Infrastructure</a> and <a style="color:var(--footer-hyperlink-text-color)" href="https://smarthealthit.org">Boston Children's Hospital</a>.  Package hl7.fhir.uv.smart-app-launch#2.2.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Tue, Apr 30, 2024 19:24+0000">2024-04-30</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="qa.html">QA Report</a>
+                 
+                
+                 | <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir/smart-app-launch/history.html">Version History</a> |
+                 <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <!--<a style="color: #81BEF7" href="todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+  
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>

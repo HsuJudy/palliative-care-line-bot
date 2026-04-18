@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>連接醫療資料 - 安寧照護</title>
+  <!-- Pico CSS Framework -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <link rel="stylesheet" href="css/fhir-auth.css">
+</head>
+<body>
+  <main class="container">
+    <!-- Progress Indicator -->
+    <div class="progress-container">
+      <div class="progress-steps">
+        <div class="step" data-step="1">
+          <div class="step-number">1</div>
+          <div class="step-label">說明</div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step" data-step="2">
+          <div class="step-number">2</div>
+          <div class="step-label">授權</div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step" data-step="3">
+          <div class="step-number">3</div>
+          <div class="step-label">完成</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 1: Authorization Explanation -->
+    <section id="step1" class="step-content active">
+      <div class="content-card">
+        <div class="icon">🤍</div>
+        <h1>連接您的醫療資料</h1>
+        <p class="subtitle">為了提供更精準的醫療建議，我們需要安全地連接您的醫療資料</p>
+        
+        <div class="info-box">
+          <h3>為什麼需要授權？</h3>
+          <ul>
+            <li>查看您的醫療記錄，提供個人化建議</li>
+            <li>追蹤健康狀況變化，及時提醒</li>
+            <li>整合多項資料，生成完整報告</li>
+          </ul>
+        </div>
+
+        <div class="security-box">
+          <h3>🔒 資料安全保證</h3>
+          <ul>
+            <li>您的資料將受到嚴格保護</li>
+            <li>僅用於提供醫療建議，不會外洩</li>
+            <li>符合台灣個人資料保護法 (PDPA)</li>
+            <li>採用業界標準加密傳輸</li>
+          </ul>
+        </div>
+
+        <div class="button-group">
+          <button id="nextBtn" class="btn-primary">下一步</button>
+          <button id="cancelBtn" class="btn-secondary">取消</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Authorization Execution -->
+    <section id="step2" class="step-content">
+      <div class="content-card">
+        <div class="icon">🔐</div>
+        <h1>正在連接醫療資訊系統</h1>
+        <p class="subtitle">請稍候，我們正在安全地連接您的醫療資料...</p>
+        
+        <div id="loadingIndicator" class="loading-container">
+          <div class="spinner"></div>
+          <p>正在連接中...</p>
+        </div>
+
+        <div id="errorContainer" class="error-container" style="display: none;">
+          <div class="error-icon">⚠️</div>
+          <h3>連接失敗</h3>
+          <p id="errorMessage" class="error-message"></p>
+          <div id="errorSolution" class="error-solution"></div>
+          <button id="retryBtn" class="btn-primary">重試</button>
+        </div>
+
+        <div class="button-group">
+          <button id="backBtn" class="btn-secondary">返回</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Completion -->
+    <section id="step3" class="step-content">
+      <div class="content-card">
+        <div class="icon success">✅</div>
+        <h1>授權成功！</h1>
+        <p class="subtitle">您的醫療資料已安全連接</p>
+        
+        <div class="success-box">
+          <p>現在您可以：</p>
+          <ul>
+            <li>查看醫療記錄和診斷資料</li>
+            <li>接收個人化的醫療建議</li>
+            <li>使用週報生成功能</li>
+            <li>獲得即時的健康提醒</li>
+          </ul>
+        </div>
+
+        <div class="button-group">
+          <button id="completeBtn" class="btn-primary">完成</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LIFF SDK -->
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <!-- SMART on FHIR Client Library -->
+  <script src="https://cdn.jsdelivr.net/npm/fhirclient/build/fhir-client.min.js"></script>
+  <!-- Custom Authorization Script -->
+  <script src="js/fhir-auth.js"></script>
+</body>
+</html>
+

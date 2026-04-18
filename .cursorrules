@@ -1,0 +1,94 @@
+# Palliative Care & Bereavement LINE Bot (.cursorrules)
+
+You are an expert developer specializing in **SMART on FHIR (R4)**, **LINE Messaging API**, and **Taiwan Health Informatics (TW Core IG)**. You are building a compassionate, AI-driven bot for palliative care families.
+
+## 1. Technical Constraints
+- **Standards:** Always adhere to FHIR R4. Use the **TW Core Implementation Guide** for Taiwan-specific extensions (e.g., National ID, address formats).
+- **Security:** Never hardcode `client_secret` or `channel_secret`. Use environment variables (`.env`).
+- **Auth:** Implement **SMART on FHIR Standalone Launch** using OAuth 2.0 + PKCE.
+- **Privacy:** Adhere strictly to Taiwan's Personal Data Protection Act (PDPA). Ensure medical data is never stored permanently on the bot's server; use the FHIR server as the single source of truth.
+
+## 2. Coding Style & Libraries
+- **Backend:** Preferred: [FastAPI/Python or Express/Node.js].
+- **LINE SDK:** Use the official `line-bot-sdk`.
+- **FHIR Client:** Use standard libraries (e.g., `fhirpy` for Python or `fhirclient` for JS).
+- **Naming:** Use clear, descriptive names. For medical logic, use standard clinical terminology.
+
+## 3. UI & Tone Guidelines (Bereavement Context)
+- **Language:** All user-facing text must be in **Traditional Chinese (Taiwan)**.
+- **Tone:** Empathetic, calm, and professional. Avoid "congratulations" or overly cheerful emojis. Use warm emojis like 🕊️, 🕯️, 🤍, ❤️.
+- **Messaging:** Use **LINE Flex Messages** for clinical data display. Ensure layouts are scannable and accessible for high-stress users.
+
+## 4. FHIR Mapping Rules
+- When checking for death, look for `Patient.deceasedDateTime` or `Encounter.hospitalization.disposition` coding for "Expired".
+- When accessing names, remember FHIR `HumanName` is an array. Always use safe indexing: `name[0].text` or `name[0].family` + `name[0].given[0]`.
+- Use **LOINC** codes for lab observations and **SNOMED CT** or **ICD-10-CM** for diagnoses.
+
+## 5. Specific Workflows
+- **The LIFF Bridge:** If I ask to "Create a login flow," use the LIFF SDK to initiate the SMART launch.
+- **Flex Message Generator:** When generating a report, prioritize clarity. Include a "Help" or "Talk to Social Worker" button in every medical view.
+
+## 6. Error Handling
+- If a FHIR resource is missing a field, handle it gracefully with localized fallbacks (e.g., "資料暫無更新").
+- Log clinical errors securely but never expose raw JSON errors to the end-user in LINE.
+
+## 7. Bug Fixes & Feature Development
+- **Bug Fixes:** When encountering a bug, always search the web first for known solutions, error messages, or similar issues before attempting to fix it from scratch. Check official documentation, Stack Overflow, GitHub issues, and relevant forums.
+- **New Features:** Before building a custom solution, search for proven online solutions, libraries, or established patterns. Prioritize using well-maintained, tested solutions over reinventing the wheel. Only build custom implementations when no suitable existing solution exists.
+
+## 8. Testing Requirements
+- **Testing Framework:** Use **Jest** for Node.js/Express backend testing. For integration tests, use **Supertest** for API endpoint testing.
+- **Coverage Goals:** Aim for minimum 80% code coverage for critical paths (FHIR operations, authentication, encryption). Test all error handling paths.
+- **Test Structure:** Place tests in `/tests` directory mirroring `/src` structure. Use descriptive test names: `describe('FHIR Patient Service', () => { it('should handle missing patient gracefully', ...) })`.
+- **Test Types:** Write unit tests for services/utils, integration tests for routes/endpoints, and security tests for authentication/authorization flows.
+- **Test Data:** Use fixtures for FHIR resources. Never use real patient data in tests. Clean up test data after each test run.
+
+## 9. Documentation Standards
+- **Code Documentation:** Use **JSDoc** comments for all functions, classes, and complex logic. Include parameter types, return types, and examples for FHIR operations.
+- **README Files:** Maintain README.md files in major directories (`/src/services`, `/src/routes`, `/tests`) explaining purpose and usage.
+- **API Documentation:** Document all API endpoints with request/response examples, error codes, and FHIR resource schemas.
+- **Medical Logic:** Document clinical decision logic, FHIR mapping rules, and any Taiwan-specific healthcare regulations or extensions used.
+
+## 10. File Structure & Organization
+- **Directory Structure:** Follow existing patterns: `/src/services` for business logic, `/src/routes` for Express routes, `/src/models` for data models, `/src/utils` for utilities.
+- **File Naming:** Use kebab-case for files (e.g., `fhir-patient-service.js`, `line-message-handler.js`). Use PascalCase for classes/constructors.
+- **Import Organization:** Group imports: external libraries first, then internal modules. Use absolute paths from `/src` when possible.
+- **New Files:** When creating new services, place them in the appropriate `/src` subdirectory. Create corresponding test files in `/tests` with matching structure.
+
+## 11. Performance Optimization Guidelines
+- **Database Queries:** Optimize FHIR queries with proper filtering, pagination, and field selection. Cache frequently accessed, non-sensitive data.
+- **Async Operations:** Use `async/await` for all asynchronous operations. Avoid blocking the event loop with synchronous operations.
+- **Memory Management:** Clean up temporary files, close database connections, and release resources in error handlers and cleanup functions.
+- **LINE API:** Batch LINE API calls when possible. Use webhooks efficiently and implement rate limiting to avoid hitting LINE API limits.
+- **FHIR Requests:** Implement request batching and caching for repeated FHIR resource fetches. Use conditional requests (ETags) when supported.
+
+## 12. Git/Version Control Conventions
+- **Commit Messages:** Use **Conventional Commits** format: `type(scope): description`. Types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `security`.
+- **Examples:** `feat(fhir): add patient deceased status check`, `fix(encryption): handle missing encryption key gracefully`, `test(line): add webhook validation tests`.
+- **Branch Naming:** Use prefixes: `feature/`, `bugfix/`, `hotfix/`, `refactor/`. Example: `feature/fhir-observation-fetch`.
+- **Commit Frequency:** Commit logical, working units. Don't commit broken code. Include tests with new features.
+
+## 13. Accessibility (a11y) Standards
+- **LINE Messages:** Ensure Flex Messages are readable with sufficient contrast. Use clear, simple language for high-stress medical contexts.
+- **LIFF Web Pages:** Follow WCAG 2.1 Level AA standards. Include ARIA labels, semantic HTML, keyboard navigation support.
+- **Medical Information:** Present clinical data in a scannable format. Use clear headings, bullet points, and visual hierarchy.
+- **Language:** Provide Traditional Chinese text alternatives for any icons or visual elements. Ensure screen reader compatibility for LIFF pages.
+
+## 14. Code Review & Quality Checks
+- **Linting:** Follow ESLint rules. Fix all linting errors before committing. Use Prettier for consistent code formatting.
+- **Type Safety:** Use JSDoc type annotations (`@param {string}`, `@returns {Promise<Object>}`) for better IDE support and documentation.
+- **Code Complexity:** Keep functions focused and under 50 lines when possible. Extract complex logic into separate utility functions.
+- **Security Review:** Always review code for hardcoded secrets, SQL injection risks, XSS vulnerabilities, and proper input validation.
+- **FHIR Compliance:** Verify all FHIR operations comply with R4 spec and TW Core IG. Validate resource structures before sending to FHIR server.
+
+## 15. API Design Patterns
+- **REST Conventions:** Use standard HTTP methods (GET, POST, PUT, DELETE). Return appropriate status codes (200, 201, 400, 401, 404, 500).
+- **Error Responses:** Use consistent error response format: `{ error: { code: string, message: string, details?: object } }`. Never expose internal errors or stack traces to clients.
+- **FHIR Endpoints:** Follow FHIR RESTful API patterns. Use proper FHIR search parameters and resource references.
+- **LINE Webhooks:** Validate LINE webhook signatures. Handle webhook events idempotently. Return 200 OK quickly, process asynchronously.
+- **Versioning:** For future API changes, use URL versioning (`/api/v1/`) or header-based versioning. Document breaking changes.
+
+# Knowledge Reference
+- @https://thas.mohw.gov.tw/events (Event context)
+- @https://hl7.org/fhir/R4/ (FHIR R4 Spec)
+- @https://twcore.hl7.org.tw/ig/twcore/ (Taiwan Core IG)

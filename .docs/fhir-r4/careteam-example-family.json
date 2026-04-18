@@ -1,0 +1,111 @@
+{
+  "resourceType": "CareTeam",
+  "id": "careteam-family-001",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/CareTeam"
+    ]
+  },
+  "status": "active",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://loinc.org",
+          "code": "LA28865-6",
+          "display": "Family"
+        }
+      ],
+      "text": "家屬"
+    }
+  ],
+  "name": "王小明家屬照護團隊",
+  "subject": {
+    "reference": "Patient/patient-001",
+    "display": "王小明"
+  },
+  "period": {
+    "start": "2024-11-01"
+  },
+  "participant": [
+    {
+      "role": [
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "72705000",
+              "display": "Mother"
+            }
+          ],
+          "text": "母親"
+        }
+      ],
+      "member": {
+        "reference": "RelatedPerson/relatedperson-001",
+        "display": "王媽媽"
+      },
+      "extension": [
+        {
+          "url": "http://twcore.mohw.gov.tw/ig/twcore/StructureDefinition/tw-core-contact-point-line",
+          "valueString": "U1234567890abcdef1234567890abcdef"
+        }
+      ]
+    },
+    {
+      "role": [
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "66839005",
+              "display": "Father"
+            }
+          ],
+          "text": "父親"
+        }
+      ],
+      "member": {
+        "reference": "RelatedPerson/relatedperson-002",
+        "display": "王爸爸"
+      },
+      "extension": [
+        {
+          "url": "http://twcore.mohw.gov.tw/ig/twcore/StructureDefinition/tw-core-contact-point-line",
+          "valueString": "U0987654321fedcba0987654321fedcba"
+        }
+      ]
+    },
+    {
+      "role": [
+        {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "125677006",
+              "display": "Son"
+            }
+          ],
+          "text": "兒子"
+        }
+      ],
+      "member": {
+        "reference": "RelatedPerson/relatedperson-003",
+        "display": "王小華"
+      },
+      "extension": [
+        {
+          "url": "http://twcore.mohw.gov.tw/ig/twcore/StructureDefinition/tw-core-contact-point-line",
+          "valueString": "Uabcdef1234567890abcdef1234567890"
+        }
+      ]
+    }
+  ],
+  "managingOrganization": [
+    {
+      "reference": "Organization/org-001",
+      "display": "XX醫院安寧病房"
+    }
+  ]
+}
+

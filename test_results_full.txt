@@ -1,0 +1,83 @@
+
+> palliative-care-line-bot@1.0.0 test
+> NODE_OPTIONS=--experimental-vm-modules jest
+
+(node:56074) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:56075) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:56079) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:56076) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+objc[56080]: Class GNotificationCenterDelegate is implemented in both /Users/creator/安寧/node_modules/@xenova/transformers/node_modules/sharp/vendor/8.14.5/darwin-arm64v8/lib/libvips-cpp.42.dylib (0x11ccdda40) and /Users/creator/安寧/node_modules/@img/sharp-libvips-darwin-arm64/lib/libvips-cpp.8.17.3.dylib (0x12addd978). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+(node:56077) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+objc[56078]: Class GNotificationCenterDelegate is implemented in both /Users/creator/安寧/node_modules/@xenova/transformers/node_modules/sharp/vendor/8.14.5/darwin-arm64v8/lib/libvips-cpp.42.dylib (0x12a5dda40) and /Users/creator/安寧/node_modules/@img/sharp-libvips-darwin-arm64/lib/libvips-cpp.8.17.3.dylib (0x12dfc5978). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+(node:56080) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:56078) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS tests/routes/webhook-security.test.js
+PASS tests/bridging-features.test.js
+PASS tests/routes/legacy-security.test.js
+PASS tests/routes/legacy.test.js
+PASS tests/services/legacyRecordingService.test.js
+PASS tests/routes/mediation.test.js
+PASS tests/services/emotionAnalysisService.test.js
+objc[56079]: Class GNotificationCenterDelegate is implemented in both /Users/creator/安寧/node_modules/@img/sharp-libvips-darwin-arm64/lib/libvips-cpp.8.17.3.dylib (0x11f535978) and /Users/creator/安寧/node_modules/@xenova/transformers/node_modules/sharp/vendor/8.14.5/darwin-arm64v8/lib/libvips-cpp.42.dylib (0x12fc15a40). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+PASS tests/services/fileStorageService.test.js
+PASS tests/routes/clinical.test.js
+PASS tests/routes/legal.test.js
+PASS tests/services/fhirServiceObservation.test.js
+PASS tests/services/audioProcessingService.test.js
+PASS tests/routes/encryption.test.js
+PASS tests/security/server-security.test.js
+PASS tests/services/aiAudioService.test.js
+PASS tests/services/mediationService.test.js
+PASS tests/services/reminderService.test.js
+PASS tests/services/documentProcessor.test.js
+PASS tests/services/keyManagementService.test.js
+PASS tests/services/accessControlService.test.js
+PASS tests/services/transcriptionService.test.js
+node:events:497
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: ENOENT: no such file or directory, open '/tmp/audio_1766686925013_ui253m.mp3'
+Emitted 'error' event on ReadStream instance at:
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/tmp/audio_1766686925013_ui253m.mp3'
+}
+
+Node.js v22.19.0
+PASS tests/services/weeklyReportService.integration.test.js
+PASS tests/services/triggerService.test.js
+PASS tests/integration/sprints-1-2-3-bridge.test.js
+PASS tests/services/clinicalConditionService.test.js
+PASS tests/services/ragService.test.js
+PASS tests/utils/flexMessagesWeeklyReport.test.js
+PASS tests/services/weeklyReportServiceIntegration.test.js
+PASS tests/integration/weeklyReport.integration.test.js
+PASS tests/services/proactivePromptService.test.js
+PASS tests/utils/weeklyReportHelpers.test.js
+PASS tests/services/optionsComparisonService.test.js
+PASS tests/middleware/adminAuth.test.js
+PASS tests/services/conflictDetectionService.test.js
+(node:56104) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS tests/services/ethnicCustomsService.test.js
+PASS tests/services/cronServiceWeeklyReport.test.js
+PASS tests/services/encryptionService.test.js (5.027 s)
+A worker process has failed to exit gracefully and has been force exited. This is likely caused by tests leaking due to improper teardown. Try running with --detectOpenHandles to find leaks. Active timers can also cause this, ensure that .unref() was called on them.
+
+Test Suites: 3 skipped, 37 passed, 37 of 40 total
+Tests:       35 skipped, 495 passed, 530 total
+Snapshots:   0 total
+Time:        5.76 s, estimated 6 s
+Ran all test suites.

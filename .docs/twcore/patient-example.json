@@ -1,0 +1,178 @@
+{
+  "resourceType": "Patient",
+  "id": "patient-001",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient",
+      "https://twcore.hl7.org.tw/ig/twcore/StructureDefinition-tw-core-patient.html"
+    ],
+    "lastUpdated": "2024-01-15T10:30:00+08:00"
+  },
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p><b>Patient:</b> 陳建國 (Chen, Jian-Guo)</p><p><b>Gender:</b> Male</p><p><b>Birth Date:</b> 1955-03-20</p></div>"
+  },
+  "identifier": [
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+            "code": "MR",
+            "display": "Medical Record Number"
+          }
+        ]
+      },
+      "system": "https://hospital.example.org/mrn",
+      "value": "MRN-2024-001234"
+    },
+    {
+      "use": "official",
+      "extension": [
+        {
+          "url": "https://twcore.hl7.org.tw/ig/twcore/StructureDefinition-tw-core-national-id.html",
+          "valueIdentifier": {
+            "system": "https://www.moi.gov.tw/",
+            "value": "A123456789"
+          }
+        }
+      ],
+      "system": "https://www.moi.gov.tw/",
+      "value": "A123456789"
+    }
+  ],
+  "active": true,
+  "name": [
+    {
+      "use": "official",
+      "family": "陳",
+      "given": [
+        "建國"
+      ],
+      "text": "陳建國",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/iso21090-EN-representation",
+          "valueCode": "IDE"
+        }
+      ]
+    },
+    {
+      "use": "usual",
+      "family": "Chen",
+      "given": [
+        "Jian-Guo"
+      ],
+      "text": "Jian-Guo Chen",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/iso21090-EN-representation",
+          "valueCode": "ABC"
+        }
+      ]
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "0912-345-678",
+      "use": "mobile"
+    },
+    {
+      "system": "phone",
+      "value": "02-2345-6789",
+      "use": "home"
+    }
+  ],
+  "gender": "male",
+  "birthDate": "1955-03-20",
+  "deceasedDateTime": null,
+  "address": [
+    {
+      "use": "home",
+      "type": "both",
+      "line": [
+        "100號",
+        "信義路五段"
+      ],
+      "city": "臺北市",
+      "district": "信義區",
+      "postalCode": "110",
+      "country": "TW",
+      "extension": [
+        {
+          "url": "https://twcore.hl7.org.tw/ig/twcore/StructureDefinition-tw-core-address.html",
+          "extension": [
+            {
+              "url": "county",
+              "valueCode": "臺北市"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "maritalStatus": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus",
+        "code": "M",
+        "display": "Married"
+      }
+    ],
+    "text": "已婚"
+  },
+  "contact": [
+    {
+      "relationship": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0131",
+              "code": "C",
+              "display": "Emergency Contact"
+            }
+          ],
+          "text": "緊急聯絡人"
+        }
+      ],
+      "name": {
+        "family": "陳",
+        "given": [
+          "美玲"
+        ],
+        "text": "陳美玲"
+      },
+      "telecom": [
+        {
+          "system": "phone",
+          "value": "0911-222-333",
+          "use": "mobile"
+        }
+      ],
+      "relationship": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/patient-contactrelationship",
+              "code": "wife",
+              "display": "wife"
+            }
+          ],
+          "text": "配偶"
+        }
+      ]
+    }
+  ],
+  "generalPractitioner": [
+    {
+      "reference": "Practitioner/practitioner-001",
+      "display": "王醫師 (Dr. Wang)"
+    }
+  ],
+  "managingOrganization": {
+    "reference": "Organization/org-hospital-001",
+    "display": "臺北榮民總醫院"
+  }
+}

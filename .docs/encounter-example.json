@@ -1,0 +1,324 @@
+{
+  "resourceType": "Encounter",
+  "id": "encounter-001",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+    ],
+    "lastUpdated": "2024-01-15T11:00:00+08:00"
+  },
+  "status": "finished",
+  "statusHistory": [
+    {
+      "status": "planned",
+      "period": {
+        "start": "2024-01-10T08:00:00+08:00"
+      }
+    },
+    {
+      "status": "arrived",
+      "period": {
+        "start": "2024-01-15T09:00:00+08:00"
+      }
+    },
+    {
+      "status": "in-progress",
+      "period": {
+        "start": "2024-01-15T09:15:00+08:00"
+      }
+    },
+    {
+      "status": "finished",
+      "period": {
+        "start": "2024-01-15T16:30:00+08:00"
+      }
+    }
+  ],
+  "class": {
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code": "IMP",
+    "display": "inpatient encounter",
+    "userSelected": false
+  },
+  "classHistory": [
+    {
+      "class": {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "code": "AMB",
+        "display": "ambulatory"
+      },
+      "period": {
+        "start": "2024-01-15T09:00:00+08:00",
+        "end": "2024-01-15T09:15:00+08:00"
+      }
+    }
+  ],
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "390906007",
+          "display": "Follow-up encounter"
+        },
+        {
+          "system": "http://www.cms.gov/Medicare/Coding/ICD10",
+          "code": "Z51.1",
+          "display": "Encounter for antineoplastic chemotherapy"
+        }
+      ],
+      "text": "安寧照護追蹤 (Palliative Care Follow-up)"
+    }
+  ],
+  "serviceType": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "306098009",
+        "display": "Palliative care service"
+      }
+    ],
+    "text": "安寧照護服務"
+  },
+  "priority": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActPriority",
+        "code": "EL",
+        "display": "elective"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/patient-001",
+    "display": "陳建國 (Chen, Jian-Guo)",
+    "identifier": {
+      "system": "https://hospital.example.org/mrn",
+      "value": "MRN-2024-001234"
+    }
+  },
+  "episodeOfCare": [
+    {
+      "reference": "EpisodeOfCare/episode-001",
+      "display": "Palliative Care Episode - 2024"
+    }
+  ],
+  "basedOn": [
+    {
+      "reference": "ServiceRequest/service-request-001"
+    }
+  ],
+  "participant": [
+    {
+      "type": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+              "code": "ATND",
+              "display": "attending"
+            }
+          ]
+        }
+      ],
+      "period": {
+        "start": "2024-01-15T09:00:00+08:00",
+        "end": "2024-01-15T16:30:00+08:00"
+      },
+      "individual": {
+        "reference": "Practitioner/practitioner-001",
+        "display": "王醫師 (Dr. Wang)"
+      }
+    },
+    {
+      "type": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+              "code": "CON",
+              "display": "consultant"
+            }
+          ]
+        }
+      ],
+      "period": {
+        "start": "2024-01-15T10:00:00+08:00",
+        "end": "2024-01-15T11:00:00+08:00"
+      },
+      "individual": {
+        "reference": "Practitioner/practitioner-003",
+        "display": "張社工師 (Social Worker Chang)"
+      }
+    }
+  ],
+  "appointment": [
+    {
+      "reference": "Appointment/appointment-001"
+    }
+  ],
+  "period": {
+    "start": "2024-01-15T09:00:00+08:00",
+    "end": "2024-01-15T16:30:00+08:00"
+  },
+  "length": {
+    "value": 450,
+    "unit": "min",
+    "system": "http://unitsofmeasure.org",
+    "code": "min"
+  },
+  "reasonCode": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "42399005",
+          "display": "Pain management"
+        },
+        {
+          "system": "http://hl7.org/fhir/sid/icd-10-cm",
+          "code": "G89.3",
+          "display": "Neoplasm related pain (acute) (chronic)"
+        }
+      ],
+      "text": "疼痛管理"
+    },
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "225746001",
+          "display": "Symptom control"
+        }
+      ],
+      "text": "症狀控制"
+    }
+  ],
+  "reasonReference": [
+    {
+      "reference": "Condition/condition-cancer-001",
+      "display": "Stage IV Lung Cancer"
+    }
+  ],
+  "diagnosis": [
+    {
+      "condition": {
+        "reference": "Condition/condition-cancer-001",
+        "display": "Stage IV Lung Cancer with metastasis"
+      },
+      "use": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/diagnosis-role",
+            "code": "AD",
+            "display": "Admission diagnosis"
+          }
+        ]
+      },
+      "rank": 1
+    }
+  ],
+  "account": [
+    {
+      "reference": "Account/account-001"
+    }
+  ],
+  "hospitalization": {
+    "admitSource": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/admit-source",
+          "code": "hosp",
+          "display": "Transfer from hospital"
+        }
+      ],
+      "text": "由其他醫院轉入"
+    },
+    "dietPreference": [
+      {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "226529007",
+            "display": "Soft diet"
+          }
+        ],
+        "text": "軟質飲食"
+      }
+    ],
+    "specialCourtesy": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-SpecialCourtesy",
+            "code": "VIP",
+            "display": "very important person"
+          }
+        ]
+      }
+    ],
+    "specialArrangement": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-SpecialArrangement",
+            "code": "WHEEL",
+            "display": "wheelchair"
+          }
+        ]
+      }
+    ],
+    "dischargeDisposition": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/discharge-disposition",
+          "code": "home",
+          "display": "Home"
+        }
+      ],
+      "text": "返家"
+    },
+    "dischargeDiagnosis": {
+      "reference": "Condition/condition-cancer-001"
+    }
+  },
+  "location": [
+    {
+      "location": {
+        "reference": "Location/location-ward-501",
+        "display": "安寧病房 501室 (Palliative Care Ward Room 501)",
+        "identifier": {
+          "system": "https://hospital.example.org/location",
+          "value": "WARD-501"
+        }
+      },
+      "status": "completed",
+      "physicalType": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+            "code": "ro",
+            "display": "Room"
+          }
+        ]
+      },
+      "period": {
+        "start": "2024-01-15T09:15:00+08:00",
+        "end": "2024-01-15T16:30:00+08:00"
+      }
+    }
+  ],
+  "serviceProvider": {
+    "reference": "Organization/org-hospital-001",
+    "display": "臺北榮民總醫院",
+    "identifier": {
+      "system": "https://www.nhi.gov.tw/",
+      "value": "ORG-001234"
+    }
+  },
+  "partOf": {
+    "reference": "Encounter/encounter-parent-001"
+  }
+}
+
+

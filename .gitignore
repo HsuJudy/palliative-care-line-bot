@@ -1,0 +1,62 @@
+# Dependencies
+node_modules/
+
+# IDE / Cursor internals
+.cursor/
+
+# Model / transformer cache
+.cache/
+
+# Embedded reference repos (use submodule if needed)
+references/
+
+# Environment variables
+.env
+.env.*
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Test databases and files
+database/test/
+storage/test/
+*.test.db
+*.test.db-shm
+*.test.db-wal
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build outputs
+dist/
+build/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# ChromaDB
+chroma_db/
+
+# Existing database (keep actual data, but ignore test databases)
+# database/triggers.db*
+# Note: Uncomment above if you want to ignore actual database
+
+# Storage (keep encrypted files, but ignore test storage)
+# storage/encrypted/
+# Note: Uncomment above if you want to ignore encrypted storage

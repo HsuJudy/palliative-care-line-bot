@@ -1,0 +1,487 @@
+{
+  "ethnicGroups": [
+    {
+      "id": "indigenous_ami",
+      "name": "阿美族",
+      "category": "indigenous",
+      "funeralCustoms": [
+        {
+          "custom": "報信傳統",
+          "description": "族人過世後，需立即通知部落頭目與親友，進行報信儀式。這是阿美族非常重要的傳統，代表對逝者的尊重與對部落的責任。",
+          "importance": "high",
+          "examples": [
+            "需在24小時內完成報信",
+            "報信時需攜帶特定物品（如檳榔、米酒）",
+            "需由家族長輩或指定人員進行報信",
+            "報信時需說明逝者身份與過世原因"
+          ],
+          "timing": "過世後24小時內",
+          "religiousVariations": {
+            "christianity": {
+              "customs": [
+                "可採用基督教儀式，但仍需完成報信傳統",
+                "需與部落頭目協調，尊重傳統與信仰",
+                "報信儀式可與教會追思禮拜結合"
+              ]
+            },
+            "buddhism": {
+              "customs": [
+                "可結合佛教誦經儀式",
+                "報信時可攜帶佛教供品"
+              ]
+            }
+          }
+        },
+        {
+          "custom": "部落集體送行",
+          "description": "喪禮通常由整個部落共同參與，展現集體支持與團結。",
+          "importance": "high",
+          "examples": [
+            "部落成員會主動協助喪葬事宜",
+            "需準備足夠的空間容納部落成員",
+            "傳統上會進行集體歌舞送行"
+          ]
+        },
+        {
+          "custom": "傳統服飾與儀式",
+          "description": "喪禮中可能需穿著傳統服飾或進行特定儀式。",
+          "importance": "medium",
+          "examples": [
+            "部分家族會要求穿著傳統服飾",
+            "需尊重家族對傳統儀式的需求"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indigenous_paiwan",
+      "name": "排灣族",
+      "category": "indigenous",
+      "funeralCustoms": [
+        {
+          "custom": "貴族與平民的差異",
+          "description": "排灣族有嚴格的階級制度，貴族與平民的喪葬儀式有顯著差異。",
+          "importance": "high",
+          "examples": [
+            "貴族喪禮儀式較為複雜隆重",
+            "需確認逝者階級身份",
+            "不同階級有不同的儀式規範"
+          ]
+        },
+        {
+          "custom": "家族集體參與",
+          "description": "喪禮是家族大事，需要整個家族共同參與。",
+          "importance": "high",
+          "examples": [
+            "家族成員需全數參與",
+            "需準備家族集體儀式的空間"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indigenous_atayal",
+      "name": "泰雅族",
+      "category": "indigenous",
+      "funeralCustoms": [
+        {
+          "custom": "報信與通知",
+          "description": "族人過世後需立即通知部落與親友。",
+          "importance": "high",
+          "examples": [
+            "需在24小時內完成報信",
+            "需通知部落頭目"
+          ]
+        },
+        {
+          "custom": "傳統禁忌",
+          "description": "喪禮期間有特定禁忌需遵守。",
+          "importance": "medium",
+          "examples": [
+            "避免在特定時間進行某些活動",
+            "需尊重家族傳統禁忌"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indigenous_bunun",
+      "name": "布農族",
+      "category": "indigenous",
+      "funeralCustoms": [
+        {
+          "custom": "報信儀式",
+          "description": "族人過世後需進行報信，通知部落與親友。",
+          "importance": "high",
+          "examples": [
+            "需在24小時內完成報信",
+            "報信是對逝者與部落的尊重"
+          ]
+        },
+        {
+          "custom": "集體送行",
+          "description": "喪禮由部落集體參與。",
+          "importance": "high",
+          "examples": [
+            "部落成員會主動協助",
+            "需準備集體儀式空間"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indigenous_taroko",
+      "name": "太魯閣族",
+      "category": "indigenous",
+      "funeralCustoms": [
+        {
+          "custom": "報信傳統",
+          "description": "族人過世後需立即通知部落頭目與親友。",
+          "importance": "high",
+          "examples": [
+            "需在24小時內完成報信",
+            "報信是重要的傳統儀式"
+          ]
+        },
+        {
+          "custom": "部落參與",
+          "description": "喪禮需要部落集體參與。",
+          "importance": "high",
+          "examples": [
+            "部落成員會協助喪葬事宜",
+            "需尊重部落傳統"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new_immigrant_vietnam",
+      "name": "越南新住民",
+      "category": "new_immigrant",
+      "funeralCustoms": [
+        {
+          "custom": "大體停放時間",
+          "description": "越南傳統上大體停放時間較長，通常為3-7天，讓遠方親友有時間趕回。",
+          "importance": "high",
+          "examples": [
+            "通常停放3-7天",
+            "需考慮親友從越南趕回的時間",
+            "需準備足夠的空間與設施"
+          ],
+          "timing": "3-7天"
+        },
+        {
+          "custom": "燒香與供品",
+          "description": "越南傳統喪禮需要持續燒香與準備供品。",
+          "importance": "high",
+          "examples": [
+            "需持續燒香",
+            "需準備傳統供品（水果、米飯等）",
+            "需有專人負責維持香火"
+          ]
+        },
+        {
+          "custom": "傳統服飾",
+          "description": "喪禮中可能需穿著傳統越南服飾。",
+          "importance": "medium",
+          "examples": [
+            "部分家族會要求穿著傳統服飾",
+            "需尊重家族傳統"
+          ]
+        },
+        {
+          "custom": "台灣與越南文化差異",
+          "description": "需注意台灣與越南在喪葬習俗上的差異，尊重新住民的母國文化。",
+          "importance": "high",
+          "examples": [
+            "台灣與越南的儀式流程可能不同",
+            "需與家屬確認文化偏好",
+            "可能需要雙文化協調"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new_immigrant_indonesia",
+      "name": "印尼新住民",
+      "category": "new_immigrant",
+      "funeralCustoms": [
+        {
+          "custom": "伊斯蘭教儀式",
+          "description": "多數印尼新住民信仰伊斯蘭教，需遵循伊斯蘭教喪葬儀式。",
+          "importance": "high",
+          "examples": [
+            "大體需在24小時內處理",
+            "需朝向麥加方向",
+            "需由同宗教人士處理大體",
+            "需進行伊斯蘭教祈禱儀式"
+          ],
+          "timing": "24小時內",
+          "religiousVariations": {
+            "islam": {
+              "customs": [
+                "大體需在24小時內處理",
+                "需朝向麥加方向",
+                "需由同宗教人士處理",
+                "需進行伊斯蘭教祈禱儀式",
+                "不可火化（除非特殊情況）"
+              ]
+            }
+          }
+        },
+        {
+          "custom": "台灣與印尼文化差異",
+          "description": "需注意台灣與印尼在喪葬習俗上的差異。",
+          "importance": "high",
+          "examples": [
+            "台灣與印尼的儀式流程可能不同",
+            "需與家屬確認文化偏好",
+            "可能需要雙文化協調"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new_immigrant_philippines",
+      "name": "菲律賓新住民",
+      "category": "new_immigrant",
+      "funeralCustoms": [
+        {
+          "custom": "天主教儀式",
+          "description": "多數菲律賓新住民信仰天主教，需遵循天主教喪葬儀式。",
+          "importance": "high",
+          "examples": [
+            "需進行天主教追思彌撒",
+            "需由神父主持儀式",
+            "需準備天主教相關物品"
+          ],
+          "religiousVariations": {
+            "christianity": {
+              "customs": [
+                "需進行天主教追思彌撒",
+                "需由神父主持儀式",
+                "大體停放時間通常3-5天",
+                "需準備天主教相關物品（十字架、聖水等）"
+              ]
+            }
+          }
+        },
+        {
+          "custom": "台灣與菲律賓文化差異",
+          "description": "需注意台灣與菲律賓在喪葬習俗上的差異。",
+          "importance": "high",
+          "examples": [
+            "台灣與菲律賓的儀式流程可能不同",
+            "需與家屬確認文化偏好",
+            "可能需要雙文化協調"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hakka",
+      "name": "客家",
+      "category": "hakka",
+      "funeralCustoms": [
+        {
+          "custom": "傳統儀式流程",
+          "description": "客家喪葬有嚴謹的傳統儀式流程，需按步驟進行。",
+          "importance": "high",
+          "examples": [
+            "需遵循傳統儀式順序",
+            "需由家族長輩或專業人員指導",
+            "儀式步驟較為繁複"
+          ]
+        },
+        {
+          "custom": "家族集體參與",
+          "description": "喪禮是家族大事，需要整個家族共同參與。",
+          "importance": "high",
+          "examples": [
+            "家族成員需全數參與",
+            "需準備家族集體儀式的空間",
+            "需協調家族成員時間"
+          ]
+        },
+        {
+          "custom": "傳統供品與儀式",
+          "description": "需準備特定供品與進行傳統儀式。",
+          "importance": "medium",
+          "examples": [
+            "需準備傳統客家供品",
+            "需進行特定儀式（如點香、燒紙錢等）"
+          ]
+        },
+        {
+          "custom": "大體停放時間",
+          "description": "傳統上大體停放時間較長，通常為7天。",
+          "importance": "medium",
+          "examples": [
+            "通常停放7天",
+            "需考慮親友趕回的時間",
+            "需準備足夠的空間與設施"
+          ],
+          "timing": "通常7天",
+          "religiousVariations": {
+            "buddhism": {
+              "customs": [
+                "可結合佛教誦經儀式",
+                "需持續燒香",
+                "需準備佛教供品"
+              ]
+            },
+            "christianity": {
+              "customs": [
+                "可採用基督教儀式",
+                "大體停放時間通常3-5天",
+                "需進行追思禮拜"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "minnan",
+      "name": "閩南",
+      "category": "minnan",
+      "funeralCustoms": [
+        {
+          "custom": "傳統儀式流程",
+          "description": "閩南喪葬有完整的傳統儀式流程，需按步驟進行。",
+          "importance": "high",
+          "examples": [
+            "需遵循傳統儀式順序",
+            "需由家族長輩或專業人員指導",
+            "儀式步驟較為繁複"
+          ]
+        },
+        {
+          "custom": "大體停放時間",
+          "description": "傳統上大體停放時間較長，通常為7天。",
+          "importance": "medium",
+          "examples": [
+            "通常停放7天",
+            "需考慮親友趕回的時間",
+            "需準備足夠的空間與設施"
+          ],
+          "timing": "通常7天",
+          "religiousVariations": {
+            "buddhism": {
+              "customs": [
+                "可結合佛教誦經儀式",
+                "需持續燒香",
+                "需準備佛教供品",
+                "需進行頭七、二七等儀式"
+              ]
+            },
+            "christianity": {
+              "customs": [
+                "可採用基督教儀式",
+                "大體停放時間通常3-5天",
+                "需進行追思禮拜"
+              ]
+            }
+          }
+        },
+        {
+          "custom": "傳統供品與儀式",
+          "description": "需準備特定供品與進行傳統儀式。",
+          "importance": "high",
+          "examples": [
+            "需準備傳統供品（水果、米飯、紙錢等）",
+            "需進行特定儀式（如點香、燒紙錢、誦經等）",
+            "需進行頭七、二七、三七等儀式"
+          ]
+        },
+        {
+          "custom": "家族集體參與",
+          "description": "喪禮是家族大事，需要整個家族共同參與。",
+          "importance": "high",
+          "examples": [
+            "家族成員需全數參與",
+            "需準備家族集體儀式的空間",
+            "需協調家族成員時間"
+          ]
+        }
+      ]
+    }
+  ],
+  "religiousGuidelines": [
+    {
+      "religion": "buddhism",
+      "name": "佛教",
+      "bodyStorageTime": "通常7天",
+      "customs": [
+        "誦經",
+        "燒香",
+        "供品",
+        "頭七、二七、三七等儀式",
+        "需持續維持香火"
+      ],
+      "specificRequirements": [
+        "需準備佛教供品（水果、米飯等）",
+        "需持續燒香",
+        "需進行誦經儀式",
+        "需進行頭七、二七、三七等儀式",
+        "需準備紙錢（部分地區）"
+      ],
+      "timing": "通常7天"
+    },
+    {
+      "religion": "christianity",
+      "name": "基督教",
+      "bodyStorageTime": "通常3-5天",
+      "customs": [
+        "禱告",
+        "追思禮拜",
+        "唱詩",
+        "讀經"
+      ],
+      "specificRequirements": [
+        "需進行追思禮拜",
+        "需由牧師或神父主持",
+        "大體停放時間通常較短（3-5天）",
+        "不需燒香或紙錢",
+        "需準備十字架等基督教物品"
+      ],
+      "timing": "通常3-5天"
+    },
+    {
+      "religion": "islam",
+      "name": "伊斯蘭教",
+      "bodyStorageTime": "通常24小時內",
+      "customs": [
+        "需朝向麥加",
+        "需由同宗教人士處理",
+        "伊斯蘭教祈禱儀式",
+        "需進行淨身儀式"
+      ],
+      "specificRequirements": [
+        "大體需在24小時內處理",
+        "需朝向麥加方向",
+        "需由同宗教人士處理大體",
+        "需進行伊斯蘭教祈禱儀式",
+        "不可火化（除非特殊情況）",
+        "需進行淨身儀式"
+      ],
+      "timing": "24小時內"
+    },
+    {
+      "religion": "none",
+      "name": "無特定宗教信仰",
+      "bodyStorageTime": "依家屬意願",
+      "customs": [
+        "依家屬意願",
+        "可採用簡化儀式"
+      ],
+      "specificRequirements": [
+        "依家屬意願決定儀式內容",
+        "可採用簡化儀式",
+        "需尊重家屬選擇"
+      ],
+      "timing": "依家屬意願"
+    }
+  ]
+}
+

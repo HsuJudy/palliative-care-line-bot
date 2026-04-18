@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pico CSS 預覽 - 安寧照護</title>
+  <!-- Pico CSS Framework -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <style>
+    /* Your existing custom styles - these won't be affected by Pico CSS */
+    .container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      max-width: 400px;
+      width: 100%;
+      padding: 40px 30px;
+      margin: 20px auto;
+      text-align: center;
+    }
+    
+    .logo {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+    
+    .subtitle {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+    
+    .status {
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    
+    .status.info {
+      background: #e3f2fd;
+      color: #1976d2;
+    }
+    
+    .status.error {
+      background: #ffebee;
+      color: #c62828;
+    }
+    
+    .status.success {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+    
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+    
+    .btn-primary {
+      background: #8B7D6B;
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background: #7a6d5d;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(139, 125, 107, 0.3);
+    }
+    
+    .btn-primary:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .preview-section {
+      margin-bottom: 40px;
+    }
+    
+    .preview-title {
+      text-align: center;
+      color: #333;
+      margin-bottom: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">🕊️</div>
+    <h1>安寧照護登入</h1>
+    <p class="subtitle">請登入以安全地存取醫療資訊系統</p>
+    
+    <div class="status info">
+      正在初始化登入流程...
+    </div>
+    
+    <button class="btn btn-primary">
+      🔐 開始登入
+    </button>
+    
+    <div class="footer" style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; font-size: 12px; color: #999;">
+      <p>此系統符合台灣個人資料保護法 (PDPA)</p>
+      <p>您的資料將安全加密傳輸</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2>表單元素預覽</h2>
+    <p class="subtitle">Pico CSS 會自動美化這些基本 HTML 元素</p>
+    
+    <form>
+      <label for="name">姓名</label>
+      <input type="text" id="name" placeholder="請輸入您的姓名" required>
+      
+      <label for="email">電子郵件</label>
+      <input type="email" id="email" placeholder="example@email.com" required>
+      
+      <label for="select">文化背景</label>
+      <select id="select" required>
+        <option value="">請選擇</option>
+        <option value="indigenous">原住民</option>
+        <option value="new-immigrant">新住民</option>
+        <option value="han-chinese">漢人</option>
+      </select>
+      
+      <label>
+        <input type="checkbox" checked>
+        我同意服務條款
+      </label>
+      
+      <button type="submit" class="btn btn-primary">提交</button>
+    </form>
+  </div>
+
+  <div class="container">
+    <h2>其他元素預覽</h2>
+    
+    <h3>標題樣式</h3>
+    <p>這是一個段落文字，Pico CSS 會自動美化它的間距和字體。</p>
+    
+    <h4>列表樣式</h4>
+    <ul>
+      <li>第一項</li>
+      <li>第二項</li>
+      <li>第三項</li>
+    </ul>
+    
+    <h4>連結樣式</h4>
+    <p>這是一個 <a href="#">連結範例</a>，Pico CSS 會自動美化它。</p>
+    
+    <div class="status success">
+      ✅ 成功訊息：您的自訂類別（如 .btn-primary, .container）完全不受影響！
+    </div>
+    
+    <div class="status error">
+      ❌ 錯誤訊息：Pico CSS 只會美化基本的 HTML 元素。
+    </div>
+  </div>
+
+  <div style="max-width: 600px; margin: 40px auto; padding: 20px; background: white; border-radius: 16px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);">
+    <h2 style="text-align: center; margin-bottom: 20px;">說明</h2>
+    <p><strong>✅ 您可以看到：</strong></p>
+    <ul>
+      <li>標題（h1, h2, h3）有更好的字體大小和間距</li>
+      <li>表單元素（input, select）有更現代的外觀</li>
+      <li>按鈕有更好的預設樣式</li>
+      <li>連結有更好的視覺效果</li>
+      <li>列表有更好的間距</li>
+    </ul>
+    
+    <p style="margin-top: 20px;"><strong>✅ 您的自訂樣式保持不變：</strong></p>
+    <ul>
+      <li>.btn-primary 仍然是您的品牌顏色 (#8B7D6B)</li>
+      <li>.container 仍然有您的圓角和陰影</li>
+      <li>.status 類別仍然使用您的自訂顏色</li>
+      <li>所有自訂類別都不受影響</li>
+    </ul>
+  </div>
+</body>
+</html>
+

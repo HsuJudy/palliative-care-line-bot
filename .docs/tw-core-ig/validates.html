@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>驗證教學 - 臺灣核心實作指引(TW Core IG) v1.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/ig.css" rel="stylesheet"/>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="apple-touch-icon-precomposed" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"11"}
+    h3,h4,h5,h6{--heading-prefix:"11"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <div id="hl7-nav">
+  <a id="hl7-logo" no-external="true" href="index.html">
+    <img height="60" alt="TW" src="assets/images/logo-header.png"
+      style="padding-bottom: 10px;" />
+  </a>
+</div>
+<div id="hl7-search">
+  <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR"
+      src="assets/images/search.png" /></a>
+</div>
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">臺灣核心實作指引(TW Core IG)</span>
+            <br/>
+            <span style="display:inline-block;">1.0.0 - STU 1.0.0
+  <img alt="Taiwan flag" src="assets/images/tw.svg" height="16" title="Taiwan"/>
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li><a href="index.html">應用說明</a></li>
+  <li><a href="toc.html">目錄</a></li>
+	<li class="dropdown">
+		<a href="artifacts.html">規範文件<b class="caret">
+			</b>
+		</a>
+		<ul class="dropdown-menu">
+			<li>
+				<a href="capabilitystatements.html">能力聲明</a>
+			</li>
+			<li>
+				<a href="searchparameters-and-operation.html">查詢參數及操作定義</a>
+			</li>
+			<li>
+				<a href="models.html">邏輯模型</a>
+			</li>
+			<li>
+				<a href="profiles-and-extensions.html">FHIR Profiles及Extensions</a>
+			</li>
+			<li>
+				<a href="terminologies.html">專門術語</a>
+			</li>
+		</ul>
+	</li>
+  <li><a href="examples.html">範例</a></li>
+  <li><a href="downloads.html">結構定義與範例檔下載</a></li>
+  <li><a href="security.html">安全性</a></li>
+  <li><a href="TWCDI.html">TWCDI</a></li>
+  <li><a href="validates.html">驗證教學</a></li>
+</ul>      
+
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          
+  <li><a href="index.html"><b>Home</b></a></li>
+
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">This page is part of the 臺灣核心實作指引(TW Core IG) (v1.0.0: Releases) based on <a data-no-external="true" href="http://hl7.org/fhir/R4">FHIR (HL7® FHIR® Standard) R4</a>. This is the current published version.  For a full list of available versions, see the <a data-no-external="true" href="https://twcore.mohw.gov.tw/ig/twcore/history.html">Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>驗證教學</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#ig驗證公開資源參考" id="markdown-toc-ig驗證公開資源參考">IG驗證公開資源參考</a></li>
+  <li><a href="#使用國際hl7提供的公開免費驗證器validator_clijar檔以命令提示字元測試驗證" id="markdown-toc-使用國際hl7提供的公開免費驗證器validator_clijar檔以命令提示字元測試驗證">使用國際HL7提供的公開免費驗證器validator_cli.jar檔，以命令提示字元測試驗證。</a></li>
+</ul>
+
+</div>
+<style>
+body{font-family: arial,"Microsoft JhengHei","微軟正黑體",sans-serif !important;}
+</style>
+
+<p>本頁將說明如何驗證實作檔是否符合TW Core IG規範。</p>
+
+<h3 id="ig驗證公開資源參考">IG驗證公開資源參考</h3>
+<ul>
+  <li>HL7總會線上驗證工具：<a href="https://validator.fhir.org/" target="_blank">https://validator.fhir.org/</a> （於HL7總會與衛生福利部註冊之IG才能使用此驗證方式）</li>
+</ul>
+
+<h3 id="使用國際hl7提供的公開免費驗證器validator_clijar檔以命令提示字元測試驗證">使用國際HL7提供的公開免費驗證器validator_cli.jar檔，以命令提示字元測試驗證。</h3>
+
+<p>若IG已註冊可直接跳至Step 3，若無則須從Step 1開始。</p>
+
+<h4 id="step-1手動下載ig-package">Step 1：手動下載IG Package</h4>
+
+<div style="padding-left: 10px;">
+<p>於「<a href="downloads.html">結構定義與範例檔案下載</a>」頁下載<a href="package.tgz">整個 TW Core IG 的 Package</a>。</p>
+<img src="validates/1-1.png" alt="Downloading the Pacakge" style="display: block;margin-left: auto;margin-right: auto;width: 80%;margin-bottom: 15px;" class="figure-img img-responsive img-rounded center-block" />
+
+
+<div class="bg-warning">
+<p><b>下載下來的package.tgz檔案，請先解壓縮成Packag資料夾檔案！<br />
+  解壓縮第一次還是package.tar壓縮檔案，解壓縮第二次才是package資料夾。</b> 
+</p>
+<img src="validates/1-2.gif" alt="Unzip the Pacakge" style="display: block;margin-left: auto;margin-right: auto;width: 70%;" class="figure-img img-responsive img-rounded center-block" />
+<br />
+</div>
+<div style="clear:both;"></div>
+</div>
+
+<h4 id="step-2放置-ig-package檔案">Step 2：放置 IG Package檔案</h4>
+
+<div style="padding-left: 10px;"> 
+<p>Package Cache檔案路徑如下：</p>
+<li>Windows：c:\users\&lt;username&gt;\.fhir\packages</li>
+<li>MacOS/Unix/Linux：/~/.fhir/packages</li>
+<p>可試跑語法確認Package Cache路徑與所設定路徑一致。</p>
+<p>在packages路徑下創建一個資料夾並命名為<code>tw.gov.mohw.twcore#0.1.1</code>，將package.tgz解壓縮的package資料夾放置於此。（此處以0.1.1版為例，請根據實際所需的版本更改內容）</p>
+<div class="bg-warning"><p><b>若是第一次執行，須自行新增「.fhir」資料夾及其項下的「packages」資料夾。</b></p></div>
+<img src="validates/2.png" alt="Downloading the Pacakge" style="display: block;margin-left: auto;margin-right: auto;width: 80%;margin-bottom: 15px;" class="figure-img img-responsive img-rounded center-block" />
+<div style="clear:both;"></div>
+</div>
+
+<h4 id="step-3下載validator_clijar檔">Step 3：下載validator_cli.jar檔</h4>
+
+<div style="padding-left: 10px;"> 
+<p>進入HL7驗證說明官網(<a href="https://confluence.hl7.org/display/FHIR/Using+the+FHIR+Validator#UsingtheFHIRValidator-Downloadingthevalidator">Confluence Pages of Health Level 7 (HL7) International</a>)後尋找「Downloading the validator」項目，下載「<a href="https://github.com/hapifhir/org.hl7.fhir.core/releases/latest/download/validator_cli.jar">validator_cli.jar</a>」檔。</p>
+<img src="validates/3.png" alt="Downloading the Pacakge" style="display: block;margin-left: auto;margin-right: auto;width: 80%;margin-bottom: 15px;" class="figure-img img-responsive img-rounded center-block" />
+
+<div style="clear:both;"></div>
+</div>
+
+<h4 id="step-4使用您的實例json檔或下載範例json檔">Step 4：使用您的實例JSON檔或下載範例JSON檔</h4>
+
+<div style="padding-left: 10px;"> 
+<p>如果您的手邊已經有一個依據TW Core IG實作的JSON檔，你可以使用你的實例檔案，如果你沒有這樣的檔案，則可以下載如下圖所示的TW Core IG的「病人基本資料」範例。如下圖所示，請於TW Core IG網站上，找到範例檔頁面中的「<a href="Patient-pat-example.json">病人基本資料</a>」，點選「JSON」頁籤中的「Download」，若沒有自動下載，請按右鍵，選擇「另存新檔...」。（此處以Patient Profile的範例為例）</p>
+<img class="figure-img img-responsive img-rounded center-block" src="validates/4-1.png" alt="病人基本資料" style="display: block;margin-left: auto;margin-right: auto;width: 80%;" />
+<div style="clear:both;"></div>
+<img class="figure-img img-responsive img-rounded center-block" src="validates/4-2.png" alt="病人基本資料JSON檔" style="display: block;margin-left: auto;margin-right: auto;width: 80%;" /> 
+<div style="clear:both;"></div>
+</div>
+
+<h4 id="step-5放置validator_clijar檔與範例檔">Step 5：放置validator_cli.jar檔與範例檔</h4>
+
+<div style="padding-left: 10px;"> 
+<p>請將Step 4下載之範例JSON檔(或您自己的實例JSON檔)及Step 3 validator_cli.jar檔，放置於「C:\」目錄中。</p>
+<div class="bg-warning"><p style="color: firebrick;"><b>這邊只是為了方便驗證時簡化語法及避免太複雜的說明，而將上述兩個檔案放在相同目錄，使用者/實作者可視情況放在不同的目錄，但後續驗證語法也要自行做相對應的調整。</b></p></div>
+<img src="validates/5.png" alt="put the files" style="display: block;margin-left: auto;margin-right: auto;width: 70%;" class="figure-img img-responsive img-rounded center-block" />
+<div style="clear:both;"></div>
+</div>
+
+<h4 id="step-6驗證檔案是否符合profiles格式">Step 6：驗證檔案是否符合Profiles格式</h4>
+
+<h5 id="windows">Windows</h5>
+
+<div style="padding-left: 10px;"> 
+
+
+
+
+<p>請開啟「命令提示字元」，將檔案路徑指向至Step 5檔案所放至之目錄。</p>
+<li>方式①：在資料夾的檔案路徑顯示列中直接輸入「cmd」並按Enter鍵。</li>
+<li>方式②：打開命令提示字元，輸入「cd &lt;檔案所放至之目錄&gt;」將檔案路徑指向所指定目錄。</li>
+
+
+<img src="validates/6-1.png" alt="cmd" style="display: block;margin-left: auto;margin-right: auto;width: 80%;" class="figure-img img-responsive center-block" />
+<div class="bg-warning"><p style="color: firebrick;"><b>若執行失敗，請以系統管理員身分執行命令提示字元。</b></p></div>
+
+
+
+##### MacOS
+
+
+<p>請開啟「終端機(terminal)」，將檔案路徑指向至Step 5檔案所放至之目錄。</p>
+<li>方式①：按滑鼠右鍵，點選「服務」中的「新增位於檔案夾位置的終端機視窗」。</li>
+<li>方式②：打開終端機，輸入「cd "&lt;檔案所放至之目錄&gt;"」將檔案路徑指向所指定目錄。</li>
+
+<img src="validates/6-2.png" alt="cmd" style="display: block;margin-left: auto;margin-right: auto;width: 80%;" class="figure-img img-responsive center-block" />
+
+
+
+
+
+<p>請於「命令提示字元」依序輸入以下語法：<br />
+　1. FHIR提供的驗證程式－<b style="color: red;">紅色①</b>『<code>java -jar validator_cli.jar</code>』<br />
+　2. 要驗證的Profile實例(即JSON檔)－<b style="color: #4D82B8;">藍色②</b>『<code>Patient-pat-example.json</code>』(即為您於Step5所放置於C:\的JSON檔案名稱)<br />
+　3. 驗證的IG及其版本號－<b style="color: #E78E46;">橘色③</b>『<code>-version 4.0 -ig tw.gov.mohw.twcore</code>』，鍵入Enter，即可查看驗證結果<br />
+　<b style="color: red;">①</b>、<b style="color: #4D82B8;">②</b>、<b style="color: #E78E46;">③</b>之間需有空格，完整語法即：<code>java -jar validator_cli.jar Patient-pat-example.json -version 4.0 -ig tw.gov.mohw.twcore</code></p>
+  <img src="validates/6-3.png" alt="validates" style="display: block;margin-left: auto;margin-right: auto;width: 80%;margin-bottom: 15px;" class="figure-img img-responsive img-rounded center-block" />
+  <div style="clear:both;"></div>
+
+
+<p>若驗證「通過」，可看到「Success: 0 errors, 0 warnings, 3 notes」，原則上看到0 errors即代表通過驗證，warning及note可參考就好，不影響實作。後續的更版可能會解決其中幾個notes (即Information)。</p>
+<img src="validates/6-4.png" alt="validates success" style="display: block;margin-left: auto;margin-right: auto;width: 80%;margin-bottom: 15px;" class="figure-img img-responsive center-block" />
+<p>若驗證「不通過」，可看到「*FAILURE*: ...」，可看出Patient裡的contact有錯誤，位置於第106行及第108行。再依據錯誤訊息修改實例後重新驗證，直到驗證成功為止，即表示實例符合Profile定義。</p>
+<img src="validates/6-5.png" alt="validates failure" style="display: block;margin-left: auto;margin-right: auto;width: 80%;margin-bottom: 15px;" class="figure-img img-responsive center-block" />
+<div style="clear:both;"></div>
+</div>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mohw.gov.tw/">衛生福利部</a>.  Package tw.gov.mohw.twcore#1.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Wed, Dec 10, 2025 09:20+0000">2025-12-10</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="qa.html">QA Report</a>
+                 
+                
+| <a style="color: #81BEF7" target="_blank" href="https://twcore.mohw.gov.tw/ig/twcore/history.html">Version History</a> |
+                 <!--<a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <a style="color: #81BEF7" href="todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="https://emr.mohw.gov.tw/myemr/Html/Contact">聯絡我們</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

@@ -1,0 +1,21 @@
+/**
+ * Pico CSS Framework Integration
+ * This file adds Pico CSS to enhance base HTML elements
+ * without conflicting with existing custom classes.
+ * 
+ * Pico CSS only styles semantic HTML elements (h1, p, button, form, etc.)
+ * and won't interfere with your custom classes like .btn-primary, .container, etc.
+ */
+
+/* Import Pico CSS from CDN - we'll use a local fallback approach */
+/* The actual Pico CSS will be loaded via CDN in HTML files */
+
+/* Optional: Add any Pico CSS customizations here if needed */
+/* Pico CSS variables can be customized */
+:root {
+  /* You can override Pico's default colors to match your theme */
+  /* --pico-primary: #8B7D6B; */
+  /* --pico-primary-background: #8B7D6B; */
+  /* --pico-primary-underline: rgba(139, 125, 107, 0.5); */
+}
+

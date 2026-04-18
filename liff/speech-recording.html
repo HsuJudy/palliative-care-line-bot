@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>語音輸入 - 台語/客語辨識</title>
+  <link rel="stylesheet" href="css/speech.css">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loading-content">
+      <div class="loading-icon">🕊️</div>
+      <p>正在載入...</p>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div id="app" class="app-container" style="display: none;">
+    <!-- Language Selection Screen -->
+    <div id="languageSelection" class="screen active">
+      <div class="screen-header">
+        <h1>🕊️ 語音輸入</h1>
+        <p class="subtitle">選擇您要使用的語言</p>
+      </div>
+      
+      <div class="language-options">
+        <button class="language-card" onclick="selectLanguage('nan')">
+          <div class="language-icon">🗣️</div>
+          <div class="language-title">台語</div>
+          <div class="language-desc">使用台語進行語音輸入</div>
+        </button>
+        <button class="language-card" onclick="selectLanguage('hak')">
+          <div class="language-icon">💬</div>
+          <div class="language-title">客語</div>
+          <div class="language-desc">使用客語進行語音輸入</div>
+        </button>
+        <button class="language-card" onclick="selectLanguage('zh-TW')">
+          <div class="language-icon">📝</div>
+          <div class="language-title">繁體中文</div>
+          <div class="language-desc">使用繁體中文進行語音輸入</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Recording Screen -->
+    <div id="recordingScreen" class="screen">
+      <div class="screen-header">
+        <button class="btn-back" onclick="goBackToLanguage()">
+          ← 返回
+        </button>
+        <h2 id="selectedLanguageName">語音錄製</h2>
+        <p class="subtitle">點擊按鈕開始錄音</p>
+      </div>
+      
+      <div class="recording-content">
+        <!-- Recording Status -->
+        <div class="recording-status" id="recordingStatus" style="display: none;">
+          <div class="recording-indicator">
+            <span class="pulse-dot"></span>
+            <span>錄製中</span>
+          </div>
+          <div class="recording-timer" id="recordingTimer">00:00</div>
+        </div>
+
+        <!-- Audio Visualizer -->
+        <div class="audio-visualizer" id="audioVisualizer" style="display: none;">
+          <canvas id="audioCanvas"></canvas>
+        </div>
+
+        <!-- Recording Button -->
+        <div class="recording-button-container">
+          <button class="btn-record" id="recordBtn" onclick="toggleRecording()">
+            <div class="record-icon">🎤</div>
+            <div class="record-label">開始錄音</div>
+          </button>
+        </div>
+
+        <!-- Recording Controls -->
+        <div class="recording-controls" id="recordingControls" style="display: none;">
+          <button class="btn-control btn-stop" onclick="stopRecording()">
+            ⏹️ 停止
+          </button>
+          <button class="btn-control btn-restart" onclick="restartRecording()">
+            🔄 重錄
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Processing Screen -->
+    <div id="processingScreen" class="screen">
+      <div class="screen-header">
+        <h2>正在辨識語音</h2>
+      </div>
+      
+      <div class="processing-content">
+        <div class="processing-spinner">🔄</div>
+        <p id="processingMessage">正在處理您的語音...</p>
+        <div class="progress-bar">
+          <div id="processingProgress" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <p class="processing-hint">這可能需要一些時間，請稍候...</p>
+      </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="resultScreen" class="screen">
+      <div class="screen-header">
+        <h2>辨識結果</h2>
+      </div>
+      
+      <div class="result-content">
+        <div class="result-text" id="resultText">
+          <!-- Transcription result will be displayed here -->
+        </div>
+        
+        <div class="result-meta" id="resultMeta">
+          <!-- Confidence and other metadata -->
+        </div>
+        
+        <div class="result-actions">
+          <button class="btn-secondary" onclick="goBackToRecording()">
+            ← 重新錄製
+          </button>
+          <button class="btn-primary" onclick="confirmTranscription()">
+            ✓ 確認並發送
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Screen -->
+    <div id="successScreen" class="screen">
+      <div class="success-content">
+        <div class="success-icon">✓</div>
+        <h2>已發送</h2>
+        <p>您的語音訊息已成功發送至 LINE Bot</p>
+        <button class="btn-primary" onclick="resetApp()">
+          錄製新的語音
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error Message -->
+  <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+  <!-- Offline Indicator -->
+  <div id="offlineIndicator" class="offline-indicator" style="display: none;">
+    <span>📡 離線模式：錄音將在網路恢復後自動上傳</span>
+  </div>
+
+  <!-- LIFF SDK -->
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <!-- Speech Recording Script -->
+  <script src="js/speech-recording.js"></script>
+</body>
+</html>
+
+
+

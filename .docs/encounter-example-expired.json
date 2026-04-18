@@ -1,0 +1,252 @@
+{
+  "resourceType": "Encounter",
+  "id": "encounter-002",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter"
+    ],
+    "lastUpdated": "2024-01-19T06:00:00+08:00"
+  },
+  "status": "finished",
+  "statusHistory": [
+    {
+      "status": "planned",
+      "period": {
+        "start": "2024-01-05T08:00:00+08:00"
+      }
+    },
+    {
+      "status": "arrived",
+      "period": {
+        "start": "2024-01-10T14:00:00+08:00"
+      }
+    },
+    {
+      "status": "in-progress",
+      "period": {
+        "start": "2024-01-10T14:30:00+08:00"
+      }
+    },
+    {
+      "status": "finished",
+      "period": {
+        "start": "2024-01-18T22:30:00+08:00"
+      }
+    }
+  ],
+  "class": {
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code": "IMP",
+    "display": "inpatient encounter",
+    "userSelected": false
+  },
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "306098009",
+          "display": "Palliative care service"
+        },
+        {
+          "system": "http://www.cms.gov/Medicare/Coding/ICD10",
+          "code": "Z51.5",
+          "display": "Encounter for palliative care"
+        }
+      ],
+      "text": "安寧照護服務 (Palliative Care Service)"
+    }
+  ],
+  "serviceType": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "306098009",
+        "display": "Palliative care service"
+      }
+    ],
+    "text": "安寧照護服務"
+  },
+  "priority": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActPriority",
+        "code": "AS",
+        "display": "ASAP"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/patient-002",
+    "display": "林淑華 (Lin, Shu-Hua)",
+    "identifier": {
+      "system": "https://hospital.example.org/mrn",
+      "value": "MRN-2023-005678"
+    }
+  },
+  "episodeOfCare": [
+    {
+      "reference": "EpisodeOfCare/episode-002",
+      "display": "Palliative Care Episode - Final Admission"
+    }
+  ],
+  "participant": [
+    {
+      "type": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+              "code": "ATND",
+              "display": "attending"
+            }
+          ]
+        }
+      ],
+      "period": {
+        "start": "2024-01-10T14:00:00+08:00",
+        "end": "2024-01-18T22:30:00+08:00"
+      },
+      "individual": {
+        "reference": "Practitioner/practitioner-002",
+        "display": "李醫師 (Dr. Li)"
+      }
+    }
+  ],
+  "period": {
+    "start": "2024-01-10T14:00:00+08:00",
+    "end": "2024-01-18T22:30:00+08:00"
+  },
+  "length": {
+    "value": 12210,
+    "unit": "min",
+    "system": "http://unitsofmeasure.org",
+    "code": "min"
+  },
+  "reasonCode": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "271840007",
+          "display": "Terminal care"
+        }
+      ],
+      "text": "臨終照護"
+    }
+  ],
+  "reasonReference": [
+    {
+      "reference": "Condition/condition-cancer-002",
+      "display": "Advanced Stage Cancer with Multiple Organ Failure"
+    }
+  ],
+  "diagnosis": [
+    {
+      "condition": {
+        "reference": "Condition/condition-cancer-002",
+        "display": "Advanced Stage Cancer with Multiple Organ Failure"
+      },
+      "use": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/diagnosis-role",
+            "code": "AD",
+            "display": "Admission diagnosis"
+          }
+        ]
+      },
+      "rank": 1
+    }
+  ],
+  "hospitalization": {
+    "admitSource": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/admit-source",
+          "code": "hosp",
+          "display": "Transfer from hospital"
+        }
+      ],
+      "text": "由其他醫院轉入"
+    },
+    "reAdmission": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v2-0092",
+          "code": "R",
+          "display": "Re-admission"
+        }
+      ]
+    },
+    "dietPreference": [
+      {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "226529007",
+            "display": "Soft diet"
+          }
+        ],
+        "text": "軟質飲食"
+      }
+    ],
+    "dischargeDisposition": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/discharge-disposition",
+          "code": "exp",
+          "display": "Expired"
+        },
+        {
+          "system": "http://snomed.info/sct",
+          "code": "419099009",
+          "display": "Dead"
+        }
+      ],
+      "text": "死亡"
+    },
+    "dischargeDiagnosis": [
+      {
+        "reference": "Condition/condition-cancer-002",
+        "display": "Advanced Stage Cancer with Multiple Organ Failure"
+      }
+    ]
+  },
+  "location": [
+    {
+      "location": {
+        "reference": "Location/location-ward-502",
+        "display": "安寧病房 502室 (Palliative Care Ward Room 502)",
+        "identifier": {
+          "system": "https://hospital.example.org/location",
+          "value": "WARD-502"
+        }
+      },
+      "status": "completed",
+      "physicalType": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+            "code": "ro",
+            "display": "Room"
+          }
+        ]
+      },
+      "period": {
+        "start": "2024-01-10T14:30:00+08:00",
+        "end": "2024-01-18T22:30:00+08:00"
+      }
+    }
+  ],
+  "serviceProvider": {
+    "reference": "Organization/org-hospital-002",
+    "display": "新光醫院",
+    "identifier": {
+      "system": "https://www.nhi.gov.tw/",
+      "value": "ORG-005678"
+    }
+  }
+}
+
+

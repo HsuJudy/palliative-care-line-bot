@@ -1,0 +1,4290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>規範文件 - 臺灣核心實作指引(TW Core IG) v1.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/ig.css" rel="stylesheet"/>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="apple-touch-icon-precomposed" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"12"}
+    h3,h4,h5,h6{--heading-prefix:"12.0"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <div id="hl7-nav">
+  <a id="hl7-logo" no-external="true" href="index.html">
+    <img height="60" alt="TW" src="assets/images/logo-header.png"
+      style="padding-bottom: 10px;" />
+  </a>
+</div>
+<div id="hl7-search">
+  <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR"
+      src="assets/images/search.png" /></a>
+</div>
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">臺灣核心實作指引(TW Core IG)</span>
+            <br/>
+            <span style="display:inline-block;">1.0.0 - STU 1.0.0
+  <img alt="Taiwan flag" src="assets/images/tw.svg" height="16" title="Taiwan"/>
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li><a href="index.html">應用說明</a></li>
+  <li><a href="toc.html">目錄</a></li>
+	<li class="dropdown">
+		<a href="artifacts.html">規範文件<b class="caret">
+			</b>
+		</a>
+		<ul class="dropdown-menu">
+			<li>
+				<a href="capabilitystatements.html">能力聲明</a>
+			</li>
+			<li>
+				<a href="searchparameters-and-operation.html">查詢參數及操作定義</a>
+			</li>
+			<li>
+				<a href="models.html">邏輯模型</a>
+			</li>
+			<li>
+				<a href="profiles-and-extensions.html">FHIR Profiles及Extensions</a>
+			</li>
+			<li>
+				<a href="terminologies.html">專門術語</a>
+			</li>
+		</ul>
+	</li>
+  <li><a href="examples.html">範例</a></li>
+  <li><a href="downloads.html">結構定義與範例檔下載</a></li>
+  <li><a href="security.html">安全性</a></li>
+  <li><a href="TWCDI.html">TWCDI</a></li>
+  <li><a href="validates.html">驗證教學</a></li>
+</ul>      
+
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          
+  <li><a href="index.html"><b>Home</b></a></li>
+
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">This page is part of the 臺灣核心實作指引(TW Core IG) (v1.0.0: Releases) based on <a data-no-external="true" href="http://hl7.org/fhir/R4">FHIR (HL7® FHIR® Standard) R4</a>. This is the current published version.  For a full list of available versions, see the <a data-no-external="true" href="https://twcore.mohw.gov.tw/ig/twcore/history.html">Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>規範文件</h2>
+  
+  
+  
+  <!--DO NOT EDIT THIS FILE - It is generated by https://github.com/HL7/ig-template-base/blob/master/scripts/createArtifactSummary.xslt and any changes made will be overwritten--><div xmlns="http://www.w3.org/1999/xhtml"
+     xmlns:f="http://hl7.org/fhir"
+     xmlns:html="http://www.w3.org/1999/xhtml"
+     class="markdown-toc">
+   <p>Contents:</p>
+   <ul>
+      <li>
+         <a href="#1">Behavior: Capability Statements</a>
+      </li>
+      <li>
+         <a href="#2">Behavior: Operation Definitions</a>
+      </li>
+      <li>
+         <a href="#3">Behavior: Search Parameters</a>
+      </li>
+      <li>
+         <a href="#4">Structures: Logical Models</a>
+      </li>
+      <li>
+         <a href="#5">Structures: Resource Profiles</a>
+      </li>
+      <li>
+         <a href="#6">Structures: Data Type Profiles</a>
+      </li>
+      <li>
+         <a href="#7">Structures: Extension Definitions</a>
+      </li>
+      <li>
+         <a href="#8">Terminology: Value Sets</a>
+      </li>
+      <li>
+         <a href="#9">Terminology: Code Systems</a>
+      </li>
+      <li>
+         <a href="#10">Terminology: Concept Maps</a>
+      </li>
+      <li>
+         <a href="#11">Example: Example Instances</a>
+      </li>
+   </ul>
+</div>
+<div xmlns="http://www.w3.org/1999/xhtml"
+     xmlns:f="http://hl7.org/fhir"
+     xmlns:html="http://www.w3.org/1999/xhtml">
+   <p>This page provides a list of the FHIR artifacts defined as part of this implementation guide.</p>
+   <a name="1"> </a>
+   <h3>Behavior: Capability Statements </h3>
+    <p>The following artifacts define the specific capabilities that different types of systems are expected to have in order to comply with this implementation guide.  Systems conforming to this implementation guide are expected to declare conformance to one or more of the following capability statements.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CapabilityStatement-CapabilityStatementTWCoreServer.html"
+                  title="CapabilityStatement/CapabilityStatementTWCoreServer">臺灣核心-伺服端(TW Core Server)</a>
+            </td>
+            <td>
+<p>臺灣核心實作指引(TW Core IG)伺服端(Server)之能力聲明</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CapabilityStatement-CapabilityStatementTWCoreClient.html"
+                  title="CapabilityStatement/CapabilityStatementTWCoreClient">臺灣核心-用戶端(TW Core Client)</a>
+            </td>
+            <td>
+<p>臺灣核心實作指引(TW Core IG)用戶端(Client)之能力聲明</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="2"> </a>
+   <h3>Behavior: Operation Definitions </h3>
+    <p>These are custom operations that can be supported by and/or invoked by systems conforming to this implementation guide.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="OperationDefinition-Patient-everything.html"
+                  title="OperationDefinition/Patient-everything">讀取病人(Patient)紀錄</a>
+            </td>
+            <td>
+<p>此操作用於回傳與調用與病人相關的所有Resources。回傳的Bundle type為「searchset」。至少將會回傳病人Resource本身，以及伺服器中具有的與病人相關且可供給使用者使用的任何其他Resources。伺服器將回傳支援紀錄所需的任何Resources，例如：相關的健康照護服務提供者(Practitioners)、藥品(Medications)、位置(Locations)及機構(Organizations)等。</p>
+
+<p>使用此項操作(operation)的目的是提供病人存取他們的完整紀錄，或者給健康照護提供結或其他使用者執行大量資料下載。伺服器建議應該(SHOULD)至少回傳它所擁有的、已確定的病人compartment的resources、以及從這些resources所參照的任何resources。包括二進制文件和附件。在臺灣，目前沒有強制的規定，但不排除未來有其他專案要求使用。</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="3"> </a>
+   <h3>Behavior: Search Parameters </h3>
+    <p>These define the properties by which a RESTful server can be searched.  They can also be used for sorting and including related resources.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-AllergyIntolerance-clinical-status.html"
+                  title="SearchParameter/AllergyIntolerance-clinical-status">AllergyIntolerance Clinical-Status</a>
+            </td>
+            <td>
+<p>過敏或不耐症的臨床狀態(clinicalStatus)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-AllergyIntolerance-id.html"
+                  title="SearchParameter/AllergyIntolerance-id">AllergyIntolerance ID</a>
+            </td>
+            <td>
+<p>過敏或不耐症的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Bundle-id.html" title="SearchParameter/Bundle-id">Bundle ID</a>
+            </td>
+            <td>
+<p>Bundle的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Bundle-identifier.html"
+                  title="SearchParameter/Bundle-identifier">Bundle identifier</a>
+            </td>
+            <td>
+<p>Bundle的唯一識別碼(identifier)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-CarePlan-category.html"
+                  title="SearchParameter/CarePlan-category">CarePlan category</a>
+            </td>
+            <td>
+<p>照護計畫的類別(category)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-CarePlan-date.html"
+                  title="SearchParameter/CarePlan-date">CarePlan date</a>
+            </td>
+            <td>
+<p>照護計畫的期間(period)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-CarePlan-patient.html"
+                  title="SearchParameter/CarePlan-patient">CarePlan patient</a>
+            </td>
+            <td>
+<p>照護計畫的對象(patient)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-CarePlan-status.html"
+                  title="SearchParameter/CarePlan-status">CarePlan status</a>
+            </td>
+            <td>
+<p>照護計畫的狀態(status)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-CareTeam-patient.html"
+                  title="SearchParameter/CareTeam-patient">CareTeam patient</a>
+            </td>
+            <td>
+<p>照護團隊的對象(patient)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-CareTeam-role.html"
+                  title="SearchParameter/CareTeam-role">CareTeam role</a>
+            </td>
+            <td>
+<p>照護團隊的角色(role)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-CareTeam-status.html"
+                  title="SearchParameter/CareTeam-status">CareTeam status</a>
+            </td>
+            <td>
+<p>照護團隊的狀態(status)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Composition-id.html"
+                  title="SearchParameter/Composition-id">Composition ID</a>
+            </td>
+            <td>
+<p>臨床文件架構的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Composition-status.html"
+                  title="SearchParameter/Composition-status">Composition status</a>
+            </td>
+            <td>
+<p>臨床文件架構的狀態(status)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Composition-subject.html"
+                  title="SearchParameter/Composition-subject">Composition subject</a>
+            </td>
+            <td>
+<p>臨床文件架構的病人(subject)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Composition-type.html"
+                  title="SearchParameter/Composition-type">Composition type</a>
+            </td>
+            <td>
+<p>臨床文件架構的型別(type)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Condition-abatement-date.html"
+                  title="SearchParameter/Condition-abatement-date">Condition AbatementDate</a>
+            </td>
+            <td>
+<p>病情、問題或診斷解決/緩解的日期(abatement)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Condition-clinical-status.html"
+                  title="SearchParameter/Condition-clinical-status">Condition ClinicalStatus</a>
+            </td>
+            <td>
+<p>病情、問題或診斷的臨床狀態(clinicalStatus)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Condition-code.html"
+                  title="SearchParameter/Condition-code">Condition Code</a>
+            </td>
+            <td>
+<p>病情、問題或診斷的識別(code)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Condition-id.html"
+                  title="SearchParameter/Condition-id">Condition ID</a>
+            </td>
+            <td>
+<p>病情、問題或診斷的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Condition-onset-date.html"
+                  title="SearchParameter/Condition-onset-date">Condition OnsetDate</a>
+            </td>
+            <td>
+<p>病情、問題或診斷的日期(onset)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Condition-severity.html"
+                  title="SearchParameter/Condition-severity">Condition Severity</a>
+            </td>
+            <td>
+<p>病情、問題或診斷的主觀嚴重程度(severity)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Condition-subject.html"
+                  title="SearchParameter/Condition-subject">Condition Subject</a>
+            </td>
+            <td>
+<p>有此病情、問題或診斷的病人(subject)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Coverage-patient.html"
+                  title="SearchParameter/Coverage-patient">Coverage patient</a>
+            </td>
+            <td>
+<p>保險的對象(patient)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Device-patient.html"
+                  title="SearchParameter/Device-patient">Device patient</a>
+            </td>
+            <td>
+<p>裝置的使用對象(patient)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Device-status.html"
+                  title="SearchParameter/Device-status">Device status</a>
+            </td>
+            <td>
+<p>裝置的狀態(status)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Device-type.html"
+                  title="SearchParameter/Device-type">Device type</a>
+            </td>
+            <td>
+<p>裝置的類型(type)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-DiagnosticReport-category.html"
+                  title="SearchParameter/DiagnosticReport-category">DiagnosticReport Category</a>
+            </td>
+            <td>
+<p>診斷報告的類別(category)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-DiagnosticReport-code.html"
+                  title="SearchParameter/DiagnosticReport-code">DiagnosticReport Code</a>
+            </td>
+            <td>
+<p>診斷報告的代碼(code)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-DiagnosticReport-date.html"
+                  title="SearchParameter/DiagnosticReport-date">DiagnosticReport Date</a>
+            </td>
+            <td>
+<p>診斷報告的時間(date)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-DiagnosticReport-id.html"
+                  title="SearchParameter/DiagnosticReport-id">DiagnosticReport ID</a>
+            </td>
+            <td>
+<p>診斷報告的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-DiagnosticReport-status.html"
+                  title="SearchParameter/DiagnosticReport-status">DiagnosticReport Status</a>
+            </td>
+            <td>
+<p>診斷報告的狀態(status)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-DiagnosticReport-subject.html"
+                  title="SearchParameter/DiagnosticReport-subject">DiagnosticReport Subject</a>
+            </td>
+            <td>
+<p>診斷報告的對象(subject)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-DocumentReference-id.html"
+                  title="SearchParameter/DocumentReference-id">DocumentReference ID</a>
+            </td>
+            <td>
+<p>文件參照的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-DocumentReference-status.html"
+                  title="SearchParameter/DocumentReference-status">DocumentReference Status</a>
+            </td>
+            <td>
+<p>文件參照的狀態(status)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-DocumentReference-subject.html"
+                  title="SearchParameter/DocumentReference-subject">DocumentReference Subject</a>
+            </td>
+            <td>
+<p>文件參照的對象(subject)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Encounter-class.html"
+                  title="SearchParameter/Encounter-class">Encounter Class</a>
+            </td>
+            <td>
+<p>病人就醫的分類(class)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Encounter-date.html"
+                  title="SearchParameter/Encounter-date">Encounter Date</a>
+            </td>
+            <td>
+<p>就醫的時間(date)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Encounter-id.html"
+                  title="SearchParameter/Encounter-id">Encounter ID</a>
+            </td>
+            <td>
+<p>就醫的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Encounter-identifier.html"
+                  title="SearchParameter/Encounter-identifier">Encounter Identifier</a>
+            </td>
+            <td>
+<p>就醫事件的識別碼(identifier)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Encounter-location.html"
+                  title="SearchParameter/Encounter-location">Encounter Location</a>
+            </td>
+            <td>
+<p>病人曾去過的一個或多個地點(location)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Encounter-status.html"
+                  title="SearchParameter/Encounter-status">Encounter Status</a>
+            </td>
+            <td>
+<p>就醫現況(status)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Encounter-subject.html"
+                  title="SearchParameter/Encounter-subject">Encounter Subject</a>
+            </td>
+            <td>
+<p>就醫的病人(subject)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Goal-description.html"
+                  title="SearchParameter/Goal-description">Goal description</a>
+            </td>
+            <td>
+<p>描述目標的代碼或文字(description)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Goal-lifecycle-status.html"
+                  title="SearchParameter/Goal-lifecycle-status">Goal lifecycle status</a>
+            </td>
+            <td>
+<p>目標在其整個生命週期中的狀態(lifecycle-status)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Goal-patient.html"
+                  title="SearchParameter/Goal-patient">Goal patient</a>
+            </td>
+            <td>
+<p>目標的對象(patient)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Goal-target-date.html"
+                  title="SearchParameter/Goal-target-date">Goal target date</a>
+            </td>
+            <td>
+<p>目標的預計達成時間(target.dueDate)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-ImagingStudy-id.html"
+                  title="SearchParameter/ImagingStudy-id">ImagingStudy ID</a>
+            </td>
+            <td>
+<p>影像檢查的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-ImagingStudy-status.html"
+                  title="SearchParameter/ImagingStudy-status">ImagingStudy Status</a>
+            </td>
+            <td>
+<p>影像檢查的狀態(status)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-ImagingStudy-subject.html"
+                  title="SearchParameter/ImagingStudy-subject">ImagingStudy Subject</a>
+            </td>
+            <td>
+<p>影像檢查的對象(subject)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-ImagingStudy-encounter.html"
+                  title="SearchParameter/ImagingStudy-encounter">ImagingStudy encounter</a>
+            </td>
+            <td>
+<p>影像檢查的就醫事件(encounter)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-ImagingStudy-started.html"
+                  title="SearchParameter/ImagingStudy-started">ImagingStudy started</a>
+            </td>
+            <td>
+<p>影像檢查的開始日期（時間）(started)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Immunization-date.html"
+                  title="SearchParameter/Immunization-date">Immunization date</a>
+            </td>
+            <td>
+<p>疫苗接種的時間(occurrence)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Immunization-patient.html"
+                  title="SearchParameter/Immunization-patient">Immunization patient</a>
+            </td>
+            <td>
+<p>疫苗接種的對象(patient)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Immunization-status.html"
+                  title="SearchParameter/Immunization-status">Immunization status</a>
+            </td>
+            <td>
+<p>疫苗接種的狀態(status)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Location-id.html"
+                  title="SearchParameter/Location-id">Location ID</a>
+            </td>
+            <td>
+<p>地點的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Location-address.html"
+                  title="SearchParameter/Location-address">Location address</a>
+            </td>
+            <td>
+<p>地點的地址(address)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Location-name.html"
+                  title="SearchParameter/Location-name">Location name</a>
+            </td>
+            <td>
+<p>地點的名稱(name)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Media-id.html" title="SearchParameter/Media-id">Media ID</a>
+            </td>
+            <td>
+<p>多媒體的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Media-status.html"
+                  title="SearchParameter/Media-status">Media Status</a>
+            </td>
+            <td>
+<p>多媒體的狀態(status)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Media-subject.html"
+                  title="SearchParameter/Media-subject">Media Subject</a>
+            </td>
+            <td>
+<p>多媒體的對象(subject)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Medication-code.html"
+                  title="SearchParameter/Medication-code">Medication Code</a>
+            </td>
+            <td>
+<p>藥品的代碼(code)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Medication-id.html"
+                  title="SearchParameter/Medication-id">Medication ID</a>
+            </td>
+            <td>
+<p>藥品的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-MedicationDispense-id.html"
+                  title="SearchParameter/MedicationDispense-id">MedicationDispense ID</a>
+            </td>
+            <td>
+<p>配藥/調劑藥品的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-MedicationDispense-status.html"
+                  title="SearchParameter/MedicationDispense-status">MedicationDispense Status</a>
+            </td>
+            <td>
+<p>配藥/調劑藥品的狀態(status)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-MedicationDispense-subject.html"
+                  title="SearchParameter/MedicationDispense-subject">MedicationDispense Subject</a>
+            </td>
+            <td>
+<p>配藥/調劑藥品的對象(subject)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-MedicationDispense-medication.html"
+                  title="SearchParameter/MedicationDispense-medication">MedicationDispense medication</a>
+            </td>
+            <td>
+<p>配藥/調劑藥品的藥品(medication)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-MedicationRequest-authoredon.html"
+                  title="SearchParameter/MedicationRequest-authoredon">MedicationRequest Authoredon</a>
+            </td>
+            <td>
+<p>藥品請求的最初請求時間(authoredon)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-MedicationRequest-encounter.html"
+                  title="SearchParameter/MedicationRequest-encounter">MedicationRequest Encounter</a>
+            </td>
+            <td>
+<p>藥品請求的就醫事件(encounter)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-MedicationRequest-id.html"
+                  title="SearchParameter/MedicationRequest-id">MedicationRequest ID</a>
+            </td>
+            <td>
+<p>藥品請求的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-MedicationRequest-intent.html"
+                  title="SearchParameter/MedicationRequest-intent">MedicationRequest Intent</a>
+            </td>
+            <td>
+<p>藥品請求的意圖(intent)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-MedicationRequest-status.html"
+                  title="SearchParameter/MedicationRequest-status">MedicationRequest Status</a>
+            </td>
+            <td>
+<p>藥品請求的狀態(status)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-MedicationRequest-subject.html"
+                  title="SearchParameter/MedicationRequest-subject">MedicationRequest Subject</a>
+            </td>
+            <td>
+<p>藥品請求的對象(subject)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-MedicationRequest-medication.html"
+                  title="SearchParameter/MedicationRequest-medication">MedicationRequest medication</a>
+            </td>
+            <td>
+<p>藥品請求的藥品(medication)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-MedicationStatement-id.html"
+                  title="SearchParameter/MedicationStatement-id">MedicationStatement ID</a>
+            </td>
+            <td>
+<p>用藥聲明的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-MedicationStatement-status.html"
+                  title="SearchParameter/MedicationStatement-status">MedicationStatement Status</a>
+            </td>
+            <td>
+<p>用藥聲明的狀態(status)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-MedicationStatement-subject.html"
+                  title="SearchParameter/MedicationStatement-subject">MedicationStatement Subject</a>
+            </td>
+            <td>
+<p>用藥聲明的對象(subject)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-MedicationStatement-medication.html"
+                  title="SearchParameter/MedicationStatement-medication">MedicationStatement medication</a>
+            </td>
+            <td>
+<p>用藥聲明的藥品(medication)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-MessageHeader-author.html"
+                  title="SearchParameter/MessageHeader-author">MessageHeader Author</a>
+            </td>
+            <td>
+<p>訊息表頭的撰寫者(author)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-MessageHeader-id.html"
+                  title="SearchParameter/MessageHeader-id">MessageHeader ID</a>
+            </td>
+            <td>
+<p>訊息表頭的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-MessageHeader-sender.html"
+                  title="SearchParameter/MessageHeader-sender">MessageHeader sender</a>
+            </td>
+            <td>
+<p>訊息表頭的傳送單位(sender)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Observation-category.html"
+                  title="SearchParameter/Observation-category">Observation Category</a>
+            </td>
+            <td>
+<p>檢驗檢查的類別(category)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Observation-clinical-code.html"
+                  title="SearchParameter/Observation-clinical-code">Observation Code</a>
+            </td>
+            <td>
+<p>檢驗檢查項目(code)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Observation-date.html"
+                  title="SearchParameter/Observation-date">Observation Date</a>
+            </td>
+            <td>
+<p>檢驗檢查的日期（時間）(effective)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Observation-id.html"
+                  title="SearchParameter/Observation-id">Observation ID</a>
+            </td>
+            <td>
+<p>檢驗檢查的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Observation-performer.html"
+                  title="SearchParameter/Observation-performer">Observation Performer</a>
+            </td>
+            <td>
+<p>執行檢驗檢查的人員(performer)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Observation-status.html"
+                  title="SearchParameter/Observation-status">Observation Status</a>
+            </td>
+            <td>
+<p>檢驗檢查的狀態(status)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Observation-subject.html"
+                  title="SearchParameter/Observation-subject">Observation Subject</a>
+            </td>
+            <td>
+<p>檢驗檢查有關的對象及（或）事物(subject)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Observation-lastupdated.html"
+                  title="SearchParameter/Observation-lastupdated">Observation lastupdated</a>
+            </td>
+            <td>
+<p>檢驗檢查的最後更新日期（時間）(lastupdated)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Observation-patient.html"
+                  title="SearchParameter/Observation-patient">Observation patient</a>
+            </td>
+            <td>
+<p>檢驗檢查有關的對象(patient)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Organization-id.html"
+                  title="SearchParameter/Organization-id">Organization ID</a>
+            </td>
+            <td>
+<p>機構的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Organization-identifier.html"
+                  title="SearchParameter/Organization-identifier">Organization Identifier</a>
+            </td>
+            <td>
+<p>機構的唯一識別碼(identifier)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Organization-name.html"
+                  title="SearchParameter/Organization-name">Organization Name</a>
+            </td>
+            <td>
+<p>機構的名稱(name)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Organization-type.html"
+                  title="SearchParameter/Organization-type">Organization Type</a>
+            </td>
+            <td>
+<p>機構的型別(type)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Patient-birthdate.html"
+                  title="SearchParameter/Patient-birthdate">Patient Birthdate</a>
+            </td>
+            <td>
+<p>病人的出生日期(birthdate)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Patient-gender.html"
+                  title="SearchParameter/Patient-gender">Patient Gender</a>
+            </td>
+            <td>
+<p>病人的性別(gender)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Patient-id.html"
+                  title="SearchParameter/Patient-id">Patient ID</a>
+            </td>
+            <td>
+<p>病人的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Patient-identifier.html"
+                  title="SearchParameter/Patient-identifier">Patient Identifier</a>
+            </td>
+            <td>
+<p>病人的身份識別碼(identifier)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Patient-name.html"
+                  title="SearchParameter/Patient-name">Patient Name</a>
+            </td>
+            <td>
+<p>病人的姓名(name)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Practitioner-id.html"
+                  title="SearchParameter/Practitioner-id">Practitioner ID</a>
+            </td>
+            <td>
+<p>健康照護服務提供者的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Practitioner-identifier.html"
+                  title="SearchParameter/Practitioner-identifier">Practitioner Identifier</a>
+            </td>
+            <td>
+<p>健康照護服務提供者的識別碼(identifier)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Practitioner-name.html"
+                  title="SearchParameter/Practitioner-name">Practitioner Name</a>
+            </td>
+            <td>
+<p>健康照護服務提供者的姓名(name)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-PractitionerRole-id.html"
+                  title="SearchParameter/PractitionerRole-id">PractitionerRole ID</a>
+            </td>
+            <td>
+<p>健康照護服務提供者角色的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-PractitionerRole-identifier.html"
+                  title="SearchParameter/PractitionerRole-identifier">PractitionerRole Identifier</a>
+            </td>
+            <td>
+<p>健康照護服務提供者角色的識別碼(identifier)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-PractitionerRole-specialty.html"
+                  title="SearchParameter/PractitionerRole-specialty">PractitionerRole Specialty</a>
+            </td>
+            <td>
+<p>健康照護服務提供者角色的專業(specialty)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Procedure-code.html"
+                  title="SearchParameter/Procedure-code">Procedure Code</a>
+            </td>
+            <td>
+<p>處置或手術的識別碼(code)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Procedure-date.html"
+                  title="SearchParameter/Procedure-date">Procedure Date</a>
+            </td>
+            <td>
+<p>處置或手術的日期(date)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Procedure-id.html"
+                  title="SearchParameter/Procedure-id">Procedure ID</a>
+            </td>
+            <td>
+<p>處置或手術的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Procedure-status.html"
+                  title="SearchParameter/Procedure-status">Procedure Status</a>
+            </td>
+            <td>
+<p>處置或手術或的狀態(status)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Procedure-subject.html"
+                  title="SearchParameter/Procedure-subject">Procedure Subject</a>
+            </td>
+            <td>
+<p>處置或手術服務的對象(subject)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Provenance-id.html"
+                  title="SearchParameter/Provenance-id">Provenance ID</a>
+            </td>
+            <td>
+<p>出處的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Provenance-patient.html"
+                  title="SearchParameter/Provenance-patient">Provenance Patient</a>
+            </td>
+            <td>
+<p>出處的對象(patient)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-QuestionnaireResponse-authored.html"
+                  title="SearchParameter/QuestionnaireResponse-authored">QuestionnaireResponse authored</a>
+            </td>
+            <td>
+<p>問卷題目回覆的日期(authored)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-QuestionnaireResponse-id.html"
+                  title="SearchParameter/QuestionnaireResponse-id">QuestionnaireResponse id</a>
+            </td>
+            <td>
+<p>問卷題目回覆的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-QuestionnaireResponse-patient.html"
+                  title="SearchParameter/QuestionnaireResponse-patient">QuestionnaireResponse patient</a>
+            </td>
+            <td>
+<p>問卷題目回覆的對象(patient)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-QuestionnaireResponse-questionnaire.html"
+                  title="SearchParameter/QuestionnaireResponse-questionnaire">QuestionnaireResponse questionnaire</a>
+            </td>
+            <td>
+<p>問卷題目回覆的問卷(questionnaire)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-QuestionnaireResponse-status.html"
+                  title="SearchParameter/QuestionnaireResponse-status">QuestionnaireResponse status</a>
+            </td>
+            <td>
+<p>問卷題目回覆的狀態(status)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-RelatedPerson-id.html"
+                  title="SearchParameter/RelatedPerson-id">RelatedPerson ID</a>
+            </td>
+            <td>
+<p>相關人士的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-RelatedPerson-name.html"
+                  title="SearchParameter/RelatedPerson-name">RelatedPerson name</a>
+            </td>
+            <td>
+<p>相關人士的姓名(name)，該查詢可能與 HumanName 中的任何字串匹配，包括完整的中文姓名(text)、英文姓(family)、英文名(given)、姓名前面的頭銜(prefix)、姓名後面的稱謂(suffix)。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-RelatedPerson-patient.html"
+                  title="SearchParameter/RelatedPerson-patient">RelatedPerson patient</a>
+            </td>
+            <td>
+<p>與該相關人士有關係的病人(patient)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-ServiceRequest-authored.html"
+                  title="SearchParameter/ServiceRequest-authored">ServiceRequest authored</a>
+            </td>
+            <td>
+<p>簽署服務請求的日期(authored)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-ServiceRequest-category.html"
+                  title="SearchParameter/ServiceRequest-category">ServiceRequest category</a>
+            </td>
+            <td>
+<p>服務請求的類別(category)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-ServiceRequest-code.html"
+                  title="SearchParameter/ServiceRequest-code">ServiceRequest code</a>
+            </td>
+            <td>
+<p>服務請求項目(code)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-ServiceRequest-id.html"
+                  title="SearchParameter/ServiceRequest-id">ServiceRequest id</a>
+            </td>
+            <td>
+<p>服務請求的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-ServiceRequest-patient.html"
+                  title="SearchParameter/ServiceRequest-patient">ServiceRequest patient</a>
+            </td>
+            <td>
+<p>服務請求的對象(patient)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-ServiceRequest-status.html"
+                  title="SearchParameter/ServiceRequest-status">ServiceRequest status</a>
+            </td>
+            <td>
+<p>服務請求的狀態(status)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Specimen-id.html"
+                  title="SearchParameter/Specimen-id">Specimen ID</a>
+            </td>
+            <td>
+<p>檢體的邏輯性ID</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Specimen-status.html"
+                  title="SearchParameter/Specimen-status">Specimen Status</a>
+            </td>
+            <td>
+<p>檢體的狀態(status)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Specimen-identifier.html"
+                  title="SearchParameter/Specimen-identifier">Specimen identifier</a>
+            </td>
+            <td>
+<p>檢體的識別碼(identifier)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-Specimen-subject.html"
+                  title="SearchParameter/Specimen-subject">Specimen subject</a>
+            </td>
+            <td>
+<p>檢體的病人(subject)</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="4"> </a>
+   <h3>Structures: Logical Models </h3>
+    <p>These define data models that represent the domain covered by this implementation guide in more business-friendly terms than the underlying FHIR resources.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-TWPractitioner.html"
+                  title="StructureDefinition/TWPractitioner">臺灣核心-健康照護服務提供者(TW Core Practitioner)之資料模型</a>
+            </td>
+            <td>
+<p>臺灣核心-健康照護服務提供者(TW Core Practitioner)之資料模型</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-TWPractitionerRole.html"
+                  title="StructureDefinition/TWPractitionerRole">臺灣核心-健康照護服務提供者角色(TW Core PractitionerRole) 之資料模型</a>
+            </td>
+            <td>
+<p>臺灣核心-健康照護服務提供者角色(TW Core PractitionerRole) 之資料模型</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-TWLocation.html"
+                  title="StructureDefinition/TWLocation">臺灣核心-地點(TW Core Location) 之資料模型</a>
+            </td>
+            <td>
+<p>臺灣核心-地點(TW Core Location) 之資料模型</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-TWMedia.html"
+                  title="StructureDefinition/TWMedia">臺灣核心-多媒體(TW Core Media) 之資料模型</a>
+            </td>
+            <td>
+<p>臺灣核心-多媒體(TW Core Media) 之資料模型</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-TWEncounter.html"
+                  title="StructureDefinition/TWEncounter">臺灣核心-就醫事件(TW Core Encounter) 之資料模型</a>
+            </td>
+            <td>
+<p>臺灣核心-就醫事件(TW Core Encounter) 之資料模型</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-TWImagingStudy.html"
+                  title="StructureDefinition/TWImagingStudy">臺灣核心-影像檢查(TW Core ImagingStudy) 之資料模型</a>
+            </td>
+            <td>
+<p>臺灣核心-影像檢查(TW Core ImagingStudy) 之資料模型</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-TWDocumentReference.html"
+                  title="StructureDefinition/TWDocumentReference">臺灣核心-文件參照(TW Core DocumentReference) 之資料模型</a>
+            </td>
+            <td>
+<p>臺灣核心-文件參照(TW Core DocumentReference) 之資料模型</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-TWOrganization.html"
+                  title="StructureDefinition/TWOrganization">臺灣核心-機構(TW Core Organization)之資料模型</a>
+            </td>
+            <td>
+<p>臺灣核心-機構(TW Core Organization)之資料模型</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-TWObservation.html"
+                  title="StructureDefinition/TWObservation">臺灣核心-檢驗檢查(TW Core Observation) 之資料模型</a>
+            </td>
+            <td>
+<p>臺灣核心-檢驗檢查(TW Core Observation) 之資料模型</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-TWSpecimen.html"
+                  title="StructureDefinition/TWSpecimen">臺灣核心-檢體(TW Core Specimen) 之資料模型</a>
+            </td>
+            <td>
+<p>臺灣核心-檢體(TW Core Specimen) 之資料模型</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-TWMedicationStatement.html"
+                  title="StructureDefinition/TWMedicationStatement">臺灣核心-用藥聲明(TW Core  MedicationStatement) 之資料模型</a>
+            </td>
+            <td>
+<p>臺灣核心-用藥聲明(TW Core  MedicationStatement) 之資料模型</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-TWPatient.html"
+                  title="StructureDefinition/TWPatient">臺灣核心-病人(TW Core Patient)之資料模型</a>
+            </td>
+            <td>
+<p>臺灣核心-病人(TW Core Patient)之資料模型</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-TWCondition.html"
+                  title="StructureDefinition/TWCondition">臺灣核心-病情、問題或診斷(TW Core Condition) 之資料模型</a>
+            </td>
+            <td>
+<p>臺灣核心-病情、問題或診斷(TW Core Condition) 之資料模型</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-TWComposition.html"
+                  title="StructureDefinition/TWComposition">臺灣核心-臨床文件架構(TW Core Composition) 之資料模型</a>
+            </td>
+            <td>
+<p>臺灣核心-臨床文件架構(TW Core Composition) 之資料模型</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-TWMedication.html"
+                  title="StructureDefinition/TWMedication">臺灣核心-藥品(TW Core Medication) 之資料模型</a>
+            </td>
+            <td>
+<p>臺灣核心-藥品(TW Core Medication) 之資料模型</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-TWMedicationRequest.html"
+                  title="StructureDefinition/TWMedicationRequest">臺灣核心-藥品請求(TW Core MedicationRequest) 之資料模型</a>
+            </td>
+            <td>
+<p>臺灣核心-藥品請求(TW Core MedicationRequest) 之資料模型</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-TWProcedure.html"
+                  title="StructureDefinition/TWProcedure">臺灣核心-處置或手術(TW Core Procedure)之資料模型</a>
+            </td>
+            <td>
+<p>臺灣核心-處置或手術(TW Core Procedure)之資料模型</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-TWMessageHeader.html"
+                  title="StructureDefinition/TWMessageHeader">臺灣核心-訊息表頭(TW Core MessageHeader) 之資料模型</a>
+            </td>
+            <td>
+<p>臺灣核心-訊息表頭(TW Core MessageHeader) 之資料模型</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-TWDiagnosticReport.html"
+                  title="StructureDefinition/TWDiagnosticReport">臺灣核心-診斷報告(TW Core DiagnosticReport) 之資料模型</a>
+            </td>
+            <td>
+<p>臺灣核心-診斷報告(TW Core DiagnosticReport) 之資料模型</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-TWBundle.html"
+                  title="StructureDefinition/TWBundle">臺灣核心-資料交換基本單位(TW Core Bundle) 之資料模型</a>
+            </td>
+            <td>
+<p>臺灣核心-資料交換基本單位(TW Core Bundle) 之資料模型</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-TWAllergyIntolerance.html"
+                  title="StructureDefinition/TWAllergyIntolerance">臺灣核心-過敏或不耐症(TW Core AllergyIntolerance) 之資料模型</a>
+            </td>
+            <td>
+<p>臺灣核心-過敏或不耐症(TW Core AllergyIntolerance) 之資料模型</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-TWMedicationDispense.html"
+                  title="StructureDefinition/TWMedicationDispense">臺灣核心-配藥或藥品調劑(TW Core MedicationDispense) 之資料模型</a>
+            </td>
+            <td>
+<p>臺灣核心-配藥或藥品調劑(TW Core MedicationDispense) 之資料模型</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="5"> </a>
+   <h3>Structures: Resource Profiles </h3>
+    <p>These define constraints on FHIR resources for systems conforming to this implementation guide.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Location-twcore.html"
+                  title="StructureDefinition/Location-twcore">TW Core  Location</a>
+            </td>
+            <td>
+<p>此臺灣核心-地點（TW Core  Location） Profile說明本IG如何進一步定義FHIR的Location Resource以呈現地點的詳細資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-MedicationStatement-twcore.html"
+                  title="StructureDefinition/MedicationStatement-twcore">TW Core  MedicationStatement</a>
+            </td>
+            <td>
+<p>此臺灣核心-用藥聲明（TW Core  MedicationStatement） Profile說明本IG如何進一步定義FHIR的MedicationStatement Resource以呈現用藥聲明的詳細資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-AllergyIntolerance-twcore.html"
+                  title="StructureDefinition/AllergyIntolerance-twcore">TW Core AllergyIntolerance</a>
+            </td>
+            <td>
+<p>此臺灣核心-過敏或不耐症（TW Core AllergyIntolerance） Profile說明本IG如何進一步定義FHIR的AllergyIntolerance Resource以呈現過敏與不耐症的詳細資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Bundle-twcore.html"
+                  title="StructureDefinition/Bundle-twcore">TW Core Bundle</a>
+            </td>
+            <td>
+<p>此臺灣核心-資料交換基本單位（TW Core Bundle） Profile說明本IG如何進一步定義FHIR的Bundle Resource以呈現資料交換基本單位的詳細資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Bundle-document-twcore.html"
+                  title="StructureDefinition/Bundle-document-twcore">TW Core Bundle Document</a>
+            </td>
+            <td>
+<p>此臺灣核心-資料交換基本單位-文件（TW Core Bundle Document） Profile說明本IG如何進一步定義臺灣核心-資料交換基本單位(TW Core Bundle） Profile以呈現 Bundle 文件 的詳細資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Bundle-message-twcore.html"
+                  title="StructureDefinition/Bundle-message-twcore">TW Core Bundle Message</a>
+            </td>
+            <td>
+<p>此臺灣核心-資料交換基本單位-訊息（TW Core Bundle Message） Profile說明本IG如何進一步定義臺灣核心-資料交換基本單位(TW Core Bundle） Profile以呈現 Bundle Message 的詳細資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-CarePlan-twcore.html"
+                  title="StructureDefinition/CarePlan-twcore">TW Core CarePlan</a>
+            </td>
+            <td>
+<p>此臺灣核心-照護計畫(TW Core CarePlan) Profile 說明本 IG 如何進一步定義 FHIR 的 CarePlan Resource 以呈現照護計畫資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-CareTeam-twcore.html"
+                  title="StructureDefinition/CareTeam-twcore">TW Core CareTeam</a>
+            </td>
+            <td>
+<p>此臺灣核心-照護團隊(TW Core CareTeam) Profile 說明本 IG 如何進一步定義 FHIR 的 CareTeam Resource 以呈現照護團隊資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Composition-twcore.html"
+                  title="StructureDefinition/Composition-twcore">TW Core Composition</a>
+            </td>
+            <td>
+<p>此臺灣核心-臨床文件架構（TW Core Composition） Profile說明本IG如何進一步定義FHIR的Composition Resource以呈現臨床文件架構的詳細資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Condition-twcore.html"
+                  title="StructureDefinition/Condition-twcore">TW Core Condition</a>
+            </td>
+            <td>
+<p>此臺灣核心-病情、問題或診斷（TW Core Condition） Profile說明本IG如何進一步定義FHIR的Condition Resource以呈現有關病情、問題或診斷的詳細資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Coverage-twcore.html"
+                  title="StructureDefinition/Coverage-twcore">TW Core Coverage</a>
+            </td>
+            <td>
+<p>此臺灣核心-給付範圍(TW Core Coverage) Profile 說明本 IG 如何進一步定義 FHIR 的 Coverage Resource 以呈現給付範圍資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-DiagnosticReport-twcore.html"
+                  title="StructureDefinition/DiagnosticReport-twcore">TW Core DiagnosticReport</a>
+            </td>
+            <td>
+<p>此臺灣核心-診斷報告（TW Core DiagnosticReport） Profile說明本IG如何進一步定義FHIR的DiagnosticReport Resource以呈現診斷報告。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-DocumentReference-twcore.html"
+                  title="StructureDefinition/DocumentReference-twcore">TW Core DocumentReference</a>
+            </td>
+            <td>
+<p>此臺灣核心-文件參照（TW Core DocumentReference） Profile說明本IG如何進一步定義FHIR的DocumentReference Resource以呈現文件參照的詳細資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Encounter-twcore.html"
+                  title="StructureDefinition/Encounter-twcore">TW Core Encounter</a>
+            </td>
+            <td>
+<p>此臺灣核心-就醫事件（TW Core Encounter） Profile說明本IG如何進一步定義FHIR的Encounter Resource以呈現就醫事件。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Goal-twcore.html"
+                  title="StructureDefinition/Goal-twcore">TW Core Goal</a>
+            </td>
+            <td>
+<p>此臺灣核心-目標（TW Core Goal） Profile說明本IG如何進一步定義FHIR的Goal Resource以呈現目標資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-ImagingStudy-twcore.html"
+                  title="StructureDefinition/ImagingStudy-twcore">TW Core ImagingStudy</a>
+            </td>
+            <td>
+<p>此臺灣核心-影像檢查（TW Core ImagingStudy） Profile說明本IG如何進一步定義FHIR的ImagingStudy Resource以呈現影像檢查的詳細資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Immunization-twcore.html"
+                  title="StructureDefinition/Immunization-twcore">TW Core Immunization</a>
+            </td>
+            <td>
+<p>此臺灣核心-疫苗接種 (TW Core Immunization) Profile 說明本 IG 如何進一步定義 FHIR 的 Immunization Resource 以呈現疫苗接種資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Device-twcore.html"
+                  title="StructureDefinition/Device-twcore">TW Core Implantable Device</a>
+            </td>
+            <td>
+<p>此臺灣核心-植入式裝置（TW Core Implantable Device） Profile說明本IG如何進一步定義FHIR的Device Resource以呈現植入式裝置資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Media-twcore.html"
+                  title="StructureDefinition/Media-twcore">TW Core Media</a>
+            </td>
+            <td>
+<p>此臺灣核心-多媒體（TW Core Media） Profile說明本IG如何進一步定義FHIR的Media Resource以呈現多媒體的詳細資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Medication-twcore.html"
+                  title="StructureDefinition/Medication-twcore">TW Core Medication</a>
+            </td>
+            <td>
+<p>此臺灣核心-藥品（TW Core Medication） Profile說明本IG如何進一步定義FHIR的Medication Resource以呈現藥品的詳細資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-MedicationDispense-twcore.html"
+                  title="StructureDefinition/MedicationDispense-twcore">TW Core MedicationDispense</a>
+            </td>
+            <td>
+<p>此臺灣核心-配藥或藥品調劑（TW Core MedicationDispense） Profile說明本IG如何進一步定義FHIR的MedicationDispense Resource以呈現配藥或藥品調劑的詳細資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-MedicationRequest-twcore.html"
+                  title="StructureDefinition/MedicationRequest-twcore">TW Core MedicationRequest</a>
+            </td>
+            <td>
+<p>此臺灣核心-藥品請求（TW Core MedicationRequest） Profile說明本IG如何進一步定義FHIR的MedicationRequest Resource以呈現藥品請求的詳細資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-MessageHeader-twcore.html"
+                  title="StructureDefinition/MessageHeader-twcore">TW Core MessageHeader</a>
+            </td>
+            <td>
+<p>此臺灣核心-訊息表頭（TW Core MessageHeader） Profile說明本IG如何進一步定義FHIR的MessageHeader Resource以呈現訊息表頭的詳細資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-averageBloodPressure-twcore.html"
+                  title="StructureDefinition/Observation-averageBloodPressure-twcore">TW Core Observation Average Blood Pressure</a>
+            </td>
+            <td>
+<p>此臺灣核心-平均血壓（TW Core Observation Average Blood Pressure）Profile 說明本 IG 如何進一步定義 FHIR 的 Observation Resource 以呈現平均血壓資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-bmi-twcore.html"
+                  title="StructureDefinition/Observation-bmi-twcore">TW Core Observation BMI</a>
+            </td>
+            <td>
+<p>此臺灣核心-身體質量指數（TW Core Observation BMI） Profile說明本IG如何進一步定義臺灣核心-生命體徵（TW Core Observation Vital Signs） Profile以呈現身體質量指數資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-bloodPressure-twcore.html"
+                  title="StructureDefinition/Observation-bloodPressure-twcore">TW Core Observation Blood Pressure</a>
+            </td>
+            <td>
+<p>此臺灣核心-血壓（TW Core Observation Blood Pressure） Profile說明本IG如何進一步定義臺灣核心-生命體徵（TW Core Observation Vital Signs） Profile以呈現血壓資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-body-height-twcore.html"
+                  title="StructureDefinition/Observation-body-height-twcore">TW Core Observation Body Height</a>
+            </td>
+            <td>
+<p>此臺灣核心-身高 (TW Core Observation Body Height) Profile 說明本 IG 如何進一步定義臺灣核心-生命體徵 (TW Core Observation Vital Signs) Profile 以呈現身高資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-body-temperature-twcore.html"
+                  title="StructureDefinition/Observation-body-temperature-twcore">TW Core Observation Body Temperature</a>
+            </td>
+            <td>
+<p>此臺灣核心-體溫 (TW Core Observation Body Temperature) Profile 說明本 IG 如何進一步定義臺灣核心-生命體徵 (TW Core Observation Vital Signs) Profile 以呈現體溫資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-body-weight-twcore.html"
+                  title="StructureDefinition/Observation-body-weight-twcore">TW Core Observation Body Weight</a>
+            </td>
+            <td>
+<p>此臺灣核心-體重（TW Core Observation Body Weight）Profile 說明本 IG 如何進一步定義臺灣核心-生命體徵（TW Core Observation Vital Signs）Profile 以呈現體重資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-careExperiencePreference-twcore.html"
+                  title="StructureDefinition/Observation-careExperiencePreference-twcore">TW Core Observation Care Experience Preference</a>
+            </td>
+            <td>
+<p>此臺灣核心-病人照護偏好註記（TW Core Observation Care Experience Preference）Profile 說明本 IG 如何進一步定義 FHIR 的 Observation Resource 以呈現照護經驗偏好資料。<br />
+(可填寫文字或代碼等說明)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-clinical-result-twcore.html"
+                  title="StructureDefinition/Observation-clinical-result-twcore">TW Core Observation Clinical Result</a>
+            </td>
+            <td>
+<p>此臺灣核心-臨床檢驗檢查（TW Core Observation Clinical Result） Profile說明本IG如何進一步定義FHIR的Observation Resource以呈現臨床檢驗檢查資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-ecg-twcore.html"
+                  title="StructureDefinition/Observation-ecg-twcore">TW Core Observation ECG</a>
+            </td>
+            <td>
+<p>此臺灣核心-心電圖（TW Core Observation ECG） Profile說明本IG如何進一步定義FHIR的Observation Resource以呈現心電圖（ECG/EKG）資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-head-circumference-twcore.html"
+                  title="StructureDefinition/Observation-head-circumference-twcore">TW Core Observation Head Circumference</a>
+            </td>
+            <td>
+<p>此臺灣核心-頭圍（TW Core Observation Head Circumference） Profile說明本IG如何進一步定義臺灣核心-生命體徵（TW Core Observation Vital Signs） Profile以呈現頭圍資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-heart-rate-twcore.html"
+                  title="StructureDefinition/Observation-heart-rate-twcore">TW Core Observation Heart Rate</a>
+            </td>
+            <td>
+<p>此臺灣核心-心率 (TW Core Observation Heart Rate) Profile 說明本 IG 如何進一步定義臺灣核心-生命體徵 (TW Core Observation Vital Signs) Profile 以呈現心率資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-laboratoryResult-twcore.html"
+                  title="StructureDefinition/Observation-laboratoryResult-twcore">TW Core Observation Laboratory Result</a>
+            </td>
+            <td>
+<p>此臺灣核心-實驗室檢驗檢查（TW Core Observation Laboratory Result） Profile說明本IG如何進一步定義FHIR的Observation Resource以呈現檢驗檢查資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-occupation-twcore.html"
+                  title="StructureDefinition/Observation-occupation-twcore">TW Core Observation Occupation</a>
+            </td>
+            <td>
+<p>此臺灣核心-職業（TW Core Observation Occupation） Profile說明本IG如何進一步定義FHIR的Observation Resource以呈現職業資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-pediatric-head-circumference-twcore.html"
+                  title="StructureDefinition/Observation-pediatric-head-circumference-twcore">TW Core Observation Pediatric Head Occipital Frontal Circumference Percentile</a>
+            </td>
+            <td>
+<p>此臺灣核心-兒童頭圍百分位數（TW Core Observation Pediatric Head Occipital Frontal Circumference Percentile） Profile 說明本IG如何進一步定義臺灣核心-生命體徵（TW Core Observation Vital Signs） Profile 以呈現兒童頭圍百分位數資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-pregnancy-intent-twcore.html"
+                  title="StructureDefinition/Observation-pregnancy-intent-twcore">TW Core Observation Pregnancy Intent</a>
+            </td>
+            <td>
+<p>此臺灣核心-妊娠計畫（TW Core Observation Pregnancy Intent） Profile 說明本 IG 如何進一步定義 FHIR 的 Observation Resource 以呈現妊娠計畫資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-pregnancy-status-twcore.html"
+                  title="StructureDefinition/Observation-pregnancy-status-twcore">TW Core Observation Pregnancy Status</a>
+            </td>
+            <td>
+<p>此臺灣核心-妊娠狀態 (TW Core Observation Pregnancy Status) Profile 說明本 IG 如何進一步定義 FHIR 的 Observation Resource 以呈現妊娠狀態資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-pulse-oximetry-twcore.html"
+                  title="StructureDefinition/Observation-pulse-oximetry-twcore">TW Core Observation Pulse Oximetry</a>
+            </td>
+            <td>
+<p>此臺灣核心-脈搏血氧飽和度（TW Core Observation Pulse Oximetry）Profile 說明本 IG 如何進一步定義臺灣核心-生命體徵（TW Core Observation Vital Signs） Profile 以呈現脈搏血氧飽和度資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-respiratory-rate-twcore.html"
+                  title="StructureDefinition/Observation-respiratory-rate-twcore">TW Core Observation Respiratory Rate</a>
+            </td>
+            <td>
+<p>此臺灣核心-呼吸速率（TW Core Observation Respiratory Rate）Profile 說明本IG如何進一步定義臺灣核心-生命體徵（TW Core Observation Vital Signs） Profile 以呈現呼吸速率資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-screening-assessment-twcore.html"
+                  title="StructureDefinition/Observation-screening-assessment-twcore">TW Core Observation Screening Assessment</a>
+            </td>
+            <td>
+<p>此臺灣核心-健康狀態篩檢與評估 (TW Core Observation Screening Assessment) Profile 說明本 IG 如何進一步定義 FHIR 的 Observation Resource 以呈現健康狀態篩檢與評估資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-sexual-orientation-twcore.html"
+                  title="StructureDefinition/Observation-sexual-orientation-twcore">TW Core Observation Sexual Orientation</a>
+            </td>
+            <td>
+<p>此臺灣核心-性傾向 (TW Core Observation Sexual Orientation) Profile 說明本 IG 如何進一步定義 FHIR 的 Observation Resource 以呈現性傾向資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-smoking-status-twcore.html"
+                  title="StructureDefinition/Observation-smoking-status-twcore">TW Core Observation Smoking Status</a>
+            </td>
+            <td>
+<p>此臺灣核心-吸菸狀態 (TW Core Observation Smoking Status) Profile 說明本 IG 如何進一步定義 FHIR 的 Observation Resource 以呈現吸菸狀態資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-treatment-intervention-preference-twcore.html"
+                  title="StructureDefinition/Observation-treatment-intervention-preference-twcore">TW Core Observation Treatment Intervention Preference</a>
+            </td>
+            <td>
+<p>此臺灣核心-病人治療偏好註記（TW Core Observation Treatment Intervention Preference） Profile說明本IG如何進一步定義FHIR的Observation Profile以呈現病人治療偏好註記資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-vitalSigns-twcore.html"
+                  title="StructureDefinition/Observation-vitalSigns-twcore">TW Core Observation Vital Signs</a>
+            </td>
+            <td>
+<p>此臺灣核心-生命體徵（TW Core Observation Vital Signs） Profile說明本IG如何進一步定義FHIR的Vital Signs Profile以呈現生命體徵資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Organization-twcore.html"
+                  title="StructureDefinition/Organization-twcore">TW Core Organization</a>
+            </td>
+            <td>
+<p>此臺灣核心-機構（TW Core Organization）Profile說明本IG如何進一步定義FHIR的Organization Resource以呈現機構基本資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Organization-co-twcore.html"
+                  title="StructureDefinition/Organization-co-twcore">TW Core Organization Company</a>
+            </td>
+            <td>
+<p>此臺灣核心-公司行號（TW Core Organization Company） Profile說明本IG如何進一步定義臺灣核心-機構（TW Core Organization） Profile以呈現機構基本資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Organization-govt-twcore.html"
+                  title="StructureDefinition/Organization-govt-twcore">TW Core Organization Government</a>
+            </td>
+            <td>
+<p>此臺灣核心-政府機構（TW Core Organization Government） Profile說明本IG如何進一步定義臺灣核心-機構（TW Core Organization） Profile以呈現機構基本資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Organization-hosp-twcore.html"
+                  title="StructureDefinition/Organization-hosp-twcore">TW Core Organization Hospital Department</a>
+            </td>
+            <td>
+<p>此臺灣核心-醫事機構（TW Core Organization Hospital Department） Profile說明本IG如何進一步定義臺灣核心-機構（TW Core Organization） Profile以呈現機構基本資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Patient-twcore.html"
+                  title="StructureDefinition/Patient-twcore">TW Core Patient</a>
+            </td>
+            <td>
+<p>此臺灣核心-病人（TW Core Patient） Profile說明本IG如何進一步定義FHIR的Patient Resource以呈現基本資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-pediatric-bmi-age-twcore.html"
+                  title="StructureDefinition/Observation-pediatric-bmi-age-twcore">TW Core Pediatric BMI for Age Observation</a>
+            </td>
+            <td>
+<p>此臺灣核心-兒童及青少年身體質量指數 (TW Core Pediatric BMI for Age Observation) Profile 說明本 IG 如何進一步定義臺灣核心-生命體徵 (TW Core Observation Vital Signs) Profile 以呈現兒童及青少年身體質量指數資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-pediatric-weight-height-twcore.html"
+                  title="StructureDefinition/Observation-pediatric-weight-height-twcore">TW Core Pediatric Weight for Height Observation</a>
+            </td>
+            <td>
+<p>此臺灣核心-兒童生長曲線（TW Core Pediatric Weight for Height Observation）Profile說明本IG如何進一步定義臺灣核心-生命體徵（TW Core Observation Vital Signs） Profile以呈現兒童生長曲線資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Practitioner-twcore.html"
+                  title="StructureDefinition/Practitioner-twcore">TW Core Practitioner</a>
+            </td>
+            <td>
+<p>tifier:residentNumber欄位的identifier.system改為 = http://www.immigration.gov.tw。</p>
+
+<p>此臺灣核心-健康照護服務提供者（TW Core Practitioner） Profile說明本IG如何進一步定義FHIR的Practitioner Resource以呈現健康照護服務提供者基本資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-PractitionerRole-twcore.html"
+                  title="StructureDefinition/PractitionerRole-twcore">TW Core PractitionerRole</a>
+            </td>
+            <td>
+<p>此臺灣核心-健康照護服務提供者角色（TW Core PractitionerRole） Profile說明本IG如何進一步定義FHIR的PractitionerRole Resource以呈現健康照護服務提供者角色的詳細資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Procedure-twcore.html"
+                  title="StructureDefinition/Procedure-twcore">TW Core Procedure</a>
+            </td>
+            <td>
+<p>此臺灣核心-處置或手術（TW Core Procedure） Profile說明本IG如何進一步定義FHIR的Procedure Resource以呈現處置或手術基本資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Provenance-twcore.html"
+                  title="StructureDefinition/Provenance-twcore">TW Core Provenance</a>
+            </td>
+            <td>
+<p>此臺灣核心-出處（TW Core Provenance） Profile說明本IG如何進一步定義FHIR的Provenance Resource以呈現出處資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-QuestionnaireResponse-twcore.html"
+                  title="StructureDefinition/QuestionnaireResponse-twcore">TW Core QuestionnaireResponse</a>
+            </td>
+            <td>
+<p>此臺灣核心-問卷題目回覆（TW Core QuestionnaireResponse）Profile說明本IG如何進一步定義FHIR的QuestionnaireResponse  Resource以呈現問卷題目回覆資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-RelatedPerson-twcore.html"
+                  title="StructureDefinition/RelatedPerson-twcore">TW Core RelatedPerson</a>
+            </td>
+            <td>
+<p>此臺灣核心-相關人士（TW Core RelatedPerson） Profile說明本IG如何進一步定義FHIR的RelatedPerson Resource以呈現相關人士資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-ServiceRequest-twcore.html"
+                  title="StructureDefinition/ServiceRequest-twcore">TW Core ServiceRequest</a>
+            </td>
+            <td>
+<p>此臺灣核心-服務請求（TW Core ServiceRequest） Profile說明本IG如何進一步定義FHIR的ServiceRequest Resource以呈現服務請求資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Observation-simple-twcore.html"
+                  title="StructureDefinition/Observation-simple-twcore">TW Core Simple Observation</a>
+            </td>
+            <td>
+<p>此臺灣核心-通用檢驗檢查（TW Core Simple Observation） Profile說明本IG如何進一步定義FHIR的Observation Resource以呈現通用檢驗檢查資料。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Specimen-twcore.html"
+                  title="StructureDefinition/Specimen-twcore">TW Core Specimen</a>
+            </td>
+            <td>
+<p>此臺灣核心-檢體（TW Core Specimen） Profile說明本IG如何進一步定義FHIR的Specimen Resource以呈現檢體的詳細資料。</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="6"> </a>
+   <h3>Structures: Data Type Profiles </h3>
+    <p>These define constraints on FHIR data types for systems conforming to this implementation guide.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-CodeableConcept-tw.html"
+                  title="StructureDefinition/CodeableConcept-tw">TW CodeableConcept</a>
+            </td>
+            <td>
+<p>此臺灣CodeableConcept Profile說明本IG如何進一步定義FHIR的CodeableConcept資料類型以呈現CodeableConcept  [<a href="http://build.fhir.org/versions.html#maturity"><em>FMM1</em></a>]</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Coding-tw.html"
+                  title="StructureDefinition/Coding-tw">TW Coding</a>
+            </td>
+            <td>
+<p>此臺灣Coding Profile說明本IG如何進一步定義FHIR的Coding資料類型以呈現Coding  [<a href="http://build.fhir.org/versions.html#maturity"><em>FMM1</em></a>]</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-Address-tw.html"
+                  title="StructureDefinition/Address-tw">TW Core Address</a>
+            </td>
+            <td>
+<p>此臺灣核心-地址（TW Core Address） Profile說明本IG如何進一步定義FHIR的Address資料類型以呈現臺灣地址。<br />
+本Profile之擴充的資料項目（Extension）為參照<a href="https://www.eck.org.tw/wp-content/uploads/2019/10/ECK_FIRSTVIEW_INFOR.pdf">初診基本資料表</a>之欄位與<a href="https://www.post.gov.tw/post/internet/Postal/sz_a_e_ta1.jsp">中華郵政地址英譯寫法</a>，若貴機構有詳細地址資訊之需求，可依情況填選；若無需區分詳細地址資訊，可使用原生欄位<code class="language-plaintext highlighter-rouge">text</code>、<code class="language-plaintext highlighter-rouge">line</code>、<code class="language-plaintext highlighter-rouge">district</code>呈現。</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="7"> </a>
+   <h3>Structures: Extension Definitions </h3>
+    <p>These define constraints on FHIR data types for systems conforming to this implementation guide.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-identifier-suffix.html"
+                  title="StructureDefinition/identifier-suffix">Identifier Suffix</a>
+            </td>
+            <td>
+<ul>
+  <li>增加Practitioner.identifier.type.coding.code欄位也可使用此Extension，以利實務專案使用</li>
+</ul>
+
+<p>識別碼後綴詞</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-person-age.html"
+                  title="StructureDefinition/person-age">Person Age</a>
+            </td>
+            <td>
+<p>年齡</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-questionnaire-url.html"
+                  title="StructureDefinition/questionnaire-url">Questionnaire Url</a>
+            </td>
+            <td>
+<p>Questionnaire URI</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-tw-alley.html"
+                  title="StructureDefinition/tw-alley">TW Alley</a>
+            </td>
+            <td>
+<p>臺灣地址欄位-弄</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-tw-floor.html"
+                  title="StructureDefinition/tw-floor">TW Floor</a>
+            </td>
+            <td>
+<p>臺灣地址欄位-樓</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-tw-lane.html"
+                  title="StructureDefinition/tw-lane">TW Lane</a>
+            </td>
+            <td>
+<p>臺灣地址欄位-巷</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-tw-neighborhood.html"
+                  title="StructureDefinition/tw-neighborhood">TW Neighborhood</a>
+            </td>
+            <td>
+<p>臺灣地址欄位-鄰</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-tw-number.html"
+                  title="StructureDefinition/tw-number">TW Number</a>
+            </td>
+            <td>
+<p>臺灣地址欄位-號</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-tw-postal-code.html"
+                  title="StructureDefinition/tw-postal-code">TW Postal code</a>
+            </td>
+            <td>
+<p>臺灣郵遞區號</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-tw-room.html"
+                  title="StructureDefinition/tw-room">TW Room</a>
+            </td>
+            <td>
+<p>臺灣地址欄位-室</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-tw-section.html"
+                  title="StructureDefinition/tw-section">TW Section</a>
+            </td>
+            <td>
+<p>臺灣地址欄位-段</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-tw-village.html"
+                  title="StructureDefinition/tw-village">TW Village</a>
+            </td>
+            <td>
+<p>臺灣地址欄位-村(里)</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="8"> </a>
+   <h3>Terminology: Value Sets </h3>
+    <p>These define sets of codes used by systems conforming to this implementation guide.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-AcquisitionModality.html"
+                  title="ValueSet/AcquisitionModality">Acquisition Modality</a>
+            </td>
+            <td>
+<p>此值集為 DICOM CID 29 Acquisition Modality 的本地定義，用於解決 IG Publisher 無法解析外部連結的問題。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-v3-orderableDrugForm.html"
+                  title="ValueSet/v3-orderableDrugForm">HL7 OrderableDrugForm藥品劑型值集</a>
+            </td>
+            <td>
+<p>HL7 OrderableDrugForm藥品劑型值集。 <br />
+資料所屬單位：Health Level 7</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-provenance-participant-type-hl7-tw.html"
+                  title="ValueSet/provenance-participant-type-hl7-tw">HL7 Provenance participant type + 臺灣衛福部資訊處Provenance參與類型</a>
+            </td>
+            <td>
+<p>HL7 Provenance participant type + 臺灣衛福部資訊處Provenance參與類型</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-medication-frequency-hl7-tw.html"
+                  title="ValueSet/medication-frequency-hl7-tw">HL7 TimingAbbreviation + 臺灣健保署藥品使用頻率值集</a>
+            </td>
+            <td>
+<p>HL7 TimingAbbreviation + 臺灣健保署藥品使用頻率值集。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-identifier-type-tw.html"
+                  title="ValueSet/identifier-type-tw">IdentifierType + 臺灣衛福部資訊處識別碼類型值集</a>
+            </td>
+            <td>
+<p>IdentifierType + 臺灣衛福部資訊處識別碼類型值集</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-loinc-pregnancy-intent-code.html"
+                  title="ValueSet/loinc-pregnancy-intent-code">LOINC +  HL7 NullFlavor妊娠計畫值集</a>
+            </td>
+            <td>
+<p>LOINC +  HL7 NullFlavor妊娠計畫值集。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-loinc-doc-section-code.html"
+                  title="ValueSet/loinc-doc-section-code">LOINC Code Document Section值集</a>
+            </td>
+            <td>
+<p>LOINC Code Document Section值集。
+代碼版本：2.81；代碼更新日期：2025-12-01；資料所屬單位：Regenstrief Institute。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-loinc-type-doc-code.html"
+                  title="ValueSet/loinc-type-doc-code">LOINC Code Document Type值集</a>
+            </td>
+            <td>
+<p>LOINC Code Document Type值集。<br />
+代碼版本：2.81；代碼更新日期：2025-12-01；資料所屬單位：Regenstrief Institute。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-loinc-document-classcodes.html"
+                  title="ValueSet/loinc-document-classcodes">LOINC Document Class值集</a>
+            </td>
+            <td>
+<p>LOINC Document Class值集。
+代碼版本：2.81；代碼更新日期：2025-12-01；資料所屬單位：Regenstrief Institute。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-loinc-observation-code.html"
+                  title="ValueSet/loinc-observation-code">LOINC實驗室檢驗檢查值集</a>
+            </td>
+            <td>
+<p>LOINC實驗室檢驗檢查值集。<br />
+代碼版本：2.81；代碼更新日期：2025-12-01；資料所屬單位：Regenstrief Institute。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-vital-signs-tw.html" title="ValueSet/vital-signs-tw">LOINC生命體徵值集</a>
+            </td>
+            <td>
+<p>LOINC生命體徵值集。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-loinc-survey-codes.html"
+                  title="ValueSet/loinc-survey-codes">LOINC篩檢與評估值集</a>
+            </td>
+            <td>
+<p>LOINC篩檢與評估值集。
+代碼版本：2.81；代碼更新日期：2025-12-01；資料所屬單位：Regenstrief Institute。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-medication-rxnorm-tw.html"
+                  title="ValueSet/medication-rxnorm-tw">RxNorm藥品代碼值集</a>
+            </td>
+            <td>
+<p>RxNorm藥品代碼值集 <br />
+資料所屬單位：Unified Medical Language System® (UMLS®)</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-snomed-sexual-orientation-code.html"
+                  title="ValueSet/snomed-sexual-orientation-code">SNOMED CT + HL7 NullFlavor 性傾向值集</a>
+            </td>
+            <td>
+<p>SNOMED CT + HL7 NullFlavor 性傾向值集。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-snomed-pregnancy-status-code.html"
+                  title="ValueSet/snomed-pregnancy-status-code">SNOMED CT + HL7 NullFlavor妊娠狀態值集</a>
+            </td>
+            <td>
+<p>SNOMED CT + HL7 NullFlavor妊娠狀態值集。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-smoking-status-type-code.html"
+                  title="ValueSet/smoking-status-type-code">SNOMED CT + LOINC 吸菸狀態種類向值集</a>
+            </td>
+            <td>
+<p>SNOMED CT + LOINC 吸菸狀態種類向值集。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-medication-path-sct-tw.html"
+                  title="ValueSet/medication-path-sct-tw">SNOMED CT + 臺灣健保署給藥途徑值集</a>
+            </td>
+            <td>
+<p>SNOMED CT + 臺灣健保署給藥途徑值集。</p>
+
+<p>此值集優先採用國際標準碼，國際標準碼未能表述之概念，則以普遍被使用的臺灣健保署給藥途徑代碼表述，請實作者留意。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-health-professional-sct-tw.html"
+                  title="ValueSet/health-professional-sct-tw">SNOMED CT + 臺灣醫事司醫事人員類別值集</a>
+            </td>
+            <td>
+<p>SNOMED CT + 臺灣醫事司醫事人員類別值集。</p>
+
+<p>此值集優先採用國際標準碼，國際標準碼未能表述之概念則以普遍被使用的臺灣醫事司醫事人員類別標準碼表述，請實作者留意。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-smoking-status-comprehensive-code.html"
+                  title="ValueSet/smoking-status-comprehensive-code">SNOMED CT 吸菸狀態綜合評估值集</a>
+            </td>
+            <td>
+<p>SNOMED CT + HL7 NullFlavor 性傾向值集。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-condition-code-sct-tw.html"
+                  title="ValueSet/condition-code-sct-tw">SNOMED CT診斷代碼值集</a>
+            </td>
+            <td>
+<p>SNOMED CT診斷代碼值集。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-medical-department-sct-tw.html"
+                  title="ValueSet/medical-department-sct-tw">對應至 SNOMED CT之就醫科別 + 診療科別值集</a>
+            </td>
+            <td>
+<p>因就醫科別與診療科別對應到之國際標準碼 SNOMED CT有共通代碼，因此本值集將兩者的對應代碼整合於同一值集中。</p>
+
+<p>另為便於使用者更清晰地辨識「<a href="ValueSet-medical-department-sct-tw.html#就醫科別對應表">就醫科別</a>」及「<a href="ValueSet-medical-department-sct-tw.html#診療科別對應表">診療科別</a>」的各別完整值集範圍，請參閱以下兩個表格，代碼使用原則為：若想表達的語意有國際代碼可表述，便採用國際代碼；若無對應的國際代碼可表述，則採用健保署編訂的代碼。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-medical-consultation-department-tw.html"
+                  title="ValueSet/medical-consultation-department-tw">無法對應至SNOMED CT之臺灣健保署就醫科別值集</a>
+            </td>
+            <td>
+<p>無法對應至SNOMED CT之臺灣健保署就醫科別值集。</p>
+
+<p>此值集優先採用國際標準碼，國際標準碼未能表述之概念則以普遍被使用的臺灣健保署標準碼表述，請實作者留意。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-medical-treatment-department-tw.html"
+                  title="ValueSet/medical-treatment-department-tw">無法對應至SNOMED CT之臺灣健保署診療科別值集</a>
+            </td>
+            <td>
+<p>無法對應至SNOMED CT之臺灣健保署診療科別值集。</p>
+
+<p>此值集優先採用國際標準碼，國際標準碼未能表述之概念則以普遍被使用的臺灣健保署標準碼表述，請實作者留意。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-postal-code3-tw.html" title="ValueSet/postal-code3-tw">臺灣中華郵政3碼郵遞區號值集</a>
+            </td>
+            <td>
+<p>臺灣中華郵政3碼郵遞區號值集。<br />
+資料所屬單位：中華郵政。</p>
+
+<p>此值集所涵蓋代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/valueset.jsp">全國專門術語服務平臺－值集(Value Set)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-postal-code5-tw.html" title="ValueSet/postal-code5-tw">臺灣中華郵政5碼郵遞區號值集</a>
+            </td>
+            <td>
+<p>臺灣中華郵政5碼郵遞區號值集。<br />
+資料所屬單位：中華郵政。</p>
+
+<p>此值集所涵蓋代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/valueset.jsp">全國專門術語服務平臺－值集(Value Set)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-postal-code6-tw.html" title="ValueSet/postal-code6-tw">臺灣中華郵政6碼郵遞區號值集</a>
+            </td>
+            <td>
+<p>臺灣中華郵政6碼郵遞區號值集。<br />
+資料所屬單位：中華郵政。</p>
+
+<p>此值集所涵蓋代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/valueset.jsp">全國專門術語服務平臺－值集(Value Set)</a>。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-icd-9-cm-2001-tw.html" title="ValueSet/icd-9-cm-2001-tw">臺灣健保署2001年中文版ICD-9-CM值集</a>
+            </td>
+            <td>
+<p>臺灣健保署2001年中文版ICD-9-CM值集。
+資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p>此值集所涵蓋代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/valuesetRead.jsp?id=icd-9-cm-2001-tw&amp;status=active&amp;version=2023-05-09&amp;metaId=1&amp;composeId=0&amp;composeSystem=0&amp;composeVersion=0&amp;pageSet=preview">全國專門術語服務平臺－臺灣健保署2001年中文版ICD-9-CM值集</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-icd-10-cm-2014-tw.html"
+                  title="ValueSet/icd-10-cm-2014-tw">臺灣健保署2014年中文版ICD-10-CM值集</a>
+            </td>
+            <td>
+<p>臺灣健保署2014年中文版ICD-10-CM值集。
+資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p>此值集所涵蓋代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/valueset.jsp">全國專門術語服務平臺－值集(Value Set)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-icd-10-pcs-2014-tw.html"
+                  title="ValueSet/icd-10-pcs-2014-tw">臺灣健保署2014年中文版ICD-10-PCS值集</a>
+            </td>
+            <td>
+<p>臺灣健保署2014年中文版ICD-10-PCS值集。
+資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p>此值集所涵蓋代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/valueset.jsp">全國專門術語服務平臺－值集(Value Set)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-icd-10-cm-2021-tw.html"
+                  title="ValueSet/icd-10-cm-2021-tw">臺灣健保署2021年中文版ICD-10-CM值集</a>
+            </td>
+            <td>
+<p>臺灣健保署2021年中文版ICD-10-CM值集。
+資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p>此值集所涵蓋代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/valueset.jsp">全國專門術語服務平臺－值集(Value Set)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-icd-10-pcs-2021-tw.html"
+                  title="ValueSet/icd-10-pcs-2021-tw">臺灣健保署2021年中文版ICD-10-PCS值集</a>
+            </td>
+            <td>
+<p>臺灣健保署2021年中文版ICD-10-PCS值集。
+資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p>此值集所涵蓋代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/valueset.jsp">全國專門術語服務平臺－值集(Value Set)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-icd-10-cm-2023-tw.html"
+                  title="ValueSet/icd-10-cm-2023-tw">臺灣健保署2023年中文版ICD-10-CM值集</a>
+            </td>
+            <td>
+<p>臺灣健保署2023年中文版ICD-10-CM值集。
+資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p>此值集所涵蓋代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/valueset.jsp">全國專門術語服務平臺－值集(Value Set)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-icd-10-pcs-2023-tw.html"
+                  title="ValueSet/icd-10-pcs-2023-tw">臺灣健保署2023年中文版ICD-10-PCS值集</a>
+            </td>
+            <td>
+<p>臺灣健保署2023年中文版ICD-10-PCS值集。
+資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p>此值集所涵蓋代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/valueset.jsp">全國專門術語服務平臺－值集(Value Set)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-nhi-medication-ch-herb-tw.html"
+                  title="ValueSet/nhi-medication-ch-herb-tw">臺灣健保署中藥用藥品項值集</a>
+            </td>
+            <td>
+<p>臺灣健保署中藥用藥品項值集。
+資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p>此值集所涵蓋代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/valuesetRead.jsp?id=medication-nhi-tw&amp;status=active&amp;version=2022-07-28&amp;metaId=1&amp;composeId=0&amp;composeSystem=0&amp;composeVersion=0&amp;pageSet=preview">全國專門術語服務平臺－臺灣健保署健保中藥用藥品項值集</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-medical-consultation-department-nhi-tw.html"
+                  title="ValueSet/medical-consultation-department-nhi-tw">臺灣健保署就醫科別值集</a>
+            </td>
+            <td>
+<p>臺灣健保署就醫科別值集。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-medication-nhi-tw.html"
+                  title="ValueSet/medication-nhi-tw">臺灣健保署用藥品項代碼值集</a>
+            </td>
+            <td>
+<p>臺灣健保署用藥品項代碼值集
+資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p>此值集所涵蓋代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/valueset.jsp">全國專門術語服務平臺－值集(Value Set)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-medication-path-tw.html"
+                  title="ValueSet/medication-path-tw">臺灣健保署給藥途徑值集</a>
+            </td>
+            <td>
+<p>臺灣健保署給藥途徑值集 <br />
+資料所屬單位：衛生福利部中央健康保險署。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-medication-frequency-nhi-tw.html"
+                  title="ValueSet/medication-frequency-nhi-tw">臺灣健保署藥品使用頻率值集</a>
+            </td>
+            <td>
+<p>臺灣健保署藥品使用頻率值集 <br />
+資料所屬單位：衛生福利部中央健康保險署。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-medical-treatment-department-nhi-tw.html"
+                  title="ValueSet/medical-treatment-department-nhi-tw">臺灣健保署診療科別值集</a>
+            </td>
+            <td>
+<p>臺灣健保署診療科別值集。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-laboratory-category-tw.html"
+                  title="ValueSet/laboratory-category-tw">臺灣健保署醫療服務給付項目-檢驗值集</a>
+            </td>
+            <td>
+<p>臺灣健保署醫療服務給付項目-檢驗值集。
+資料所屬單位：衛生福利部中央健康保險署。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-procedure-tw.html" title="ValueSet/procedure-tw">臺灣健保署醫療服務給付項目-處置或手術值集</a>
+            </td>
+            <td>
+<p>臺灣健保署醫療服務給付項目-處置或手術值集。
+資料所屬單位：衛生福利部中央健康保險署。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-occupation-mol-tw.html"
+                  title="ValueSet/occupation-mol-tw">臺灣勞動部職業標準分類值集</a>
+            </td>
+            <td>
+<p>臺灣勞動部職業標準分類值集</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-occupation-lia-roc-tw.html"
+                  title="ValueSet/occupation-lia-roc-tw">臺灣壽險公會傷害保險個人職業分類表值集</a>
+            </td>
+            <td>
+<p>臺灣壽險公會傷害保險個人職業分類表值集</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-marital-status-tw.html"
+                  title="ValueSet/marital-status-tw">臺灣戶政司婚姻狀態值集</a>
+            </td>
+            <td>
+<p>臺灣戶政司婚姻狀態值集。
+資料所屬單位：衛生福利部醫事司。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-laboratory-code-tw.html"
+                  title="ValueSet/laboratory-code-tw">臺灣核心-實驗室檢驗檢查值集</a>
+            </td>
+            <td>
+<p>臺灣核心-實驗室檢驗檢查值集，包含LOINC與臺灣健保署醫療服務給付項目-檢驗代碼。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-narrative-status.html" title="ValueSet/narrative-status">臺灣衛福部資訊處Narrative狀態值集</a>
+            </td>
+            <td>
+<p>臺灣衛福部資訊處Narrative狀態值集</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-observation-clinical-result-category.html"
+                  title="ValueSet/observation-clinical-result-category">臺灣衛福部資訊處Observation Clinical Result類型值集</a>
+            </td>
+            <td>
+<p>臺灣衛福部資訊處Observation Clinical Result類型值集</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-observation-screening-assessment-category.html"
+                  title="ValueSet/observation-screening-assessment-category">臺灣衛福部資訊處Observation Screening Assessment類型值集</a>
+            </td>
+            <td>
+<p>臺灣衛福部資訊處Observation Screening Assessment類型值集</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-serviceRequest-category.html"
+                  title="ValueSet/serviceRequest-category">臺灣衛福部資訊處ServiceRequest類型值集</a>
+            </td>
+            <td>
+<p>臺灣衛福部資訊處ServiceRequest類型值集</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-category-code-tw.html" title="ValueSet/category-code-tw">臺灣衛福部資訊處類型代碼值集</a>
+            </td>
+            <td>
+<p>臺灣衛福部資訊處類型代碼值集</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-health-professional-tw.html"
+                  title="ValueSet/health-professional-tw">臺灣醫事司醫事人員類別值集</a>
+            </td>
+            <td>
+<p>臺灣醫事人員類別值集。
+資料所屬單位：衛生福利部醫事司。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-organization-identifier-tw.html"
+                  title="ValueSet/organization-identifier-tw">臺灣醫事司醫事機構代碼值集</a>
+            </td>
+            <td>
+<p>臺灣醫事司醫事機構代碼值集。 
+資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p>此值集所涵蓋代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/valueset.jsp">全國專門術語服務平臺－值集(Value Set)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-medication-fda-tw.html"
+                  title="ValueSet/medication-fda-tw">臺灣食藥署藥品及醫療器材代碼值集</a>
+            </td>
+            <td>
+<p>臺灣食藥署藥品及醫療器材代碼值集<br />
+資料所屬單位：衛生福利部食品藥物管理署。</p>
+
+<p>此值集所涵蓋代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/valueset.jsp">全國專門術語服務平臺－值集(Value Set)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-medcation-atc-tw.html" title="ValueSet/medcation-atc-tw">臺灣食藥署藥品藥理治療分類ATC碼值集</a>
+            </td>
+            <td>
+<p>臺灣食藥署藥品藥理治療分類ATC碼值集。
+資料提供單位：衛生福利部食品藥物管理署。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-industry-dgbas-tw.html"
+                  title="ValueSet/industry-dgbas-tw">行政院主計總處行業分類值集</a>
+            </td>
+            <td>
+<p>行政院主計總處行業分類值集</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="9"> </a>
+   <h3>Terminology: Code Systems </h3>
+    <p>These define new code systems used by systems conforming to this implementation guide.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-postal-code3-tw.html"
+                  title="CodeSystem/postal-code3-tw">臺灣中華郵政3碼郵遞區號</a>
+            </td>
+            <td>
+<p>臺灣中華郵政3碼郵遞區號，參照自<a href="https://www.post.gov.tw/post/internet/Download/index.jsp?ID=220306">郵遞區號(含轉碼軟體)</a>中的「臺灣地區郵遞區號前3碼一覽表 103/12(Excel版)」。屬性命名以與國際的等級一致為主，未採用中華郵政提供之英文名稱。 <br />
+代碼出版日期：2015-01-22；資料所屬單位：中華郵政。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其「更新日期」作為版本資訊。</em></p>
+
+<p>因代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/codesystem.jsp">全國專門術語服務平臺－代碼系統(Code System)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-postal-code5-tw.html"
+                  title="CodeSystem/postal-code5-tw">臺灣中華郵政5碼郵遞區號</a>
+            </td>
+            <td>
+<p>臺灣中華郵政5碼郵遞區號，參照自<a href="https://www.post.gov.tw/post/internet/Download/index.jsp?ID=220306">郵遞區號(含轉碼軟體)</a>中的『3+3郵遞區號查詢應用系統』。屬性命名以與國際的等級一致為主，未採用中華郵政提供之英文名稱。<br />
+代碼出版日期：2022-06-21；資料所屬單位：中華郵政。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其「更新日期」作為版本資訊。</em></p>
+
+<p>因代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/codesystem.jsp">全國專門術語服務平臺－代碼系統(Code System)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-postal-code6-tw.html"
+                  title="CodeSystem/postal-code6-tw">臺灣中華郵政6碼郵遞區號</a>
+            </td>
+            <td>
+<p>臺灣中華郵政6碼郵遞區號，參照自<a href="https://www.post.gov.tw/post/internet/Download/index.jsp?ID=220306">郵遞區號(含轉碼軟體)</a>中的『3+3郵遞區號查詢應用系統』。屬性命名以與國際的等級一致為主，未採用中華郵政提供之英文名稱。  <br />
+代碼出版日期：2020-10-22；資料所屬單位：中華郵政。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其公開授權聲明之「更新日期」作為版本資訊。</em></p>
+
+<p>因代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/codesystem.jsp">全國專門術語服務平臺－代碼系統(Code System)</a>查閱。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-icd-9-cm-2001-tw.html"
+                  title="CodeSystem/icd-9-cm-2001-tw">臺灣健保署2001年中文版ICD-9-CM</a>
+            </td>
+            <td>
+<p>臺灣健保署2001年中文版ICD-9-CM，參照至<a href="https://www.nhi.gov.tw/ch/np-3049-1.html">國際疾病分類第 10 版</a>，由於資料會隨代碼更新而變動，本資料的來源位置可能已更新為最新版代碼，原資料已被覆蓋。<br />
+代碼出版日期：2023-05-09；資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其「更新日期」作為版本資訊。</em></p>
+
+<p>因代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/codesystem.jsp">全國專門術語服務平臺－代碼系統(Code System)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-icd-10-cm-2014-tw.html"
+                  title="CodeSystem/icd-10-cm-2014-tw">臺灣健保署2014年中文版ICD-10-CM</a>
+            </td>
+            <td>
+<p>臺灣健保署2014年中文版ICD-10-CM，參照至<a href="https://www.nhi.gov.tw/ch/np-3049-1.html">國際疾病分類第 10 版</a>，由於資料會隨代碼更新而變動，本資料的來源位置可能已更新為最新版代碼，原資料已被覆蓋。  <br />
+代碼出版日期：2022-07-19；資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其法規「公布日期」作為版本資訊。</em></p>
+
+<p>因代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/codesystem.jsp">全國專門術語服務平臺－代碼系統(Code System)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-icd-10-pcs-2014-tw.html"
+                  title="CodeSystem/icd-10-pcs-2014-tw">臺灣健保署2014年中文版ICD-10-PCS</a>
+            </td>
+            <td>
+<p>臺灣健保署2014年中文版ICD-10-PCS，參照至<a href="https://www.nhi.gov.tw/ch/np-3049-1.html">國際疾病分類第 10 版</a>，由於資料會隨代碼更新而變動，本資料的來源位置可能已更新為最新版代碼，原資料已被覆蓋。<br />
+代碼出版日期：2017-07-19；資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其法規「公布日期」作為版本資訊。</em></p>
+
+<p>因代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/codesystem.jsp">全國專門術語服務平臺－代碼系統(Code System)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-icd-10-cm-2021-tw.html"
+                  title="CodeSystem/icd-10-cm-2021-tw">臺灣健保署2021年中文版ICD-10-CM</a>
+            </td>
+            <td>
+<p>臺灣健保署2021年中文版ICD-10-CM，參照至<a href="https://www.nhi.gov.tw/ch/np-3049-1.html">國際疾病分類第 10 版</a>，由於資料會隨代碼更新而變動，本資料的來源位置可能已更新為最新版代碼，原資料已被覆蓋。    <br />
+代碼出版日期：2022-07-29；資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其法規「公布日期」作為版本資訊。</em></p>
+
+<p>因代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/codesystem.jsp">全國專門術語服務平臺－代碼系統(Code System)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-icd-10-pcs-2021-tw.html"
+                  title="CodeSystem/icd-10-pcs-2021-tw">臺灣健保署2021年中文版ICD-10-PCS</a>
+            </td>
+            <td>
+<p>臺灣健保署2021年中文版ICD-10-PCS，參照至<a href="https://www.nhi.gov.tw/ch/np-3049-1.html">國際疾病分類第 10 版</a>，由於資料會隨代碼更新而變動，本資料的來源位置可能已更新為最新版代碼，原資料已被覆蓋。     <br />
+代碼出版日期：2022-07-29；資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其法規「公布日期」作為版本資訊。</em></p>
+
+<p>因代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/codesystem.jsp">全國專門術語服務平臺－代碼系統(Code System)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-icd-10-cm-2023-tw.html"
+                  title="CodeSystem/icd-10-cm-2023-tw">臺灣健保署2023年中文版ICD-10-CM</a>
+            </td>
+            <td>
+<p>臺灣健保署2023年中文版ICD-10-CM，參照至<a href="https://www.nhi.gov.tw/ch/np-3049-1.html">國際疾病分類第 10 版</a>，由於資料會隨代碼更新而變動，本資料的來源位置可能已更新為最新版代碼，原資料已被覆蓋。    <br />
+代碼出版日期：2024-01-31；資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其法規「公布日期」作為版本資訊。</em></p>
+
+<p>因代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/codesystem.jsp">全國專門術語服務平臺－代碼系統(Code System)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-icd-10-pcs-2023-tw.html"
+                  title="CodeSystem/icd-10-pcs-2023-tw">臺灣健保署2023年中文版ICD-10-PCS</a>
+            </td>
+            <td>
+<p>臺灣健保署2023年中文版ICD-10-PCS，參照至<a href="https://www.nhi.gov.tw/ch/np-3049-1.html">國際疾病分類第 10 版</a>，由於資料會隨代碼更新而變動，本資料的來源位置可能已更新為最新版代碼，原資料已被覆蓋。    <br />
+代碼出版日期：2024-01-31；資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其法規「公布日期」作為版本資訊。</em></p>
+
+<p>因代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/codesystem.jsp">全國專門術語服務平臺－代碼系統(Code System)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-nhi-medication-ch-herb-tw.html"
+                  title="CodeSystem/nhi-medication-ch-herb-tw">臺灣健保署中藥用藥品項</a>
+            </td>
+            <td>
+<p>臺灣健保署中藥用藥品項，參照自<a href="https://www.nhi.gov.tw/ch/cp-14300-03585-2467-1.html">中藥用藥品項表</a>中的「單方(113.06.01更新)」及「複方(113.04.01更新)」。
+代碼出版日期：2024-05-31；資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其「更新日期」作為版本資訊。</em></p>
+
+<p>因代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/codesystem.jsp">全國專門術語服務平臺－代碼系統(Code System)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-medical-consultation-department-nhi-tw.html"
+                  title="CodeSystem/medical-consultation-department-nhi-tw">臺灣健保署就醫科別</a>
+            </td>
+            <td>
+<p>臺灣健保署就醫科別，參照至<a href="https://www.nhi.gov.tw/ch/cp-1880-20811-3142-1.html">健保署檔案譯碼簿</a>中的「就醫科別（2022/8/2版本）」。</p>
+
+<p>代碼出版日期：2024-05-27；資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其「更新日期」作為版本資訊。</em></p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-medication-nhi-tw.html"
+                  title="CodeSystem/medication-nhi-tw">臺灣健保署用藥品項</a>
+            </td>
+            <td>
+<p>臺灣健保署用藥品項代碼，參照自<a href="https://www.nhi.gov.tw/ch/lp-2466-1.html">健保用藥品項</a>中的「健保用藥品項114年5月查詢檔(帶走所有壓縮檔114.4.30更新)」。</p>
+
+<p>代碼出版日期：2025-04-30；資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其「更新日期」作為版本資訊。</em></p>
+
+<p>因代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處僅擷取部分代碼，完整代碼可至完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/codesystem.jsp">全國專門術語服務平臺－代碼系統(Code System)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-medication-path-tw.html"
+                  title="CodeSystem/medication-path-tw">臺灣健保署給藥途徑</a>
+            </td>
+            <td>
+<p>臺灣健保署給藥途徑，<a href="https://www.nhi.gov.tw/ch/cp-1880-20811-3142-1.html">健保署檔案譯碼簿</a>中的「給藥途徑/作用部位（2022/8/2版本）」。</p>
+
+<p>代碼出版日期：2024-06-04；資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其「更新日期」作為版本資訊。</em></p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-medication-frequency-nhi-tw.html"
+                  title="CodeSystem/medication-frequency-nhi-tw">臺灣健保署藥品使用頻率</a>
+            </td>
+            <td>
+<p>臺灣健保署藥品使用頻率，參照至<a href="https://www.nhi.gov.tw/ch/cp-1880-20811-3142-1.html">健保署檔案譯碼簿</a>中的「藥品使用頻率（2022/8/2版本）」。</p>
+
+<p>代碼出版日期：2024-05-27；資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其「更新日期」作為版本資訊。</em></p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-medical-treatment-department-nhi-tw.html"
+                  title="CodeSystem/medical-treatment-department-nhi-tw">臺灣健保署診療科別</a>
+            </td>
+            <td>
+<p>臺灣健保署診療科別，參照至<a href="https://www.nhi.gov.tw/ch/cp-1880-20811-3142-1.html">健保署檔案譯碼簿</a>中的「診療科別（2022/8/2版本）」。</p>
+
+<p>代碼出版日期：2024-05-27；資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其「更新日期」作為版本資訊。</em></p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-medical-service-payment-tw.html"
+                  title="CodeSystem/medical-service-payment-tw">臺灣健保署醫療服務給付項目</a>
+            </td>
+            <td>
+<p>臺灣健保署醫療服務給付項目，參照至<a href="https://www.nhi.gov.tw/ch/cp-5943-f1cce-2821-1.html">全民健康保險醫療服務給付項目及支付標準</a>中的「醫療服務給付項目(113.05.01生效) (113.04.23更新)」。</p>
+
+<p>代碼出版日期：2022-07-01；資料所屬單位：衛生福利部中央健康保險署。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其「生效日期」作為版本資訊。</em></p>
+
+<p>因代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/codesystem.jsp">全國專門術語服務平臺－代碼系統(Code System)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-occupation-mol-tw.html"
+                  title="CodeSystem/occupation-mol-tw">臺灣勞動部職業標準分類</a>
+            </td>
+            <td>
+<p>臺灣勞動部職業標準分類，參照至<a href="https://www.mol.gov.tw/1607/2458/2510/">中華民國勞動部</a>的<a href="https://statdb.mol.gov.tw/html/svy12/1236menu.htm">職業標準分類(第6次修訂)</a>
+代碼出版日期：2010-05-01；資料所屬單位：中華民國勞動部。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其「更新日期」作為版本資訊。</em></p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-occupation-lia-roc-tw.html"
+                  title="CodeSystem/occupation-lia-roc-tw">臺灣壽險公會傷害保險個人職業分類表</a>
+            </td>
+            <td>
+<p>臺灣壽險公會傷害保險個人職業分類表，參照至<a href="https://www.lia-roc.org.tw/">中華民國人壽保險商業同業公會</a>
+代碼出版日期：2023-06-01；資料所屬單位：中華民國人壽保險商業同業公會。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其「更新日期」作為版本資訊。</em></p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-marital-status-tw.html"
+                  title="CodeSystem/marital-status-tw">臺灣戶政司婚姻狀態</a>
+            </td>
+            <td>
+<p>臺灣戶政司婚姻狀態，參照至<a href="https://www.ris.gov.tw/documents/html/5/1/168.html">戶役政資訊系統資料代碼內容清單</a>中的「婚姻狀況代碼」。</p>
+
+<p>代碼出版日期：2019-05-22；資料所屬單位：內政部戶政司。</p>
+
+<p>代碼文字標示之施行法，係指司法院釋字第748號解釋施行法。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其法規「公布日期」作為版本資訊。</em></p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-provenance-participant-type-tw.html"
+                  title="CodeSystem/provenance-participant-type-tw">臺灣衛福部資訊處Provenance參與類型</a>
+            </td>
+            <td>
+<p>臺灣衛福部資訊處Provenance參與類型。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-careplan-category-tw.html"
+                  title="CodeSystem/careplan-category-tw">臺灣衛福部資訊處照護計畫類別</a>
+            </td>
+            <td>
+<p>臺灣衛福部資訊處照護計畫類別</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-v2-0203.html" title="CodeSystem/v2-0203">臺灣衛福部資訊處識別碼類型</a>
+            </td>
+            <td>
+<p>臺灣衛福部資訊處識別碼類型，<br />
+代碼出版日期：2022-07-31；資料所屬單位：衛生福利部資訊處。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-category-code-tw.html"
+                  title="CodeSystem/category-code-tw">臺灣衛福部資訊處類型代碼</a>
+            </td>
+            <td>
+<p>臺灣衛福部資訊處類型代碼， 
+代碼出版日期：2024-08-31；資料所屬單位：衛生福利部資訊處。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-health-professional-tw.html"
+                  title="CodeSystem/health-professional-tw">臺灣醫事司醫事人員類別</a>
+            </td>
+            <td>
+<p>臺灣醫事司醫事人員類別，參照至<a href="https://www.google.com/url?client=internal-element-cse&amp;cx=012254495936870409035:lzvyrg0mtim&amp;q=https://www.mohw.gov.tw/dl-40452-1441ca2e-cde9-4345-b681-f9a20d5176b5.html&amp;sa=U&amp;ved=2ahUKEwjg5MCYrZn5AhUTI6YKHV6mC_s4FBAWegQIBBAC&amp;usg=AOvVaw1q62t2W0hhdi0WC6e_nh1m">醫事人員基本資料檔</a>中的「人員類別（2022/01/28修訂）」。</p>
+
+<p>代碼出版日期：2022-01-28；資料所屬單位：衛生福利部醫事司。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其「更新日期」作為版本資訊。</em></p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-organization-identifier-tw.html"
+                  title="CodeSystem/organization-identifier-tw">臺灣醫事司醫事機構代碼</a>
+            </td>
+            <td>
+<p>臺灣醫事司醫事機構代碼，參照至<a href="https://dep.mohw.gov.tw/DOMA/cp-4926-54415-106.html">衛生福利部醫事司</a>的<a href="https://www.mohw.gov.tw/dl-87760-1a0f2eab-c96a-4839-950d-beb93d903b6f.html">醫療機構與人員基本資料20231231.csv</a><br />
+<a href="https://rao.mohw.gov.tw/AgencyCode.aspx?FD1=txtAgency_qry&amp;FD2=txtAgencyName_qry">醫事機構代碼查詢系統</a>
+代碼出版日期：2020-06-11；資料所屬單位：衛生福利部醫事司。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其「更新日期」作為版本資訊。</em></p>
+
+<p>因代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/codesystem.jsp">全國專門術語服務平臺－代碼系統(Code System)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-medcation-atc-tw.html"
+                  title="CodeSystem/medcation-atc-tw">臺灣食藥署藥品藥理治療分類ATC碼</a>
+            </td>
+            <td>
+<p>臺灣食藥署藥品藥理治療分類ATC碼，參照至<a href="https://data.gov.tw/dataset/9119">藥品藥理治療分類ATC碼資料集</a>，資料提供單位：衛生福利部食品藥物管理署。</p>
+
+<p>此代碼為WHO ATC(http://www.whocc.no/atc)中未涵蓋之代碼，為符合國內代碼使用，故將未被定義之代碼另外呈現。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其「更新日期」作為版本資訊。</em></p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-medication-fda-tw.html"
+                  title="CodeSystem/medication-fda-tw">臺灣食藥署藥品許可證</a>
+            </td>
+            <td>
+<p>臺灣食藥署藥品許可證，參照自<a href="https://data.fda.gov.tw/frontsite/data/DataAction.do?method=doDetail&amp;infoId=36">https://data.fda.gov.tw/frontsite/data/DataAction.do?method=doDetail&amp;infoId=36</a><br />
+代碼出版日期：2022-08-03-03；資料所屬單位：衛生福利部食品藥物管理署。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其「更新日期」作為版本資訊。</em></p>
+
+<p>因代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/codesystem.jsp">全國專門術語服務平臺－代碼系統(Code System)</a>查閱</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-medication-device-fda-tw.html"
+                  title="CodeSystem/medication-device-fda-tw">臺灣食藥署醫療器材許可證</a>
+            </td>
+            <td>
+<p>臺灣食藥署醫療器材許可證，參照自<a href="https://data.fda.gov.tw/frontsite/data/DataAction.do?method=doDetail&amp;infoId=68">https://data.fda.gov.tw/frontsite/data/DataAction.do?method=doDetail&amp;infoId=68</a><br />
+代碼出版日期：2022-08-08-08；資料所屬單位：衛生福利部食品藥物管理署。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其「更新日期」作為版本資訊。</em></p>
+
+<p>因代碼量較大會使載入頁面時間較長，為方便使用者瀏覽，此處(本頁、XML、JSON、TTL)僅擷取部分代碼，完整代碼可至<a href="https://fhir.mohw.gov.tw/ts/codesystemRead.jsp?id=medication-device-fda-tw&amp;status=active&amp;version=2022-08-08-08&amp;metaId=1&amp;codeStatus=use&amp;show=Y">全國專門術語服務平臺－臺灣食藥署醫療器材許可證</a>查閱</p>
+
+<ul>
+  <li>2024/7/8異動說明：2024-06-06版的臺灣食藥署醫療器材許可證代碼中新增、刪除、修改代碼量較大會使載入頁面時間較長，完整異動代碼說明請至<a href="https://fhir.mohw.gov.tw/ts/codesystem.jsp">全國專門術語服務平臺－代碼系統(Code System)</a>查閱。</li>
+</ul>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-industry-dgbas-tw.html"
+                  title="CodeSystem/industry-dgbas-tw">行政院主計總處行業分類</a>
+            </td>
+            <td>
+<p>行政院主計總處行業分類，參照至行政院主計總處的<a href="https://ws.dgbas.gov.tw/001/Upload/463/attachment/11195/90015/012221854690wg0x9i.pdf">行業統計分類(第11次修正)</a>
+代碼出版日期：2021-01-01；資料所屬單位：行政院主計總處。</p>
+
+<p><em>因原始資料無代碼版本資訊，故使用其「更新日期」作為版本資訊。</em></p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="10"> </a>
+   <h3>Terminology: Concept Maps </h3>
+    <p>These define transformations to convert between codes by systems conforming with this implementation guide.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ConceptMap-medical-consultation-department-nhi-tw.html"
+                  title="ConceptMap/medical-consultation-department-nhi-tw">臺灣健保署就醫科別代碼對應SNOMED CT</a>
+            </td>
+            <td>
+<p>此對應表為臺灣健保署就醫科別代碼對應至國際標準碼SNOMED CT，供實作者於撰寫程式以自動化對應或轉代碼時使用。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ConceptMap-medication-path-tw.html"
+                  title="ConceptMap/medication-path-tw">臺灣健保署給藥途徑代碼對應SNOMED CT</a>
+            </td>
+            <td>
+<p>此對應表為臺灣健保署給藥途徑代碼對應至國際標準碼SNOMED CT，供實作者於撰寫程式以自動化對應或轉代碼時使用。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ConceptMap-medication-frequency-tw.html"
+                  title="ConceptMap/medication-frequency-tw">臺灣健保署藥品使用頻率代碼對應對應HL7 TimingAbbreviation</a>
+            </td>
+            <td>
+<p>此對應表為臺灣健保署藥品使用頻率代碼對應對應HL7 TimingAbbreviation，供實作者於撰寫程式以自動化對應或轉代碼時使用。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ConceptMap-medical-treatment-department-nhi-tw.html"
+                  title="ConceptMap/medical-treatment-department-nhi-tw">臺灣健保署診療科別代碼對應SNOMED CT</a>
+            </td>
+            <td>
+<p>此對應表為臺灣健保署診療科別代碼對應至國際標準碼SNOMED CT，供實作者於撰寫程式以自動化對應或轉代碼時使用。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ConceptMap-marital-status-tw.html"
+                  title="ConceptMap/marital-status-tw">臺灣戶政司婚姻狀態代碼對應HL7 MaritalStatus</a>
+            </td>
+            <td>
+<p>此對應表為臺灣戶政司婚姻狀態代碼對應至國際標準碼HL7 MaritalStatus，供實作者於撰寫程式以自動化對應或轉代碼時使用。</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ConceptMap-health-professional-tw.html"
+                  title="ConceptMap/health-professional-tw">臺灣醫事司醫事人員類別代碼對應SNOMED CT及臺灣醫事司醫事人員類別</a>
+            </td>
+            <td>
+<p>此對應表為臺灣醫事司醫事人員類別代碼對應至國際標準碼SNOMED CT，供實作者於撰寫程式以自動化對應或轉代碼時使用。</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="11"> </a>
+   <h3>Example: Example Instances </h3>
+    <p>These are example instances that show what data produced and consumed by systems conforming with this implementation guide might look like.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Bundle-bun-document-example.html"
+                  title="Bundle/bun-document-example">Document</a>
+            </td>
+            <td>
+<p>依據臺灣核心-資料交換基本單位-文件 (TW Core Bundle Document) Profile呈現資料交換基本單位 type=document之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Bundle-bun-document-uuid-example.html"
+                  title="Bundle/bun-document-uuid-example">Document(uuid)</a>
+            </td>
+            <td>
+<p>依據臺灣核心-資料交換基本單位-文件 (TW Core Bundle Document) Profile呈現資料交換基本單位 type=document之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Bundle-bun-message-request-example.html"
+                  title="Bundle/bun-message-request-example">Message request(傳送)</a>
+            </td>
+            <td>
+<p>依據臺灣核心-資料交換基本單位-訊息傳送(TW Core Bundle Message) Profile呈現資料交換基本單位 type=message request之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Bundle-bun-message-response-example.html"
+                  title="Bundle/bun-message-response-example">Message response(回應)</a>
+            </td>
+            <td>
+<p>依據臺灣核心-資料交換基本單位-訊息傳送(TW Core Bundle Message) Profile呈現資料交換基本單位 type=message response之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ImagingStudy-img-pet-example.html"
+                  title="ImagingStudy/img-pet-example">Positron emission tomography</a>
+            </td>
+            <td>
+<p>依據臺灣核心-影像檢查(TW Core ImagingStudy) Profile呈現Positron emission tomography之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ImagingStudy-img-sm-example.html"
+                  title="ImagingStudy/img-sm-example">Slide Microscopy</a>
+            </td>
+            <td>
+<p>依據臺灣核心-影像檢查(TW Core ImagingStudy) Profile呈現Slide Microscopy之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Bundle-bun-example.html" title="Bundle/bun-example">Transaction</a>
+            </td>
+            <td>
+<p>依據臺灣核心-資料交換基本單位(TW Core Bundle) Profile呈現資料交換基本單位 type=transaction之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-screening-assessment-example.html"
+                  title="Observation/obs-screening-assessment-example">健康狀態篩檢與評估</a>
+            </td>
+            <td>
+<p>依據臺灣核心-健康狀態篩檢與評估(TW Core Observation Screening Assessment) Profile呈現健康狀態篩檢與評估之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Organization-org-co-example.html"
+                  title="Organization/org-co-example">公司行號基本資料</a>
+            </td>
+            <td>
+<p>依據臺灣核心-公司行號(TW Core Organization Company) Profile呈現公司行號基本資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Provenance-pov-example.html" title="Provenance/pov-example">出處</a>
+            </td>
+            <td>
+<p>依據臺灣核心-出處（TW Core Provenance）Profile呈現出處之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-smoking-status-example.html"
+                  title="Observation/obs-smoking-status-example">吸菸狀態</a>
+            </td>
+            <td>
+<p>依據臺灣核心-吸菸狀態（TW Core Smoking Status Observation）Profile呈現吸菸狀態之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="QuestionnaireResponse-qr-example.html"
+                  title="QuestionnaireResponse/qr-example">問卷題目回覆</a>
+            </td>
+            <td>
+<p>依據臺灣核心-問卷題目回覆（TW Core QuestionnaireResponse）Profile呈現問卷題目回覆之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="AllergyIntolerance-all-nut-example.html"
+                  title="AllergyIntolerance/all-nut-example">堅果過敏或不耐症</a>
+            </td>
+            <td>
+<p>依據臺灣核心-過敏或不耐症(TW Core AllergyIntolerance) Profile呈現堅果過敏之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-pregnancy-status-example.html"
+                  title="Observation/obs-pregnancy-status-example">妊娠狀態</a>
+            </td>
+            <td>
+<p>依據臺灣核心-妊娠狀態(TW Core Observation Pregnancy Status) Profile呈現妊娠狀態之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-pregnancy-intent-example.html"
+                  title="Observation/obs-pregnancy-intent-example">妊娠計畫</a>
+            </td>
+            <td>
+<p>依據臺灣核心-妊娠計畫(TW Core Observation Pregnancy Intent) Profile呈現妊娠計畫之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Procedure-pro-example.html" title="Procedure/pro-example">子宮超音波</a>
+            </td>
+            <td>
+<p>依據臺灣核心-處置或手術(TW Core Procedure) Profile呈現子宮超音波之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-loinc-example.html"
+                  title="Observation/obs-loinc-example">實驗室檢驗檢查-使用LOINC實驗室檢驗檢查代碼</a>
+            </td>
+            <td>
+<p>依據臺灣核心-檢驗檢查(TW Core Observation Laboratory Result) Profile呈現檢驗檢查之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-lab-example.html"
+                  title="Observation/obs-lab-example">實驗室檢驗檢查-使用臺灣醫療服務給付項目-檢驗值集代碼</a>
+            </td>
+            <td>
+<p>依據臺灣核心-檢驗檢查(TW Core Observation Laboratory Result) Profile呈現檢驗檢查之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Encounter-enc-example.html" title="Encounter/enc-example">就醫資料</a>
+            </td>
+            <td>
+<p>依據臺灣核心-就醫事件(TW Core Encounter) Profile呈現就醫之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Specimen-spe-ur-example.html" title="Specimen/spe-ur-example">尿液檢體</a>
+            </td>
+            <td>
+<p>依據臺灣核心-檢體(TW Core Specimen) Profile呈現尿液檢體之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-averageBloodPressure-example.html"
+                  title="Observation/obs-averageBloodPressure-example">平均血壓</a>
+            </td>
+            <td>
+<p>依據臺灣核心-平均血壓(TW Core Observation Average Blood Pressure) Profile呈現平均血壓之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-ecg-example.html"
+                  title="Observation/obs-ecg-example">心電圖檢查</a>
+            </td>
+            <td>
+<p>依據臺灣核心-心電圖(TW Core Observation ECG) Profile呈現心電圖檢查之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-sexual-orientation-example.html"
+                  title="Observation/obs-sexual-orientation-example">性傾向</a>
+            </td>
+            <td>
+<p>依據臺灣核心-性傾向(TW Core Observation Sexual Orientation)呈現性傾向之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationStatement-med-sta-inflamed-example.html"
+                  title="MedicationStatement/med-sta-inflamed-example">慢性結膜炎的用藥聲明資料</a>
+            </td>
+            <td>
+<p>依據臺灣核心-用藥聲明(TW Core MedicationStatement) Profile呈現慢性結膜炎的用藥聲明資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Composition-com-surgery-example.html"
+                  title="Composition/com-surgery-example">手術摘要報告</a>
+            </td>
+            <td>
+<p>依據臺灣核心-臨床文件架構(TW Core Composition) Profile呈現手術摘要報告之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Organization-org-govt-example.html"
+                  title="Organization/org-govt-example">政府機構基本資料</a>
+            </td>
+            <td>
+<p>依據臺灣核心-政府機構(TW Core Organization Government) Profile呈現政府機構基本資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Location-loc-oph-example.html" title="Location/loc-oph-example">明捷眼科診所地點資料</a>
+            </td>
+            <td>
+<p>依據臺灣核心-地點(TW Core Location) Profile呈現明捷眼科診所之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ServiceRequest-sr-example.html" title="ServiceRequest/sr-example">服務請求</a>
+            </td>
+            <td>
+<p>依據臺灣核心-服務請求（TW Core ServiceRequest）Profile呈服務請求之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Device-dev-example.html" title="Device/dev-example">植入式裝置</a>
+            </td>
+            <td>
+<p>依據臺灣核心-植入式裝置(TW Core Simple Observation) Profile呈現植入式裝置之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Organization-org-example.html" title="Organization/org-example">機構基本資料</a>
+            </td>
+            <td>
+<p>依據臺灣核心-機構(TW Core Organization) Profile呈現機構基本資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationDispense-med-dis-drop-example.html"
+                  title="MedicationDispense/med-dis-drop-example">每瞳令-普益點眼液藥品配藥資料</a>
+            </td>
+            <td>
+<p>依據臺灣核心-配藥或藥品調劑(TW Core MedicationDispense) Profile呈現每瞳令-普益點眼液藥品配藥資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="AllergyIntolerance-all-seafood-example.html"
+                  title="AllergyIntolerance/all-seafood-example">海鮮過敏或不耐症</a>
+            </td>
+            <td>
+<p>依據臺灣核心-過敏或不耐症(TW Core AllergyIntolerance) Profile呈現海鮮過敏之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CareTeam-careteam-example.html" title="CareTeam/careteam-example">照護團隊</a>
+            </td>
+            <td>
+<p>依據臺灣核心-照護團隊（TW Core CareTeam）Profile呈現照護團隊之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CarePlan-careplan-example.html" title="CarePlan/careplan-example">照護計畫</a>
+            </td>
+            <td>
+<p>依據臺灣核心-照護計畫（TW Core CarePlan）Profile呈現照護計畫之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationDispense-med-dis-injection-example.html"
+                  title="MedicationDispense/med-dis-injection-example">爽胰達注射劑100單位+50微克藥品配藥資料</a>
+            </td>
+            <td>
+<p>依據臺灣核心-配藥或藥品調劑(TW Core MedicationDispense) Profile呈現爽胰達注射劑100單位+50微克藥品配藥資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-pediatric-bmi-age-example.html"
+                  title="Observation/obs-pediatric-bmi-age-example">生命體徵資料-兒童及青少年身體質量指數</a>
+            </td>
+            <td>
+<p>依據臺灣核心-兒童及青少年身體質量指數(TW Core Pediatric BMI for Age Observation)呈現兒童及青少年身體質量指數之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-pediatric-weight-height-example.html"
+                  title="Observation/obs-pediatric-weight-height-example">生命體徵資料-兒童生長曲線</a>
+            </td>
+            <td>
+<p>依據臺灣核心-兒童生長曲線（TW Core Pediatric Weight for Height Observation）呈現兒童生長曲線之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-heart-rate-example.html"
+                  title="Observation/obs-heart-rate-example">生命體徵資料-心率</a>
+            </td>
+            <td>
+<p>依據臺灣核心-心率(TW Core Observation Heart Rate)呈現心率之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-pulse-oximetry-example.html"
+                  title="Observation/obs-pulse-oximetry-example">生命體徵資料-脈搏血氧飽和度</a>
+            </td>
+            <td>
+<p>依據臺灣核心-脈搏血氧飽和度(TW Core Observation Pulse Oximetry)呈現脈搏血氧飽和度之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-ofc-percentile-example.html"
+                  title="Observation/obs-ofc-percentile-example">生命體徵資料-臺灣核心-兒童頭圍百分位數</a>
+            </td>
+            <td>
+<p>依據臺灣核心-兒童頭圍百分位數（TW Core Observation Pediatric Head Occipital Frontal Circumference Percentile）Profile呈現兒童頭圍百分位數之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-respiratory-rate-example.html"
+                  title="Observation/obs-respiratory-rate-example">生命體徵資料-臺灣核心-呼吸速率</a>
+            </td>
+            <td>
+<p>依據臺灣核心-呼吸速率（TW Core Observation Respiratory Rate）Profile呈現呼吸速率之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-bloodPressure-example.html"
+                  title="Observation/obs-bloodPressure-example">生命體徵資料-血壓</a>
+            </td>
+            <td>
+<p>依據臺灣核心-血壓(TW Core Observation Blood Pressure) Profile呈現血壓之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-bmi-example.html"
+                  title="Observation/obs-bmi-example">生命體徵資料-身體質量指數</a>
+            </td>
+            <td>
+<p>依據臺灣核心-身體質量指數(TW Core Observation BMI) Profile呈現身體質量指數之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-vital.html" title="Observation/obs-vital">生命體徵資料-身體質量指數</a>
+            </td>
+            <td>
+<p>依據臺灣核心-生命體徵(TW Core Observation Vital Signs) Profile呈現身體質量指數之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-height-example.html"
+                  title="Observation/obs-height-example">生命體徵資料-身高</a>
+            </td>
+            <td>
+<p>依據臺灣核心-身高(TW Core Observation Body Height)呈現身高之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-head-circumference-example.html"
+                  title="Observation/obs-head-circumference-example">生命體徵資料-頭圍</a>
+            </td>
+            <td>
+<p>依據臺灣核心-頭圍(TW Core Observation Head Circumference)呈現頭圍之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-temperature-example.html"
+                  title="Observation/obs-temperature-example">生命體徵資料-體溫</a>
+            </td>
+            <td>
+<p>依據臺灣核心-體溫(TW Core Observation Body Temperature)呈現體溫之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-weight-example.html"
+                  title="Observation/obs-weight-example">生命體徵資料-體重</a>
+            </td>
+            <td>
+<p>依據臺灣核心-體重(TW Core Observation Body Weight)呈現體重之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Immunization-imm-example.html" title="Immunization/imm-example">疫苗接種</a>
+            </td>
+            <td>
+<p>依據臺灣核心-疫苗接種（TW Core Immunization）Profile呈現疫苗接種之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Patient-pat-child-example.html" title="Patient/pat-child-example">病人(兒童)基本資料-身分證字號及病歷號</a>
+            </td>
+            <td>
+<p>依據臺灣核心-病人(TW Core Patient) Profile呈現病人(兒童)基本資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Patient-pat-residentNumber-example.html"
+                  title="Patient/pat-residentNumber-example">病人基本資料-居留證號碼及病歷號</a>
+            </td>
+            <td>
+<p>依據臺灣核心-病人(TW Core Patient) Profile呈現病人基本資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Patient-pat-example.html" title="Patient/pat-example">病人基本資料-身分證字號及病歷號</a>
+            </td>
+            <td>
+<p>依據臺灣核心-病人(TW Core Patient) Profile呈現病人基本資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-treatment-intervention-preference-example.html"
+                  title="Observation/obs-treatment-intervention-preference-example">病人治療偏好註記</a>
+            </td>
+            <td>
+<p>依據臺灣核心-病人治療偏好註記（TW Core Observation Treatment Intervention Preference）Profile呈現病人治療偏好註記之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-careExp-example.html"
+                  title="Observation/obs-careExp-example">病人照護偏好註記</a>
+            </td>
+            <td>
+<p>依據臺灣核心-病人照護偏好註記(TW Core Observation Care Experience Preference) Profile呈現病人照護偏好註記之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Condition-con-example.html" title="Condition/con-example">病情、問題或診斷資料</a>
+            </td>
+            <td>
+<p>依據臺灣核心-病情、問題或診斷(TW Core Condition) Profile呈現病情、問題或診斷之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Goal-goa-example.html" title="Goal/goa-example">目標</a>
+            </td>
+            <td>
+<p>依據臺灣核心-目標（TW Core Goal）Profile呈現目標之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="RelatedPerson-rel-example.html" title="RelatedPerson/rel-example">相關人士</a>
+            </td>
+            <td>
+<p>依據臺灣核心-相關人士(TW Core RelatedPerson)呈現相關人士之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationStatement-med-sta-injection-example.html"
+                  title="MedicationStatement/med-sta-injection-example">第一型糖尿病的用藥聲明資料</a>
+            </td>
+            <td>
+<p>依據臺灣核心-用藥聲明(TW Core MedicationStatement) Profile呈現第一型糖尿病的用藥聲明資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Location-loc-pharm-example.html"
+                  title="Location/loc-pharm-example">第二藥局地點資料</a>
+            </td>
+            <td>
+<p>依據臺灣核心-地點(TW Core Location) Profile呈現第二藥局之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Specimen-spe-stool-example.html"
+                  title="Specimen/spe-stool-example">糞便檢體</a>
+            </td>
+            <td>
+<p>依據臺灣核心-檢體(TW Core Specimen) Profile呈現糞便檢體之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Specimen-spe-ance-example.html" title="Specimen/spe-ance-example">組織檢體</a>
+            </td>
+            <td>
+<p>依據臺灣核心-檢體(TW Core Specimen) Profile呈現組織檢體採集之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Coverage-coverage-example.html" title="Coverage/coverage-example">給付範圍</a>
+            </td>
+            <td>
+<p>依據臺灣核心-給付範圍（TW Core Coverage）Profile呈現給付範圍之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-occupation-example.html"
+                  title="Observation/obs-occupation-example">職業</a>
+            </td>
+            <td>
+<p>依據臺灣核心-職業(TW Core Simple Observation) Profile呈現職業之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationStatement-med-sta-example.html"
+                  title="MedicationStatement/med-sta-example">胰臟炎的用藥聲明資料</a>
+            </td>
+            <td>
+<p>依據臺灣核心-用藥聲明(TW Core MedicationStatement) Profile呈現胰臟炎的用藥聲明資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ImagingStudy-img-ct-example.html"
+                  title="ImagingStudy/img-ct-example">胸椎電腦斷層掃描</a>
+            </td>
+            <td>
+<p>依據臺灣核心-影像檢查(TW Core ImagingStudy) Profile呈現胸椎電腦斷層掃描之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Media-media-example.html" title="Media/media-example">腦部MRI</a>
+            </td>
+            <td>
+<p>依據臺灣核心-多媒體(TW Core Media) Profile呈現多媒體之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ImagingStudy-img-example.html" title="ImagingStudy/img-example">腹部超音波</a>
+            </td>
+            <td>
+<p>依據臺灣核心-影像檢查(TW Core ImagingStudy) Profile呈現腹部超音波之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-clinical-result-example.html"
+                  title="Observation/obs-clinical-result-example">臨床檢驗檢查</a>
+            </td>
+            <td>
+<p>依據臺灣核心-臨床檢驗檢查（TW Core Observation Clinical Result）Profile呈現臨床檢驗檢查之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationRequest-med-req-cod-example.html"
+                  title="MedicationRequest/med-req-cod-example">藥品請求資料(medicationCodeableConcept)</a>
+            </td>
+            <td>
+<p>依據臺灣核心-藥品請求(TW Core MedicationRequest) Profile呈現藥品請求(medicationCodeableConcept)之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationRequest-med-req-ref-example.html"
+                  title="MedicationRequest/med-req-ref-example">藥品請求資料(medicationReference)</a>
+            </td>
+            <td>
+<p>依據臺灣核心-藥品請求(TW Core MedicationRequest) Profile呈現藥品請求(medicationReference)之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Medication-med-example.html" title="Medication/med-example">藥品資料</a>
+            </td>
+            <td>
+<p>依據臺灣核心-藥品(TW Core Medication) Profile呈現藥品之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Practitioner-pra-phc-example.html"
+                  title="Practitioner/pra-phc-example">藥師</a>
+            </td>
+            <td>
+<p>依據臺灣核心-健康照護服務提供者(TW Core Practitioner) Profile呈現藥師基本資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="PractitionerRole-praro-phc-example.html"
+                  title="PractitionerRole/praro-phc-example">藥師</a>
+            </td>
+            <td>
+<p>依據臺灣核心-健康照護服務提供者角色(TW Core PractitionerRole) Profile呈現藥師基本資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="AllergyIntolerance-all-medication-example.html"
+                  title="AllergyIntolerance/all-medication-example">藥物過敏或不耐症</a>
+            </td>
+            <td>
+<p>依據臺灣核心-過敏或不耐症(TW Core AllergyIntolerance) Profile呈現藥物過敏之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Specimen-spe-blood-example.html"
+                  title="Specimen/spe-blood-example">血液檢體</a>
+            </td>
+            <td>
+<p>依據臺灣核心-檢體(TW Core Specimen) Profile呈現血液檢體之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Location-loc-hrad-example.html" title="Location/loc-hrad-example">衛生福利部臺北醫院X光室地點資料</a>
+            </td>
+            <td>
+<p>依據臺灣核心-地點(TW Core Location) Profile呈現衛生福利部臺北醫院X光室之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Location-loc-er-example.html" title="Location/loc-er-example">衛生福利部臺北醫院急診室地點資料</a>
+            </td>
+            <td>
+<p>依據臺灣核心-地點(TW Core Location) Profile呈現衛生福利部臺北醫院急診室之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Location-loc-ent-example.html" title="Location/loc-ent-example">衛生福利部臺北醫院耳鼻喉科地點資料</a>
+            </td>
+            <td>
+<p>依據臺灣核心-地點(TW Core Location) Profile呈現衛生福利部臺北醫院耳鼻喉科之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MessageHeader-mes-request-example.html"
+                  title="MessageHeader/mes-request-example">訊息表頭－request (傳送)</a>
+            </td>
+            <td>
+<p>依據臺灣核心-訊息表頭(TW Core MessageHeader) Profile呈現訊息表頭－request資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MessageHeader-mes-response-example.html"
+                  title="MessageHeader/mes-response-example">訊息表頭－response (回應)</a>
+            </td>
+            <td>
+<p>依據臺灣核心-訊息表頭(TW Core MessageHeader) Profile呈現訊息表頭－response資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="DiagnosticReport-dia-example.html"
+                  title="DiagnosticReport/dia-example">診斷報告資料</a>
+            </td>
+            <td>
+<p>依據臺灣核心-診斷報告(TW Core DiagnosticReport) Profile呈現診斷報告之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Practitioner-pra-nurse-example.html"
+                  title="Practitioner/pra-nurse-example">護士</a>
+            </td>
+            <td>
+<p>依據臺灣核心-健康照護服務提供者(TW Core Practitioner) Profile呈現護士基本資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="PractitionerRole-praro-nurse-example.html"
+                  title="PractitionerRole/praro-nurse-example">護士</a>
+            </td>
+            <td>
+<p>依據臺灣核心-健康照護服務提供者角色(TW Core PractitionerRole) Profile呈現護士基本資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="AllergyIntolerance-all-cat-example.html"
+                  title="AllergyIntolerance/all-cat-example">貓毛過敏或不耐症</a>
+            </td>
+            <td>
+<p>依據臺灣核心-過敏或不耐症(TW Core AllergyIntolerance) Profile呈現貓毛過敏之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationStatement-med-sta-drop-example.html"
+                  title="MedicationStatement/med-sta-drop-example">近視的用藥聲明資料</a>
+            </td>
+            <td>
+<p>依據臺灣核心-用藥聲明(TW Core MedicationStatement) Profile呈現近視的用藥聲明資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-obs-simple-example.html"
+                  title="Observation/obs-simple-example">通用檢驗檢查</a>
+            </td>
+            <td>
+<p>依據臺灣核心-通用檢驗檢查(TW Core Simple Observation) Profile呈現通用檢驗檢查之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Practitioner-pra-radio-example.html"
+                  title="Practitioner/pra-radio-example">醫事放射師</a>
+            </td>
+            <td>
+<p>依據臺灣核心-健康照護服務提供者(TW Core Practitioner) Profile呈現醫事放射師基本資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="PractitionerRole-praro-radio-example.html"
+                  title="PractitionerRole/praro-radio-example">醫事放射師</a>
+            </td>
+            <td>
+<p>依據臺灣核心-健康照護服務提供者角色(TW Core PractitionerRole) Profile呈現醫事放射師基本資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Organization-org-hosp-example.html"
+                  title="Organization/org-hosp-example">醫事機構基本資料</a>
+            </td>
+            <td>
+<p>依據臺灣核心-醫事機構(TW Core Organization Hospital Department) Profile呈現醫事機構基本資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Practitioner-pra-dr-example.html"
+                  title="Practitioner/pra-dr-example">醫師</a>
+            </td>
+            <td>
+<p>依據臺灣核心-健康照護服務提供者(TW Core Practitioner) Profile呈現醫師基本資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="PractitionerRole-praro-dr-example.html"
+                  title="PractitionerRole/praro-dr-example">醫師</a>
+            </td>
+            <td>
+<p>依據臺灣核心-健康照護服務提供者角色(TW Core PractitionerRole) Profile呈現醫師基本資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="DocumentReference-doc-outpatient-example.html"
+                  title="DocumentReference/doc-outpatient-example">門診紀錄</a>
+            </td>
+            <td>
+<p>依據臺灣核心-文件參照(TW Core DocumentReference) Profile呈現門診紀錄之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Procedure-pro-appendectomy-example.html"
+                  title="Procedure/pro-appendectomy-example">闌尾切除</a>
+            </td>
+            <td>
+<p>依據臺灣核心-處置或手術(TW Core Procedure) Profile呈現闌尾切除之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationDispense-med-dis-ref-example.html"
+                  title="MedicationDispense/med-dis-ref-example">阿立批挫藥品配藥資料</a>
+            </td>
+            <td>
+<p>依據臺灣核心-配藥或藥品調劑(TW Core MedicationDispense) Profile呈現阿立批挫藥品配藥資料之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Composition-com-example.html" title="Composition/com-example">陳加玲的病摘</a>
+            </td>
+            <td>
+<p>依據臺灣核心-臨床文件架構(TW Core Composition) Profile呈現陳加玲的病摘之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ImagingStudy-img-mr-example.html"
+                  title="ImagingStudy/img-mr-example">雙側乳房磁振造影</a>
+            </td>
+            <td>
+<p>依據臺灣核心-影像檢查(TW Core ImagingStudy) Profile呈現雙側乳房磁振造影之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="DocumentReference-doc-wound-example.html"
+                  title="DocumentReference/doc-wound-example">驗傷報告</a>
+            </td>
+            <td>
+<p>依據臺灣核心-文件參照(TW Core DocumentReference) Profile呈現驗傷報告之範例</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="MedicationDispense-med-dis-inflamed-example.html"
+                  title="MedicationDispense/med-dis-inflamed-example">鹽酸四環素眼藥膏藥品配藥資料</a>
+            </td>
+            <td>
+<p>依據臺灣核心-配藥或藥品調劑(TW Core MedicationDispense) Profile呈現鹽酸四環素眼藥膏藥品配藥資料之範例</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+</div>
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mohw.gov.tw/">衛生福利部</a>.  Package tw.gov.mohw.twcore#1.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Wed, Dec 10, 2025 09:20+0000">2025-12-10</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="qa.html">QA Report</a>
+                 
+                
+| <a style="color: #81BEF7" target="_blank" href="https://twcore.mohw.gov.tw/ig/twcore/history.html">Version History</a> |
+                 <!--<a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <a style="color: #81BEF7" href="todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="https://emr.mohw.gov.tw/myemr/Html/Contact">聯絡我們</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

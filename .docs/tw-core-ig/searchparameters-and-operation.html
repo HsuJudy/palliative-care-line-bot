@@ -1,0 +1,529 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>查詢參數及操作定義 - 臺灣核心實作指引(TW Core IG) v1.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/ig.css" rel="stylesheet"/>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="apple-touch-icon-precomposed" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"3"}
+    h3,h4,h5,h6{--heading-prefix:"3"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <div id="hl7-nav">
+  <a id="hl7-logo" no-external="true" href="index.html">
+    <img height="60" alt="TW" src="assets/images/logo-header.png"
+      style="padding-bottom: 10px;" />
+  </a>
+</div>
+<div id="hl7-search">
+  <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR"
+      src="assets/images/search.png" /></a>
+</div>
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">臺灣核心實作指引(TW Core IG)</span>
+            <br/>
+            <span style="display:inline-block;">1.0.0 - STU 1.0.0
+  <img alt="Taiwan flag" src="assets/images/tw.svg" height="16" title="Taiwan"/>
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li><a href="index.html">應用說明</a></li>
+  <li><a href="toc.html">目錄</a></li>
+	<li class="dropdown">
+		<a href="artifacts.html">規範文件<b class="caret">
+			</b>
+		</a>
+		<ul class="dropdown-menu">
+			<li>
+				<a href="capabilitystatements.html">能力聲明</a>
+			</li>
+			<li>
+				<a href="searchparameters-and-operation.html">查詢參數及操作定義</a>
+			</li>
+			<li>
+				<a href="models.html">邏輯模型</a>
+			</li>
+			<li>
+				<a href="profiles-and-extensions.html">FHIR Profiles及Extensions</a>
+			</li>
+			<li>
+				<a href="terminologies.html">專門術語</a>
+			</li>
+		</ul>
+	</li>
+  <li><a href="examples.html">範例</a></li>
+  <li><a href="downloads.html">結構定義與範例檔下載</a></li>
+  <li><a href="security.html">安全性</a></li>
+  <li><a href="TWCDI.html">TWCDI</a></li>
+  <li><a href="validates.html">驗證教學</a></li>
+</ul>      
+
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          
+  <li><a href="index.html"><b>Home</b></a></li>
+
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">This page is part of the 臺灣核心實作指引(TW Core IG) (v1.0.0: Releases) based on <a data-no-external="true" href="http://hl7.org/fhir/R4">FHIR (HL7® FHIR® Standard) R4</a>. This is the current published version.  For a full list of available versions, see the <a data-no-external="true" href="https://twcore.mohw.gov.tw/ig/twcore/history.html">Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>查詢參數及操作定義</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#patient" id="markdown-toc-patient">Patient</a></li>
+  <li><a href="#allergyintolerance" id="markdown-toc-allergyintolerance">AllergyIntolerance</a></li>
+  <li><a href="#bundle" id="markdown-toc-bundle">Bundle</a></li>
+  <li><a href="#careplan" id="markdown-toc-careplan">CarePlan</a></li>
+  <li><a href="#careteam" id="markdown-toc-careteam">CareTeam</a></li>
+  <li><a href="#composition" id="markdown-toc-composition">Composition</a></li>
+  <li><a href="#condition" id="markdown-toc-condition">Condition</a></li>
+  <li><a href="#coverage" id="markdown-toc-coverage">Coverage</a></li>
+  <li><a href="#device" id="markdown-toc-device">Device</a></li>
+  <li><a href="#diagnosticreport" id="markdown-toc-diagnosticreport">DiagnosticReport</a></li>
+  <li><a href="#documentreference" id="markdown-toc-documentreference">DocumentReference</a></li>
+  <li><a href="#encounter" id="markdown-toc-encounter">Encounter</a></li>
+  <li><a href="#goal" id="markdown-toc-goal">Goal</a></li>
+  <li><a href="#imagingstudy" id="markdown-toc-imagingstudy">ImagingStudy</a></li>
+  <li><a href="#immunization" id="markdown-toc-immunization">Immunization</a></li>
+  <li><a href="#location" id="markdown-toc-location">Location</a></li>
+  <li><a href="#media" id="markdown-toc-media">Media</a></li>
+  <li><a href="#medication" id="markdown-toc-medication">Medication</a></li>
+  <li><a href="#medicationrequest" id="markdown-toc-medicationrequest">MedicationRequest</a></li>
+  <li><a href="#medicationdispense" id="markdown-toc-medicationdispense">MedicationDispense</a></li>
+  <li><a href="#medicationstatement" id="markdown-toc-medicationstatement">MedicationStatement</a></li>
+  <li><a href="#messageheader" id="markdown-toc-messageheader">MessageHeader</a></li>
+  <li><a href="#observation" id="markdown-toc-observation">Observation</a></li>
+  <li><a href="#organization" id="markdown-toc-organization">Organization</a></li>
+  <li><a href="#patient-1" id="markdown-toc-patient-1">Patient</a></li>
+  <li><a href="#practitioner" id="markdown-toc-practitioner">Practitioner</a></li>
+  <li><a href="#practitionerrole" id="markdown-toc-practitionerrole">PractitionerRole</a></li>
+  <li><a href="#procedure" id="markdown-toc-procedure">Procedure</a></li>
+  <li><a href="#questionnaireresponse" id="markdown-toc-questionnaireresponse">QuestionnaireResponse</a></li>
+  <li><a href="#relatedperson" id="markdown-toc-relatedperson">RelatedPerson</a></li>
+  <li><a href="#servicerequest" id="markdown-toc-servicerequest">ServiceRequest</a></li>
+  <li><a href="#specimen" id="markdown-toc-specimen">Specimen</a></li>
+</ul>
+
+</div>
+<p>以下為臺灣核心實作指引（TW Core IG）使用到的所有操作定義（OperationDefinition）。</p>
+
+<h3 id="patient">Patient</h3>
+<ul>
+  <li><a href="OperationDefinition-Patient-everything.html">$everything</a></li>
+</ul>
+
+<hr />
+
+<p>以下為臺灣核心實作指引（TW Core IG）使用到的所有查詢參數（SearchParameter）。</p>
+
+<h3 id="allergyintolerance">AllergyIntolerance</h3>
+<ul>
+  <li><a href="SearchParameter-AllergyIntolerance-id.html">_id</a></li>
+  <li><a href="SearchParameter-AllergyIntolerance-clinical-status.html">clinical-status</a></li>
+</ul>
+
+<h3 id="bundle">Bundle</h3>
+<ul>
+  <li><a href="SearchParameter-Bundle-id.html">_id</a></li>
+  <li><a href="SearchParameter-Bundle-identifier.html">identifier</a></li>
+</ul>
+
+<h3 id="careplan">CarePlan</h3>
+<ul>
+  <li><a href="SearchParameter-CarePlan-patient.html">patient</a></li>
+  <li><a href="SearchParameter-CarePlan-category.html">category</a></li>
+  <li><a href="SearchParameter-CarePlan-date.html">date</a></li>
+  <li><a href="SearchParameter-CarePlan-status.html">status</a></li>
+</ul>
+
+<h3 id="careteam">CareTeam</h3>
+<ul>
+  <li><a href="SearchParameter-CareTeam-patient.html">patient</a></li>
+  <li><a href="SearchParameter-CareTeam-status.html">status</a></li>
+  <li><a href="SearchParameter-CareTeam-role.html">role</a></li>
+</ul>
+
+<h3 id="composition">Composition</h3>
+<ul>
+  <li><a href="SearchParameter-Composition-id.html">_id</a></li>
+  <li><a href="SearchParameter-Composition-status.html">status</a></li>
+  <li><a href="SearchParameter-Composition-type.html">type</a></li>
+  <li><a href="SearchParameter-Composition-subject.html">subject</a></li>
+</ul>
+
+<h3 id="condition">Condition</h3>
+<ul>
+  <li><a href="SearchParameter-Condition-id.html">_id</a></li>
+  <li><a href="SearchParameter-Condition-clinical-status.html">clinical-status</a></li>
+  <li><a href="SearchParameter-Condition-code.html">code</a></li>
+  <li><a href="SearchParameter-Condition-subject.html">subject</a></li>
+  <li><a href="SearchParameter-Condition-onset-date.html">onset-date</a></li>
+  <li><a href="SearchParameter-Condition-abatement-date.html">abatement-date</a></li>
+  <li><a href="SearchParameter-Condition-severity.html">severity</a></li>
+</ul>
+
+<h3 id="coverage">Coverage</h3>
+<ul>
+  <li><a href="SearchParameter-Coverage-patient.html">patient</a></li>
+</ul>
+
+<h3 id="device">Device</h3>
+<ul>
+  <li><a href="SearchParameter-Device-patient.html">patient</a></li>
+  <li><a href="SearchParameter-Device-type.html">type</a></li>
+  <li><a href="SearchParameter-Device-status.html">status</a></li>
+</ul>
+
+<h3 id="diagnosticreport">DiagnosticReport</h3>
+<ul>
+  <li><a href="SearchParameter-DiagnosticReport-id.html">_id</a></li>
+  <li><a href="SearchParameter-DiagnosticReport-status.html">status</a></li>
+  <li><a href="SearchParameter-DiagnosticReport-subject.html">subject</a></li>
+  <li><a href="SearchParameter-DiagnosticReport-category.html">category</a></li>
+  <li><a href="SearchParameter-DiagnosticReport-code.html">code</a></li>
+  <li><a href="SearchParameter-DiagnosticReport-date.html">date</a></li>
+</ul>
+
+<h3 id="documentreference">DocumentReference</h3>
+<ul>
+  <li><a href="SearchParameter-DocumentReference-id.html">_id</a></li>
+  <li><a href="SearchParameter-DocumentReference-status.html">status</a></li>
+  <li><a href="SearchParameter-DocumentReference-subject.html">subject</a></li>
+</ul>
+
+<h3 id="encounter">Encounter</h3>
+<ul>
+  <li><a href="SearchParameter-Encounter-id.html">_id</a></li>
+  <li><a href="SearchParameter-Encounter-class.html">class</a></li>
+  <li><a href="SearchParameter-Encounter-date.html">date</a></li>
+  <li><a href="SearchParameter-Encounter-identifier.html">identifier</a></li>
+  <li><a href="SearchParameter-Encounter-location.html">location</a></li>
+  <li><a href="SearchParameter-Encounter-subject.html">subject</a></li>
+  <li><a href="SearchParameter-Encounter-status.html">status</a></li>
+</ul>
+
+<h3 id="goal">Goal</h3>
+<ul>
+  <li><a href="SearchParameter-Goal-patient.html">patient</a></li>
+  <li><a href="SearchParameter-Goal-lifecycle-status.html">lifecycle-status</a></li>
+  <li><a href="SearchParameter-Goal-target-date.html">target-date</a></li>
+  <li><a href="SearchParameter-Goal-description.html">description</a></li>
+</ul>
+
+<h3 id="imagingstudy">ImagingStudy</h3>
+<ul>
+  <li><a href="SearchParameter-ImagingStudy-id.html">_id</a></li>
+  <li><a href="SearchParameter-ImagingStudy-status.html">status</a></li>
+  <li><a href="SearchParameter-ImagingStudy-subject.html">subject</a></li>
+  <li><a href="SearchParameter-ImagingStudy-encounter.html">encounter</a></li>
+  <li><a href="SearchParameter-ImagingStudy-started.html">started</a></li>
+</ul>
+
+<h3 id="immunization">Immunization</h3>
+<ul>
+  <li><a href="SearchParameter-Immunization-patient.html">patient</a></li>
+  <li><a href="SearchParameter-Immunization-date.html">date</a></li>
+  <li><a href="SearchParameter-Immunization-status.html">status</a></li>
+</ul>
+
+<h3 id="location">Location</h3>
+<ul>
+  <li><a href="SearchParameter-Location-id.html">_id</a></li>
+  <li><a href="SearchParameter-Location-address.html">address</a></li>
+  <li><a href="SearchParameter-Location-name.html">name</a></li>
+</ul>
+
+<h3 id="media">Media</h3>
+<ul>
+  <li><a href="SearchParameter-Media-id.html">_id</a></li>
+  <li><a href="SearchParameter-Media-status.html">status</a></li>
+  <li><a href="SearchParameter-Media-subject.html">subject</a></li>
+</ul>
+
+<h3 id="medication">Medication</h3>
+<ul>
+  <li><a href="SearchParameter-Medication-id.html">_id</a></li>
+  <li><a href="SearchParameter-Medication-code.html">code</a></li>
+</ul>
+
+<h3 id="medicationrequest">MedicationRequest</h3>
+<ul>
+  <li><a href="SearchParameter-MedicationRequest-id.html">_id</a></li>
+  <li><a href="SearchParameter-MedicationRequest-status.html">status</a></li>
+  <li><a href="SearchParameter-MedicationRequest-intent.html">intent</a></li>
+  <li><a href="SearchParameter-MedicationRequest-subject.html">subject</a></li>
+  <li><a href="SearchParameter-MedicationRequest-medication.html">medication</a></li>
+  <li><a href="SearchParameter-MedicationRequest-encounter.html">encounter</a></li>
+  <li><a href="SearchParameter-MedicationRequest-authoredon.html">authoredon</a></li>
+</ul>
+
+<h3 id="medicationdispense">MedicationDispense</h3>
+<ul>
+  <li><a href="SearchParameter-MedicationDispense-id.html">_id</a></li>
+  <li><a href="SearchParameter-MedicationDispense-status.html">status</a></li>
+  <li><a href="SearchParameter-MedicationDispense-subject.html">subject</a></li>
+  <li><a href="SearchParameter-MedicationDispense-medication.html">medication</a></li>
+</ul>
+
+<h3 id="medicationstatement">MedicationStatement</h3>
+<ul>
+  <li><a href="SearchParameter-MedicationStatement-id.html">_id</a></li>
+  <li><a href="SearchParameter-MedicationStatement-status.html">status</a></li>
+  <li><a href="SearchParameter-MedicationStatement-subject.html">subject</a></li>
+  <li><a href="SearchParameter-MedicationStatement-medication.html">medication</a></li>
+</ul>
+
+<h3 id="messageheader">MessageHeader</h3>
+<ul>
+  <li><a href="SearchParameter-MessageHeader-id.html">_id</a></li>
+  <li><a href="SearchParameter-MessageHeader-author.html">author</a></li>
+  <li><a href="SearchParameter-MessageHeader-sender.html">sender</a></li>
+</ul>
+
+<h3 id="observation">Observation</h3>
+<ul>
+  <li><a href="SearchParameter-Observation-id.html">_id</a></li>
+  <li><a href="SearchParameter-Observation-category.html">category</a></li>
+  <li><a href="SearchParameter-Observation-clinical-code.html">code</a></li>
+  <li><a href="SearchParameter-Observation-date.html">date</a></li>
+  <li><a href="SearchParameter-Observation-performer.html">performer</a></li>
+  <li><a href="SearchParameter-Observation-status.html">status</a></li>
+  <li><a href="SearchParameter-Observation-subject.html">subject</a></li>
+  <li><a href="SearchParameter-Observation-patient.html">patient</a></li>
+  <li><a href="SearchParameter-Observation-lastupdated.html">_lastUpdated</a></li>
+</ul>
+
+<h3 id="organization">Organization</h3>
+<ul>
+  <li><a href="SearchParameter-Organization-id.html">_id</a></li>
+  <li><a href="SearchParameter-Organization-identifier.html">identifier</a></li>
+  <li><a href="SearchParameter-Organization-name.html">name</a></li>
+  <li><a href="SearchParameter-Organization-type.html">type</a></li>
+</ul>
+
+<h3 id="patient-1">Patient</h3>
+<ul>
+  <li><a href="SearchParameter-Patient-id.html">_id</a></li>
+  <li><a href="SearchParameter-Patient-birthdate.html">birthdate</a></li>
+  <li><a href="SearchParameter-Patient-gender.html">gender</a></li>
+  <li><a href="SearchParameter-Patient-identifier.html">identifier</a></li>
+  <li><a href="SearchParameter-Patient-name.html">name</a></li>
+</ul>
+
+<h3 id="practitioner">Practitioner</h3>
+<ul>
+  <li><a href="SearchParameter-Practitioner-id.html">_id</a></li>
+  <li><a href="SearchParameter-Practitioner-identifier.html">identifier</a></li>
+  <li><a href="SearchParameter-Practitioner-name.html">name</a></li>
+</ul>
+
+<h3 id="practitionerrole">PractitionerRole</h3>
+<ul>
+  <li><a href="SearchParameter-PractitionerRole-id.html">_id</a></li>
+  <li><a href="SearchParameter-PractitionerRole-identifier.html">identifier</a></li>
+  <li><a href="SearchParameter-PractitionerRole-specialty.html">specialty</a></li>
+</ul>
+
+<h3 id="procedure">Procedure</h3>
+<ul>
+  <li><a href="SearchParameter-Procedure-id.html">_id</a></li>
+  <li><a href="SearchParameter-Procedure-code.html">code</a></li>
+  <li><a href="SearchParameter-Procedure-status.html">status</a></li>
+  <li><a href="SearchParameter-Procedure-subject.html">subject</a></li>
+  <li><a href="SearchParameter-Procedure-date.html">date</a></li>
+</ul>
+
+<h4 id="provenance">Provenance</h4>
+<ul>
+  <li><a href="SearchParameter-Provenance-id.html">_id</a></li>
+  <li><a href="SearchParameter-Provenance-patient.html">patient</a></li>
+</ul>
+
+<h3 id="questionnaireresponse">QuestionnaireResponse</h3>
+<ul>
+  <li><a href="SearchParameter-QuestionnaireResponse-id.html">_id</a></li>
+  <li><a href="SearchParameter-QuestionnaireResponse-patient.html">patient</a></li>
+  <li><a href="SearchParameter-QuestionnaireResponse-status.html">status</a></li>
+  <li><a href="SearchParameter-QuestionnaireResponse-authored.html">authored</a></li>
+  <li><a href="SearchParameter-QuestionnaireResponse-questionnaire.html">questionnaire</a></li>
+</ul>
+
+<h3 id="relatedperson">RelatedPerson</h3>
+<ul>
+  <li><a href="SearchParameter-RelatedPerson-id.html">_id</a></li>
+  <li><a href="SearchParameter-RelatedPerson-patient.html">patient</a></li>
+  <li><a href="SearchParameter-RelatedPerson-name.html">name</a></li>
+</ul>
+
+<h3 id="servicerequest">ServiceRequest</h3>
+<ul>
+  <li><a href="SearchParameter-ServiceRequest-id.html">_id</a></li>
+  <li><a href="SearchParameter-ServiceRequest-patient.html">patient</a></li>
+  <li><a href="SearchParameter-ServiceRequest-category.html">category</a></li>
+  <li><a href="SearchParameter-ServiceRequest-authored.html">authored</a></li>
+  <li><a href="SearchParameter-ServiceRequest-status.html">status</a></li>
+  <li><a href="SearchParameter-ServiceRequest-code.html">code</a></li>
+</ul>
+
+<h3 id="specimen">Specimen</h3>
+<ul>
+  <li><a href="SearchParameter-Specimen-id.html">_id</a></li>
+  <li><a href="SearchParameter-Specimen-status.html">status</a></li>
+  <li><a href="SearchParameter-Specimen-identifier.html">identifier</a></li>
+  <li><a href="SearchParameter-Specimen-subject.html">subject</a></li>
+</ul>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mohw.gov.tw/">衛生福利部</a>.  Package tw.gov.mohw.twcore#1.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Wed, Dec 10, 2025 09:20+0000">2025-12-10</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="qa.html">QA Report</a>
+                 
+                
+| <a style="color: #81BEF7" target="_blank" href="https://twcore.mohw.gov.tw/ig/twcore/history.html">Version History</a> |
+                 <!--<a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <a style="color: #81BEF7" href="todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="https://emr.mohw.gov.tw/myemr/Html/Contact">聯絡我們</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

@@ -1,0 +1,74 @@
+{
+  "resourceType": "Observation",
+  "id": "mood-assessment-001",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Observation"
+    ]
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "survey",
+          "display": "Survey"
+        }
+      ],
+      "text": "問卷調查"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "76513-1",
+        "display": "Mood"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "422969007",
+        "display": "Mood assessment"
+      }
+    ],
+    "text": "心情評估"
+  },
+  "subject": {
+    "reference": "Patient/patient-001",
+    "display": "王小明"
+  },
+  "effectiveDateTime": "2024-12-15T10:00:00+08:00",
+  "valueCodeableConcept": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "225746001",
+        "display": "Calm"
+      }
+    ],
+    "text": "平靜"
+  },
+  "note": [
+    {
+      "text": "病患今日心情較為平靜，能與家屬正常交談，對治療計畫表示理解與配合。"
+    }
+  ],
+  "performer": [
+    {
+      "reference": "PractitionerRole/practitioner-role-001",
+      "display": "張社工師"
+    }
+  ],
+  "method": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "273544004",
+        "display": "Clinical assessment"
+      }
+    ],
+    "text": "臨床評估"
+  }
+}
+

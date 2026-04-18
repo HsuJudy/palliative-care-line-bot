@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>專門術語 - 臺灣核心實作指引(TW Core IG) v1.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/ig.css" rel="stylesheet"/>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="apple-touch-icon-precomposed" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"6"}
+    h3,h4,h5,h6{--heading-prefix:"6"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <div id="hl7-nav">
+  <a id="hl7-logo" no-external="true" href="index.html">
+    <img height="60" alt="TW" src="assets/images/logo-header.png"
+      style="padding-bottom: 10px;" />
+  </a>
+</div>
+<div id="hl7-search">
+  <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR"
+      src="assets/images/search.png" /></a>
+</div>
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">臺灣核心實作指引(TW Core IG)</span>
+            <br/>
+            <span style="display:inline-block;">1.0.0 - STU 1.0.0
+  <img alt="Taiwan flag" src="assets/images/tw.svg" height="16" title="Taiwan"/>
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li><a href="index.html">應用說明</a></li>
+  <li><a href="toc.html">目錄</a></li>
+	<li class="dropdown">
+		<a href="artifacts.html">規範文件<b class="caret">
+			</b>
+		</a>
+		<ul class="dropdown-menu">
+			<li>
+				<a href="capabilitystatements.html">能力聲明</a>
+			</li>
+			<li>
+				<a href="searchparameters-and-operation.html">查詢參數及操作定義</a>
+			</li>
+			<li>
+				<a href="models.html">邏輯模型</a>
+			</li>
+			<li>
+				<a href="profiles-and-extensions.html">FHIR Profiles及Extensions</a>
+			</li>
+			<li>
+				<a href="terminologies.html">專門術語</a>
+			</li>
+		</ul>
+	</li>
+  <li><a href="examples.html">範例</a></li>
+  <li><a href="downloads.html">結構定義與範例檔下載</a></li>
+  <li><a href="security.html">安全性</a></li>
+  <li><a href="TWCDI.html">TWCDI</a></li>
+  <li><a href="validates.html">驗證教學</a></li>
+</ul>      
+
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          
+  <li><a href="index.html"><b>Home</b></a></li>
+
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">This page is part of the 臺灣核心實作指引(TW Core IG) (v1.0.0: Releases) based on <a data-no-external="true" href="http://hl7.org/fhir/R4">FHIR (HL7® FHIR® Standard) R4</a>. This is the current published version.  For a full list of available versions, see the <a data-no-external="true" href="https://twcore.mohw.gov.tw/ig/twcore/history.html">Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>專門術語</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#值集valuesets" id="markdown-toc-值集valuesets">值集(ValueSets)</a></li>
+  <li><a href="#代碼系統codesystems" id="markdown-toc-代碼系統codesystems">代碼系統(CodeSystems)</a></li>
+  <li><a href="#概念對應conceptmaps" id="markdown-toc-概念對應conceptmaps">概念對應(ConceptMaps)</a></li>
+</ul>
+
+</div>
+<p>這頁列出本IG必須及可能需要使用的所有專門術語(terminology)</p>
+
+<h3 id="值集valuesets">值集(ValueSets)</h3>
+<ul>
+  <li><a href="ValueSet-loinc-doc-section-code.html">LOINC Code Document Section值集</a></li>
+  <li><a href="ValueSet-loinc-type-doc-code.html">LOINC Code Document Type值集</a></li>
+  <li><a href="ValueSet-loinc-document-classcodes.html">LOINC Document Class值集</a></li>
+  <li><a href="ValueSet-vital-signs-tw.html">LOINC生命體徵值集</a></li>
+  <li><a href="ValueSet-laboratory-code-tw.html">臺灣核心-實驗室檢驗檢查值集</a></li>
+  <li><a href="ValueSet-loinc-observation-code.html">LOINC實驗室檢驗檢查值集</a></li>
+  <li><a href="ValueSet-loinc-survey-codes.html">LOINC篩檢與評估值集</a></li>
+  <li><a href="ValueSet-loinc-pregnancy-intent-code.html">LOINC +  HL7 NullFlavor妊娠計畫值集</a></li>
+  <li><a href="ValueSet-medication-rxnorm-tw.html">RxNorm藥品代碼值集</a></li>
+  <li><a href="ValueSet-v3-orderableDrugForm.html">HL7 OrderableDrugForm藥品劑型值集</a></li>
+  <li><a href="ValueSet-condition-code-sct-tw.html">SNOMED CT診斷代碼值集</a></li>
+  <li><a href="ValueSet-medical-department-sct-tw.html">對應至 SNOMED CT之就醫科別 + 診療科別值集</a></li>
+  <li><a href="ValueSet-snomed-sexual-orientation-code.html">SNOMED CT + HL7 NullFlavor性傾向值集</a></li>
+  <li><a href="ValueSet-snomed-pregnancy-status-code.html">SNOMED CT + HL7 NullFlavor妊娠狀態值集</a></li>
+  <li><a href="ValueSet-smoking-status-type-code.html">SNOMED CT + LOINC吸菸狀態種類向值集</a></li>
+  <li><a href="ValueSet-medication-path-sct-tw.html">SNOMED CT + 臺灣健保署給藥途徑值集</a></li>
+  <li><a href="ValueSet-health-professional-sct-tw.html">SNOMED CT + 臺灣醫事司醫事人員類別值集</a></li>
+  <li><a href="ValueSet-smoking-status-comprehensive-code.html">SNOMED CT 吸菸狀態綜合評估值集</a></li>
+  <li><a href="ValueSet-medical-consultation-department-tw.html">無法對應至 SNOMED CT之臺灣健保署就醫科別值集</a></li>
+  <li><a href="ValueSet-medical-treatment-department-tw.html">無法對應至 SNOMED CT之臺灣健保署診療科別值集</a></li>
+  <li><a href="ValueSet-medication-frequency-hl7-tw.html">HL7 TimingAbbreviation + 臺灣健保署藥品使用頻率值集</a></li>
+  <li><a href="ValueSet-provenance-participant-type-hl7-tw.html">HL7 Provenance participant type + 臺灣衛福部資訊處Provenance參與類型</a></li>
+  <li><a href="ValueSet-identifier-type-tw.html">IdentifierType + 臺灣衛福部資訊處識別碼類型值集</a></li>
+  <li><a href="ValueSet-occupation-lia-roc-tw.html">臺灣壽險公會傷害保險個人職業分類表值集</a></li>
+  <li><a href="ValueSet-occupation-mol-tw.html">臺灣勞動部職業標準分類值集</a></li>
+  <li><a href="ValueSet-industry-dgbas-tw.html">行政院主計總處行業分類值集</a></li>
+  <li><a href="ValueSet-marital-status-tw.html">臺灣戶政司婚姻狀態值集</a></li>
+  <li><a href="ValueSet-health-professional-tw.html">臺灣醫事司醫事人員類別值集</a></li>
+  <li><a href="ValueSet-organization-identifier-tw.html">臺灣醫事司醫事機構代碼值集</a></li>
+  <li><a href="ValueSet-category-code-tw.html">臺灣衛福部資訊處類型代碼值集</a></li>
+  <li><a href="ValueSet-narrative-status.html">臺灣衛福部資訊處Narrative狀態值集</a></li>
+  <li><a href="ValueSet-observation-clinical-result-category.html">臺灣衛福部資訊處Observation Clinical Result類型值集</a></li>
+  <li><a href="ValueSet-observation-screening-assessment-category.html">臺灣衛福部資訊處Observation Screening Assessment類型值集</a></li>
+  <li><a href="ValueSet-serviceRequest-category.html">臺灣衛福部資訊處ServiceRequest類型值集</a></li>
+  <li><a href="ValueSet-postal-code3-tw.html">臺灣中華郵政3碼郵遞區號值集</a></li>
+  <li><a href="ValueSet-postal-code5-tw.html">臺灣中華郵政5碼郵遞區號值集</a></li>
+  <li><a href="ValueSet-postal-code6-tw.html">臺灣中華郵政6碼郵遞區號值集</a></li>
+  <li><a href="ValueSet-icd-9-cm-2001-tw.html">臺灣健保署2001年中文版ICD-9-CM值集</a></li>
+  <li><a href="ValueSet-icd-10-cm-2014-tw.html">臺灣健保署2014年中文版ICD-10-CM值集</a></li>
+  <li><a href="ValueSet-icd-10-pcs-2014-tw.html">臺灣健保署2014年中文版ICD-10-PCS值集</a></li>
+  <li><a href="ValueSet-icd-10-cm-2021-tw.html">臺灣健保署2021年中文版ICD-10-CM值集</a></li>
+  <li><a href="ValueSet-icd-10-pcs-2021-tw.html">臺灣健保署2021年中文版ICD-10-PCS值集</a></li>
+  <li><a href="ValueSet-icd-10-cm-2023-tw.html">臺灣健保署2023年中文版ICD-10-CM值集</a></li>
+  <li><a href="ValueSet-icd-10-pcs-2023-tw.html">臺灣健保署2023年中文版ICD-10-PCS值集</a></li>
+  <li><a href="ValueSet-medication-nhi-tw.html">臺灣健保署用藥品項代碼值集</a></li>
+  <li><a href="ValueSet-nhi-medication-ch-herb-tw.html">臺灣健保署中藥用藥品項值集</a></li>
+  <li><a href="ValueSet-medical-consultation-department-nhi-tw.html">臺灣健保署就醫科別值集</a></li>
+  <li><a href="ValueSet-medication-frequency-nhi-tw.html">臺灣健保署藥品使用頻率值集</a></li>
+  <li><a href="ValueSet-medical-treatment-department-nhi-tw.html">臺灣健保署診療科別值集</a></li>
+  <li><a href="ValueSet-procedure-tw.html">臺灣健保署醫療服務給付項目-處置或手術值集</a></li>
+  <li><a href="ValueSet-laboratory-category-tw.html">臺灣健保署醫療服務給付項目-檢驗值集</a></li>
+  <li><a href="ValueSet-medication-path-tw.html">臺灣健保署給藥途徑值集</a></li>
+  <li><a href="ValueSet-medication-fda-tw.html">臺灣食藥署藥品及醫療器材代碼值集</a></li>
+  <li><a href="ValueSet-medcation-atc-tw.html">臺灣食藥署藥品藥理治療分類ATC碼值集</a></li>
+</ul>
+
+<h3 id="代碼系統codesystems">代碼系統(CodeSystems)</h3>
+<ul>
+  <li><a href="CodeSystem-occupation-lia-roc-tw.html">臺灣壽險公會傷害保險個人職業分類表</a></li>
+  <li><a href="CodeSystem-occupation-mol-tw.html">臺灣勞動部職業標準分類</a></li>
+  <li><a href="CodeSystem-industry-dgbas-tw.html">行政院主計總處行業分類</a></li>
+  <li><a href="CodeSystem-health-professional-tw.html">臺灣醫事司醫事人員類別</a></li>
+  <li><a href="CodeSystem-organization-identifier-tw.html">臺灣醫事司醫事機構代碼</a></li>
+  <li><a href="CodeSystem-marital-status-tw.html">臺灣戶政司婚姻狀態</a></li>
+  <li><a href="CodeSystem-v2-0203.html">臺灣衛福部資訊處識別碼類型</a></li>
+  <li><a href="CodeSystem-careplan-category-tw.html">臺灣衛福部資訊處照護計畫類別</a></li>
+  <li><a href="CodeSystem-category-code-tw.html">臺灣衛福部資訊處類型代碼</a></li>
+  <li><a href="CodeSystem-provenance-participant-type-tw.html">臺灣衛福部資訊處Provenance參與類型</a></li>
+  <li><a href="CodeSystem-postal-code3-tw.html">臺灣中華郵政3碼郵遞區號</a></li>
+  <li><a href="CodeSystem-postal-code5-tw.html">臺灣中華郵政5碼郵遞區號</a></li>
+  <li><a href="CodeSystem-postal-code6-tw.html">臺灣中華郵政6碼郵遞區號</a></li>
+  <li><a href="CodeSystem-icd-9-cm-2001-tw.html">臺灣健保署2001年中文版ICD-9-CM</a></li>
+  <li><a href="CodeSystem-icd-10-cm-2014-tw.html">臺灣健保署2014年中文版ICD-10-CM</a></li>
+  <li><a href="CodeSystem-icd-10-pcs-2014-tw.html">臺灣健保署2014年中文版ICD-10-PCS</a></li>
+  <li><a href="CodeSystem-icd-10-cm-2021-tw.html">臺灣健保署2021年中文版ICD-10-CM</a></li>
+  <li><a href="CodeSystem-icd-10-pcs-2021-tw.html">臺灣健保署2021年中文版ICD-10-PCS</a></li>
+  <li><a href="CodeSystem-icd-10-cm-2023-tw.html">臺灣健保署2023年中文版ICD-10-CM</a></li>
+  <li><a href="CodeSystem-icd-10-pcs-2023-tw.html">臺灣健保署2023年中文版ICD-10-PCS</a></li>
+  <li><a href="CodeSystem-medication-nhi-tw.html">臺灣健保署用藥品項</a></li>
+  <li><a href="CodeSystem-nhi-medication-ch-herb-tw.html">臺灣健保署中藥用藥品項</a></li>
+  <li><a href="CodeSystem-medical-consultation-department-nhi-tw.html">臺灣健保署就醫科別</a></li>
+  <li><a href="CodeSystem-medication-frequency-nhi-tw.html">臺灣健保署藥品使用頻率</a></li>
+  <li><a href="CodeSystem-medical-treatment-department-nhi-tw.html">臺灣健保署診療科別</a></li>
+  <li><a href="CodeSystem-medical-service-payment-tw.html">臺灣健保署醫療服務給付項目</a></li>
+  <li><a href="CodeSystem-medication-path-tw.html">臺灣健保署給藥途徑</a></li>
+  <li><a href="CodeSystem-medication-fda-tw.html">臺灣食藥署藥品許可證</a></li>
+  <li><a href="CodeSystem-medication-device-fda-tw.html">臺灣食藥署醫療器材許可證</a></li>
+  <li><a href="CodeSystem-medcation-atc-tw.html">臺灣食藥署藥品藥理治療分類ATC碼</a></li>
+</ul>
+
+<h3 id="概念對應conceptmaps">概念對應(ConceptMaps)</h3>
+<ul>
+  <li><a href="ConceptMap-medical-treatment-department-nhi-tw.html">臺灣健保署診療科別代碼對應SNOMED CT</a></li>
+  <li><a href="ConceptMap-medical-consultation-department-nhi-tw.html">臺灣健保署就醫科別代碼對應SNOMED CT</a></li>
+  <li><a href="ConceptMap-medication-path-tw.html">臺灣健保署給藥途徑代碼對應SNOMED CT</a></li>
+  <li><a href="ConceptMap-medication-frequency-tw.html">臺灣健保署藥品使用頻率代碼對應對應HL7 TimingAbbreviation</a></li>
+  <li><a href="ConceptMap-health-professional-tw.html">臺灣醫事司醫事人員類別代碼對應SNOMED CT及臺灣醫事司醫事人員類別</a></li>
+  <li><a href="ConceptMap-marital-status-tw.html">臺灣戶政司婚姻狀態代碼對應HL7 MaritalStatus</a></li>
+</ul>
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mohw.gov.tw/">衛生福利部</a>.  Package tw.gov.mohw.twcore#1.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Wed, Dec 10, 2025 09:20+0000">2025-12-10</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="qa.html">QA Report</a>
+                 
+                
+| <a style="color: #81BEF7" target="_blank" href="https://twcore.mohw.gov.tw/ig/twcore/history.html">Version History</a> |
+                 <!--<a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <a style="color: #81BEF7" href="todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="https://emr.mohw.gov.tw/myemr/Html/Contact">聯絡我們</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

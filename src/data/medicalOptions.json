@@ -1,0 +1,104 @@
+{
+  "options": [
+    {
+      "id": "life_sustaining",
+      "name": "維持生命治療",
+      "description": "積極維持生命的所有醫療措施，包括心肺復甦術、呼吸器、輸血、洗腎等",
+      "painControl": "low",
+      "qualityOfLife": "low",
+      "expectedDuration": "視病情而定，可能延長數週至數月",
+      "familyBurden": "high",
+      "medicalInterventions": [
+        "心肺復甦術 (CPR)",
+        "呼吸器",
+        "輸血",
+        "洗腎",
+        "靜脈營養",
+        "抗生素治療"
+      ],
+      "considerations": [
+        "可能延長生命但無法改善生活品質",
+        "可能增加病患痛苦",
+        "家屬需承擔較高的醫療費用與照護負擔",
+        "可能延長瀕死過程"
+      ]
+    },
+    {
+      "id": "palliative_care",
+      "name": "緩和醫療",
+      "description": "以提升生活品質為目標，控制症狀與疼痛，但不進行積極的延命治療",
+      "painControl": "high",
+      "qualityOfLife": "high",
+      "expectedDuration": "視病情而定，通常數週至數月",
+      "familyBurden": "medium",
+      "medicalInterventions": [
+        "疼痛控制",
+        "症狀緩解",
+        "心理支持",
+        "靈性照護",
+        "不進行心肺復甦術",
+        "不進行積極延命治療"
+      ],
+      "considerations": [
+        "專注於提升生活品質",
+        "有效控制疼痛與不適",
+        "尊重病患意願",
+        "家屬負擔較輕",
+        "可能縮短生命但提升品質"
+      ]
+    },
+    {
+      "id": "hospice",
+      "name": "安寧照護",
+      "description": "針對末期病患的全面性照護，包括身體、心理、社會與靈性層面，不進行積極治療",
+      "painControl": "high",
+      "qualityOfLife": "high",
+      "expectedDuration": "通常數週至數月（預期存活期 6 個月內）",
+      "familyBurden": "low",
+      "medicalInterventions": [
+        "疼痛控制",
+        "症狀緩解",
+        "心理支持",
+        "靈性照護",
+        "家庭支持",
+        "不進行心肺復甦術",
+        "不進行積極延命治療"
+      ],
+      "considerations": [
+        "專注於舒適與尊嚴",
+        "全面性照護（身體、心理、社會、靈性）",
+        "家屬負擔最輕",
+        "符合末期病患需求",
+        "可能縮短生命但提升品質與尊嚴"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "painControl",
+      "name": "疼痛控制",
+      "description": "控制疼痛與不適症狀的能力"
+    },
+    {
+      "id": "qualityOfLife",
+      "name": "生活品質",
+      "description": "病患的生活品質與舒適度"
+    },
+    {
+      "id": "expectedDuration",
+      "name": "預期時間",
+      "description": "預期的存活時間"
+    },
+    {
+      "id": "familyBurden",
+      "name": "家屬負擔",
+      "description": "家屬需承擔的醫療費用、照護時間與心理負擔"
+    }
+  ],
+  "levelDescriptions": {
+    "high": "高",
+    "medium": "中",
+    "low": "低"
+  }
+}
+

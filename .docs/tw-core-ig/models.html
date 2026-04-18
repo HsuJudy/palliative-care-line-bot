@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>邏輯模型 - 臺灣核心實作指引(TW Core IG) v1.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/ig.css" rel="stylesheet"/>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="apple-touch-icon-precomposed" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"4"}
+    h3,h4,h5,h6{--heading-prefix:"4"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <div id="hl7-nav">
+  <a id="hl7-logo" no-external="true" href="index.html">
+    <img height="60" alt="TW" src="assets/images/logo-header.png"
+      style="padding-bottom: 10px;" />
+  </a>
+</div>
+<div id="hl7-search">
+  <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR"
+      src="assets/images/search.png" /></a>
+</div>
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">臺灣核心實作指引(TW Core IG)</span>
+            <br/>
+            <span style="display:inline-block;">1.0.0 - STU 1.0.0
+  <img alt="Taiwan flag" src="assets/images/tw.svg" height="16" title="Taiwan"/>
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li><a href="index.html">應用說明</a></li>
+  <li><a href="toc.html">目錄</a></li>
+	<li class="dropdown">
+		<a href="artifacts.html">規範文件<b class="caret">
+			</b>
+		</a>
+		<ul class="dropdown-menu">
+			<li>
+				<a href="capabilitystatements.html">能力聲明</a>
+			</li>
+			<li>
+				<a href="searchparameters-and-operation.html">查詢參數及操作定義</a>
+			</li>
+			<li>
+				<a href="models.html">邏輯模型</a>
+			</li>
+			<li>
+				<a href="profiles-and-extensions.html">FHIR Profiles及Extensions</a>
+			</li>
+			<li>
+				<a href="terminologies.html">專門術語</a>
+			</li>
+		</ul>
+	</li>
+  <li><a href="examples.html">範例</a></li>
+  <li><a href="downloads.html">結構定義與範例檔下載</a></li>
+  <li><a href="security.html">安全性</a></li>
+  <li><a href="TWCDI.html">TWCDI</a></li>
+  <li><a href="validates.html">驗證教學</a></li>
+</ul>      
+
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          
+  <li><a href="index.html"><b>Home</b></a></li>
+
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">This page is part of the 臺灣核心實作指引(TW Core IG) (v1.0.0: Releases) based on <a data-no-external="true" href="http://hl7.org/fhir/R4">FHIR (HL7® FHIR® Standard) R4</a>. This is the current published version.  For a full list of available versions, see the <a data-no-external="true" href="https://twcore.mohw.gov.tw/ig/twcore/history.html">Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>邏輯模型</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div>
+<!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown.-->
+</div>
+<p>以下為臺灣核心實作指引(TW Core IG)所有的邏輯模型。</p>
+
+<tr><td><a href="StructureDefinition-TWAllergyIntolerance.html">臺灣核心-過敏或不耐症(TW Core AllergyIntolerance) 之資料模型</a> </td><td><p>臺灣核心-過敏或不耐症(TW Core AllergyIntolerance) 之資料模型</p>
+</td></tr>
+<tr><td><a href="StructureDefinition-TWBundle.html">臺灣核心-資料交換基本單位(TW Core Bundle) 之資料模型</a> </td><td><p>臺灣核心-資料交換基本單位(TW Core Bundle) 之資料模型</p>
+</td></tr>
+<tr><td><a href="StructureDefinition-TWComposition.html">臺灣核心-臨床文件架構(TW Core Composition) 之資料模型</a> </td><td><p>臺灣核心-臨床文件架構(TW Core Composition) 之資料模型</p>
+</td></tr>
+<tr><td><a href="StructureDefinition-TWCondition.html">臺灣核心-病情、問題或診斷(TW Core Condition) 之資料模型</a> </td><td><p>臺灣核心-病情、問題或診斷(TW Core Condition) 之資料模型</p>
+</td></tr>
+<tr><td><a href="StructureDefinition-TWDiagnosticReport.html">臺灣核心-診斷報告(TW Core DiagnosticReport) 之資料模型</a> </td><td><p>臺灣核心-診斷報告(TW Core DiagnosticReport) 之資料模型</p>
+</td></tr>
+<tr><td><a href="StructureDefinition-TWDocumentReference.html">臺灣核心-文件參照(TW Core DocumentReference) 之資料模型</a> </td><td><p>臺灣核心-文件參照(TW Core DocumentReference) 之資料模型</p>
+</td></tr>
+<tr><td><a href="StructureDefinition-TWEncounter.html">臺灣核心-就醫事件(TW Core Encounter) 之資料模型</a> </td><td><p>臺灣核心-就醫事件(TW Core Encounter) 之資料模型</p>
+</td></tr>
+<tr><td><a href="StructureDefinition-TWImagingStudy.html">臺灣核心-影像檢查(TW Core ImagingStudy) 之資料模型</a> </td><td><p>臺灣核心-影像檢查(TW Core ImagingStudy) 之資料模型</p>
+</td></tr>
+<tr><td><a href="StructureDefinition-TWLocation.html">臺灣核心-地點(TW Core Location) 之資料模型</a> </td><td><p>臺灣核心-地點(TW Core Location) 之資料模型</p>
+</td></tr>
+<tr><td><a href="StructureDefinition-TWMedia.html">臺灣核心-多媒體(TW Core Media) 之資料模型</a> </td><td><p>臺灣核心-多媒體(TW Core Media) 之資料模型</p>
+</td></tr>
+<tr><td><a href="StructureDefinition-TWMedication.html">臺灣核心-藥品(TW Core Medication) 之資料模型</a> </td><td><p>臺灣核心-藥品(TW Core Medication) 之資料模型</p>
+</td></tr>
+<tr><td><a href="StructureDefinition-TWMedicationDispense.html">臺灣核心-配藥或藥品調劑(TW Core MedicationDispense) 之資料模型</a> </td><td><p>臺灣核心-配藥或藥品調劑(TW Core MedicationDispense) 之資料模型</p>
+</td></tr>
+<tr><td><a href="StructureDefinition-TWMedicationRequest.html">臺灣核心-藥品請求(TW Core MedicationRequest) 之資料模型</a> </td><td><p>臺灣核心-藥品請求(TW Core MedicationRequest) 之資料模型</p>
+</td></tr>
+<tr><td><a href="StructureDefinition-TWMedicationStatement.html">臺灣核心-用藥聲明(TW Core  MedicationStatement) 之資料模型</a> </td><td><p>臺灣核心-用藥聲明(TW Core  MedicationStatement) 之資料模型</p>
+</td></tr>
+<tr><td><a href="StructureDefinition-TWMessageHeader.html">臺灣核心-訊息表頭(TW Core MessageHeader) 之資料模型</a> </td><td><p>臺灣核心-訊息表頭(TW Core MessageHeader) 之資料模型</p>
+</td></tr>
+<tr><td><a href="StructureDefinition-TWObservation.html">臺灣核心-檢驗檢查(TW Core Observation) 之資料模型</a> </td><td><p>臺灣核心-檢驗檢查(TW Core Observation) 之資料模型</p>
+</td></tr>
+<tr><td><a href="StructureDefinition-TWOrganization.html">臺灣核心-機構(TW Core Organization)之資料模型</a> </td><td><p>臺灣核心-機構(TW Core Organization)之資料模型</p>
+</td></tr>
+<tr><td><a href="StructureDefinition-TWPatient.html">臺灣核心-病人(TW Core Patient)之資料模型</a> </td><td><p>臺灣核心-病人(TW Core Patient)之資料模型</p>
+</td></tr>
+<tr><td><a href="StructureDefinition-TWPractitioner.html">臺灣核心-健康照護服務提供者(TW Core Practitioner)之資料模型</a> </td><td><p>臺灣核心-健康照護服務提供者(TW Core Practitioner)之資料模型</p>
+</td></tr>
+<tr><td><a href="StructureDefinition-TWPractitionerRole.html">臺灣核心-健康照護服務提供者角色(TW Core PractitionerRole) 之資料模型</a> </td><td><p>臺灣核心-健康照護服務提供者角色(TW Core PractitionerRole) 之資料模型</p>
+</td></tr>
+<tr><td><a href="StructureDefinition-TWProcedure.html">臺灣核心-處置或手術(TW Core Procedure)之資料模型</a> </td><td><p>臺灣核心-處置或手術(TW Core Procedure)之資料模型</p>
+</td></tr>
+<tr><td><a href="StructureDefinition-TWSpecimen.html">臺灣核心-檢體(TW Core Specimen) 之資料模型</a> </td><td><p>臺灣核心-檢體(TW Core Specimen) 之資料模型</p>
+</td></tr>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mohw.gov.tw/">衛生福利部</a>.  Package tw.gov.mohw.twcore#1.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Wed, Dec 10, 2025 09:20+0000">2025-12-10</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="qa.html">QA Report</a>
+                 
+                
+| <a style="color: #81BEF7" target="_blank" href="https://twcore.mohw.gov.tw/ig/twcore/history.html">Version History</a> |
+                 <!--<a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <a style="color: #81BEF7" href="todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="https://emr.mohw.gov.tw/myemr/Html/Contact">聯絡我們</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

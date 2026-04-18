@@ -1,0 +1,79 @@
+{
+  "resourceType": "RelatedPerson",
+  "id": "relatedperson-001",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/RelatedPerson"
+    ]
+  },
+  "patient": {
+    "reference": "Patient/patient-001",
+    "display": "王小明"
+  },
+  "relationship": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+          "code": "MTH",
+          "display": "mother"
+        },
+        {
+          "system": "http://snomed.info/sct",
+          "code": "72705000",
+          "display": "Mother"
+        }
+      ],
+      "text": "母親"
+    }
+  ],
+  "name": [
+    {
+      "use": "official",
+      "family": "王",
+      "given": [
+        "媽媽"
+      ],
+      "text": "王媽媽"
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "+886912345678",
+      "use": "mobile"
+    },
+    {
+      "system": "other",
+      "value": "U1234567890abcdef1234567890abcdef",
+      "use": "mobile",
+      "extension": [
+        {
+          "url": "http://twcore.mohw.gov.tw/ig/twcore/StructureDefinition/tw-core-contact-point-line",
+          "valueString": "U1234567890abcdef1234567890abcdef"
+        }
+      ]
+    }
+  ],
+  "address": [
+    {
+      "use": "home",
+      "type": "both",
+      "line": [
+        "台北市信義區信義路五段7號"
+      ],
+      "city": "台北市",
+      "district": "信義區",
+      "postalCode": "110",
+      "country": "TW"
+    }
+  ],
+  "gender": "female",
+  "extension": [
+    {
+      "url": "http://twcore.mohw.gov.tw/ig/twcore/StructureDefinition/tw-core-contact-point-line",
+      "valueString": "U1234567890abcdef1234567890abcdef"
+    }
+  ]
+}
+

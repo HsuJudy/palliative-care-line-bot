@@ -1,0 +1,125 @@
+{
+  "resourceType": "Patient",
+  "id": "patient-002",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient",
+      "https://twcore.hl7.org.tw/ig/twcore/StructureDefinition-tw-core-patient.html"
+    ],
+    "lastUpdated": "2024-01-20T14:00:00+08:00"
+  },
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p><b>Patient:</b> 林淑華 (Lin, Shu-Hua)</p><p><b>Gender:</b> Female</p><p><b>Birth Date:</b> 1948-07-15</p><p><b>Deceased:</b> 2024-01-18T22:30:00+08:00</p></div>"
+  },
+  "identifier": [
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+            "code": "MR",
+            "display": "Medical Record Number"
+          }
+        ]
+      },
+      "system": "https://hospital.example.org/mrn",
+      "value": "MRN-2023-005678"
+    },
+    {
+      "use": "official",
+      "extension": [
+        {
+          "url": "https://twcore.hl7.org.tw/ig/twcore/StructureDefinition-tw-core-national-id.html",
+          "valueIdentifier": {
+            "system": "https://www.moi.gov.tw/",
+            "value": "F234567890"
+          }
+        }
+      ],
+      "system": "https://www.moi.gov.tw/",
+      "value": "F234567890"
+    }
+  ],
+  "active": false,
+  "name": [
+    {
+      "use": "official",
+      "family": "林",
+      "given": [
+        "淑華"
+      ],
+      "text": "林淑華",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/iso21090-EN-representation",
+          "valueCode": "IDE"
+        }
+      ]
+    },
+    {
+      "use": "usual",
+      "family": "Lin",
+      "given": [
+        "Shu-Hua"
+      ],
+      "text": "Shu-Hua Lin",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/iso21090-EN-representation",
+          "valueCode": "ABC"
+        }
+      ]
+    }
+  ],
+  "telecom": [],
+  "gender": "female",
+  "birthDate": "1948-07-15",
+  "deceasedDateTime": "2024-01-18T22:30:00+08:00",
+  "address": [
+    {
+      "use": "home",
+      "type": "both",
+      "line": [
+        "50號",
+        "中正路一段"
+      ],
+      "city": "新北市",
+      "district": "板橋區",
+      "postalCode": "220",
+      "country": "TW",
+      "extension": [
+        {
+          "url": "https://twcore.hl7.org.tw/ig/twcore/StructureDefinition-tw-core-address.html",
+          "extension": [
+            {
+              "url": "county",
+              "valueCode": "新北市"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "maritalStatus": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus",
+        "code": "W",
+        "display": "Widowed"
+      }
+    ],
+    "text": "寡居"
+  },
+  "generalPractitioner": [
+    {
+      "reference": "Practitioner/practitioner-002",
+      "display": "李醫師 (Dr. Li)"
+    }
+  ],
+  "managingOrganization": {
+    "reference": "Organization/org-hospital-002",
+    "display": "新光醫院"
+  }
+}

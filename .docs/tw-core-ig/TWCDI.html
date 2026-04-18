@@ -1,0 +1,1491 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>TWCDI - 臺灣核心實作指引(TW Core IG) v1.0.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/ig.css" rel="stylesheet"/>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="apple-touch-icon-precomposed" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"10"}
+    h3,h4,h5,h6{--heading-prefix:"10"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <div id="hl7-nav">
+  <a id="hl7-logo" no-external="true" href="index.html">
+    <img height="60" alt="TW" src="assets/images/logo-header.png"
+      style="padding-bottom: 10px;" />
+  </a>
+</div>
+<div id="hl7-search">
+  <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR"
+      src="assets/images/search.png" /></a>
+</div>
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">臺灣核心實作指引(TW Core IG)</span>
+            <br/>
+            <span style="display:inline-block;">1.0.0 - STU 1.0.0
+  <img alt="Taiwan flag" src="assets/images/tw.svg" height="16" title="Taiwan"/>
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li><a href="index.html">應用說明</a></li>
+  <li><a href="toc.html">目錄</a></li>
+	<li class="dropdown">
+		<a href="artifacts.html">規範文件<b class="caret">
+			</b>
+		</a>
+		<ul class="dropdown-menu">
+			<li>
+				<a href="capabilitystatements.html">能力聲明</a>
+			</li>
+			<li>
+				<a href="searchparameters-and-operation.html">查詢參數及操作定義</a>
+			</li>
+			<li>
+				<a href="models.html">邏輯模型</a>
+			</li>
+			<li>
+				<a href="profiles-and-extensions.html">FHIR Profiles及Extensions</a>
+			</li>
+			<li>
+				<a href="terminologies.html">專門術語</a>
+			</li>
+		</ul>
+	</li>
+  <li><a href="examples.html">範例</a></li>
+  <li><a href="downloads.html">結構定義與範例檔下載</a></li>
+  <li><a href="security.html">安全性</a></li>
+  <li><a href="TWCDI.html">TWCDI</a></li>
+  <li><a href="validates.html">驗證教學</a></li>
+</ul>      
+
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          
+  <li><a href="index.html"><b>Home</b></a></li>
+
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">This page is part of the 臺灣核心實作指引(TW Core IG) (v1.0.0: Releases) based on <a data-no-external="true" href="http://hl7.org/fhir/R4">FHIR (HL7® FHIR® Standard) R4</a>. This is the current published version.  For a full list of available versions, see the <a data-no-external="true" href="https://twcore.mohw.gov.tw/ig/twcore/history.html">Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>TWCDI</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div>
+<!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown.-->
+</div>
+<style>
+  table {
+    border: 1.5px solid #d1d9e0;
+    border-collapse: collapse;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+  th, td {
+    border: 1px solid #d1d9e0;
+    padding: 10px;
+    text-align: left;
+  }
+  th {
+    background-color: #f6f8fa;
+  }
+  td:first-child {
+    width: 500px;
+  }
+
+</style>
+
+<h3 id="twcdi資料元素與tw-core-profiles之對應關係與使用"><strong>TWCDI資料元素與TW Core Profiles之對應關係與使用</strong></h3>
+
+<p>TW Core IG會定期更新實作指引，以滿足後續的台灣核心資料(TWCDI)互通性應用需求。TWCDI和TW Core是互補的存在，TWCDI定義核心共通資料需求，TW Core則提供基於FHIR的Profile(設定檔)結構規範，以滿足臨床實作要求。</p>
+
+<ul>
+  <li>TWCDI資料類別和元素名稱可能與TW Core Profile (設定檔)名稱和元素名稱不同。</li>
+  <li>並非每個TWCDI資料類別和元素都對應到單一TW Core Profile (設定檔)。</li>
+  <li>TW Core Profile中的欄位資料不會完全對應到TWCDI資料類別和元素，因為TW Core的用途更為廣泛，並且需要額外的TW Core欄位資料來實現FHIR的實作。</li>
+</ul>
+
+<h4 id="與接觸某種物質相關的有害或不良的生理反應"><strong>與接觸某種物質相關的有害或不良的生理反應：</strong></h4>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left">
+        <strong>Allergies and Intolerances（過敏和不耐受）</strong>
+      </th>
+      <th align="left">
+        <a href="StructureDefinition-AllergyIntolerance-twcore.html">臺灣核心-過敏或不耐症（TW Core AllergyIntolerance）</a>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">- Substance （Medication）</td>
+      <td align="left">
+        <a href="StructureDefinition-AllergyIntolerance-twcore.html">臺灣核心-過敏或不耐症（TW Core AllergyIntolerance）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Substance （Drug Class）</td>
+      <td align="left">
+        <a href="StructureDefinition-AllergyIntolerance-twcore.html">臺灣核心-過敏或不耐症（TW Core AllergyIntolerance）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Substance （Non-Medication）</td>
+      <td align="left">
+        <a href="StructureDefinition-AllergyIntolerance-twcore.html">臺灣核心-過敏或不耐症（TW Core AllergyIntolerance）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Reaction</td>
+      <td align="left">
+        <a href="StructureDefinition-AllergyIntolerance-twcore.html">臺灣核心-過敏或不耐症（TW Core AllergyIntolerance）</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="有關參與或預計參與患者護理的人員資訊"><strong>有關參與或預計參與患者護理的人員資訊：</strong></h4>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left"><strong>Care Team Members</strong></th>
+      <th align="left">
+        <a href="StructureDefinition-CareTeam-twcore.html">臺灣核心-照護團隊（TW Core CareTeam）</a>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">- Name</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-Practitioner-twcore.html">臺灣核心-健康照護服務提供者（TW Core Practitioner）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Patient-twcore.html">臺灣核心-病人（TW Core Patient）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-RelatedPerson-twcore.html">臺灣核心-相關人士（TW Core RelatedPerson）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Identifier</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-Practitioner-twcore.html">臺灣核心-健康照護服務提供者（TW Core Practitioner）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Patient-twcore.html">臺灣核心-病人（TW Core Patient）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Location</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-PractitionerRole-twcore.html">臺灣核心-健康照護服務提供者角色（TW Core PractitionerRole）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Practitioner-twcore.html">臺灣核心-健康照護服務提供者（TW Core Practitioner）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Patient-twcore.html">臺灣核心-病人（TW Core Patient）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-RelatedPerson-twcore.html">臺灣核心-相關人士（TW Core RelatedPerson）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Telecom</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-PractitionerRole-twcore.html">臺灣核心-健康照護服務提供者角色（TW Core PractitionerRole）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Practitioner-twcore.html">臺灣核心-健康照護服務提供者（TW Core Practitioner）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Patient-twcore.html">臺灣核心-病人（TW Core Patient）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-RelatedPerson-twcore.html">臺灣核心-相關人士（TW Core RelatedPerson）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Role</td>
+      <td align="left">
+        <a href="StructureDefinition-CareTeam-twcore.html">臺灣核心-照護團隊（TW Core CareTeam）</a>
+      </td>
+    </tr>
+     <tr>
+      <td align="left">- Organization</td>
+      <td align="left">
+        <a href="StructureDefinition-Organization-hosp-twcore.html">臺灣核心-醫事機構（TW Core Organization Hospital Department）</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="患者臨床資料描述"><strong>患者臨床資料描述：</strong></h4>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left"><strong>Clinical Notes</strong></th>
+      <th align="left">
+        <p>
+          <a href="StructureDefinition-DocumentReference-twcore.html">臺灣核心-文件參照（TW Core DocumentReference）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-DiagnosticReport-twcore.html">臺灣核心-診斷報告（TW Core DiagnosticReport）</a>
+        </p>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">- Consultation Note</td>
+      <td align="left">
+        <a href="StructureDefinition-DocumentReference-twcore.html">臺灣核心-文件參照（TW Core DocumentReference）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Discharge Summary Note</td>
+      <td align="left">
+        <a href="StructureDefinition-DocumentReference-twcore.html">臺灣核心-文件參照（TW Core DocumentReference）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- History &amp; Physical</td>
+      <td align="left">
+        <a href="StructureDefinition-DocumentReference-twcore.html">臺灣核心-文件參照（TW Core DocumentReference）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Imaging Narrative</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-DocumentReference-twcore.html">臺灣核心-文件參照（TW Core DocumentReference）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-DiagnosticReport-twcore.html">臺灣核心-診斷報告（TW Core DiagnosticReport）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Procedure Note</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-DocumentReference-twcore.html">臺灣核心-文件參照（TW Core DocumentReference）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-DiagnosticReport-twcore.html">臺灣核心-診斷報告（TW Core DiagnosticReport）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Progress Note</td>
+      <td align="left">
+        <a href="StructureDefinition-DocumentReference-twcore.html">臺灣核心-文件參照（TW Core DocumentReference）</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="進行非影像和非實驗室測試得出針對患者的結構化或非結構化結果以促進病情的診斷和管理"><strong>進行非影像和非實驗室測試，得出針對患者的結構化或非結構化結果，以促進病情的診斷和管理：</strong></h4>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left"><strong>Clinical Tests</strong></th>
+      <th align="left">
+        <p>
+          <a href="StructureDefinition-Observation-laboratoryResult-twcore.html">臺灣核心-實驗室檢驗檢查（TW Core Observation Laboratory Result）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-DiagnosticReport-twcore.html">臺灣核心-診斷報告（TW Core DiagnosticReport）</a>
+        </p>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">- Clinical Test</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-Observation-laboratoryResult-twcore.html">臺灣核心-實驗室檢驗檢查（TW Core Observation Laboratory Result）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-DiagnosticReport-twcore.html">臺灣核心-診斷報告（TW Core DiagnosticReport）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Clinical Test Result/Report</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-Observation-laboratoryResult-twcore.html">臺灣核心-實驗室檢驗檢查（TW Core Observation Laboratory Result）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-DiagnosticReport-twcore.html">臺灣核心-診斷報告（TW Core DiagnosticReport）</a>
+        </p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="產生需要具有資格的專業人士解讀的醫學影像測試"><strong>產生需要具有資格的專業人士解讀的醫學影像測試：</strong></h4>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left"><strong>Diagnostic Imaging</strong></th>
+      <th align="left">
+        <p>
+          <a href="StructureDefinition-Observation-clinical-result-twcore.html">臺灣核心-臨床檢驗檢查（TW Core Observation Clinical Result）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-DiagnosticReport-twcore.html">臺灣核心-診斷報告（TW Core DiagnosticReport）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-ImagingStudy-twcore.html">臺灣核心-影像檢查（TW Core ImagingStudy）</a>
+        </p>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">- Diagnostic Imaging Test</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-Observation-clinical-result-twcore.html">臺灣核心-臨床檢驗檢查（TW Core Observation Clinical Result）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-DiagnosticReport-twcore.html">臺灣核心-診斷報告（TW Core DiagnosticReport）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-ImagingStudy-twcore.html">臺灣核心-影像檢查（TW Core ImagingStudy）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Diagnostic Imaging Result/Report</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-Observation-clinical-result-twcore.html">臺灣核心-臨床檢驗檢查（TW Core Observation Clinical Result）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-DiagnosticReport-twcore.html">臺灣核心-診斷報告（TW Core DiagnosticReport）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-ImagingStudy-twcore.html">臺灣核心-影像檢查（TW Core ImagingStudy）</a>
+        </p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="與醫療保健提供者和患者之間的互動相關的資訊"><strong>與醫療保健提供者和患者之間的互動相關的資訊：</strong></h4>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left"><strong>Encounter</strong></th>
+      <th align="left">
+        <a href="StructureDefinition-Encounter-twcore.html">臺灣核心-就醫事件（TW Core Encounter）</a>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">- Identifier</td>
+      <td align="left">
+        <a href="StructureDefinition-Encounter-twcore.html">臺灣核心-就醫事件（TW Core Encounter）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Type</td>
+      <td align="left">
+        <a href="StructureDefinition-Encounter-twcore.html">臺灣核心-就醫事件（TW Core Encounter）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Diagnosis</td>
+      <td align="left">
+        <a href="StructureDefinition-Condition-twcore.html">臺灣核心-病情、問題或診斷（TW Core Condition）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Time</td>
+      <td align="left">
+        <a href="StructureDefinition-Encounter-twcore.html">臺灣核心-就醫事件（TW Core Encounter）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Location</td>
+      <td align="left">
+        <a href="StructureDefinition-Encounter-twcore.html">臺灣核心-就醫事件（TW Core Encounter）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Disposition</td>
+      <td align="left">
+        <a href="StructureDefinition-Encounter-twcore.html">臺灣核心-就醫事件（TW Core Encounter）</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="可用服務或資源的實體位置"><strong>可用服務或資源的實體位置：</strong></h4>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left"><strong>Facility Information</strong></th>
+      <th align="left">
+        <a href="StructureDefinition-Location-twcore.html">臺灣核心-地點（TW Core Location）</a>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">- Identifier</td>
+      <td align="left">
+        <a href="StructureDefinition-Location-twcore.html">臺灣核心-地點（TW Core Location）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Type</td>
+      <td align="left">
+        <a href="StructureDefinition-Location-twcore.html">臺灣核心-地點（TW Core Location）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Name</td>
+      <td align="left">
+        <a href="StructureDefinition-Location-twcore.html">臺灣核心-地點（TW Core Location）</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="目標"><strong>目標：</strong></h4>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left"><strong>Goals and Preferences</strong></th>
+      <th align="left">
+        <a href="StructureDefinition-Goal-twcore.html">臺灣核心-目標（TW Core Goal）</a>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">- Patient Goals</td>
+      <td align="left">
+        <a href="StructureDefinition-Goal-twcore.html">臺灣核心-目標（TW Core Goal）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- SDOH Goals</td>
+      <td align="left">
+        <a href="StructureDefinition-Goal-twcore.html">臺灣核心-目標（TW Core Goal）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Treatment Intervention Preference</td>
+      <td align="left">
+        <a href="StructureDefinition-Observation-treatment-intervention-preference-twcore.html">臺灣核心-病人治療偏好註記（TW Core Observation Treatment Intervention
+          Preference）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Care Experience Preference</td>
+      <td align="left">
+        <a href="StructureDefinition-Observation-careExperiencePreference-twcore.html">臺灣核心-病人照護偏好註記（TW Core Observation Care Experience
+          Preference）</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="與個人醫療保險範圍相關的資料"><strong>與個人醫療保險範圍相關的資料：</strong></h4>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left"><strong>Health Insurance Information</strong></th>
+      <th align="left">
+        <p>
+          <a href="StructureDefinition-Coverage-twcore.html">臺灣核心-給付範圍（TW Core Coverage）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Organization-twcore.html">臺灣核心-機構（TW Core Organization）</a>
+        </p>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">- Coverage Status</td>
+      <td align="left">
+        <a href="StructureDefinition-Coverage-twcore.html">臺灣核心-給付範圍（TW Core Coverage）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Coverage Type</td>
+      <td align="left">
+        <a href="StructureDefinition-Coverage-twcore.html">臺灣核心-給付範圍（TW Core Coverage）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Relationship to Subscriber</td>
+      <td align="left">
+        <a href="StructureDefinition-Coverage-twcore.html">臺灣核心-給付範圍（TW Core Coverage）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Member Identifier</td>
+      <td align="left">
+        <a href="StructureDefinition-Coverage-twcore.html">臺灣核心-給付範圍（TW Core Coverage）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Subscriber Identifier</td>
+      <td align="left">
+        <a href="StructureDefinition-Coverage-twcore.html">臺灣核心-給付範圍（TW Core Coverage）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Group Number</td>
+      <td align="left">
+        <a href="StructureDefinition-Coverage-twcore.html">臺灣核心-給付範圍（TW Core Coverage）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Payer Identifier</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-Coverage-twcore.html">臺灣核心-給付範圍（TW Core Coverage）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Organization-twcore.html">臺灣核心-機構（TW Core Organization</a>
+        </p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="對患者患者家屬或患者的醫療保健提供者感興趣重要性或擔憂的健康相關問題進行評估以識別需求問題或狀況"><strong>對患者、患者家屬或患者的醫療保健提供者感興趣、重要性或擔憂的健康相關問題進行評估，以識別需求、問題或狀況：</strong></h4>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left"><strong>Health Status Assessments</strong></th>
+      <th align="left">
+        <p>
+          <a href="StructureDefinition-Observation-simple-twcore.html">臺灣核心-通用檢驗檢查（TW Core Simple Observation）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Condition-twcore.html">臺灣核心-病情、問題或診斷（TW Core Condition）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Observation-screening-assessment-twcore.html">臺灣核心-健康狀態篩檢與評估（TW Core Observation Screening
+            Assessment）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-QuestionnaireResponse-twcore.html">臺灣核心-問卷題目回覆（TW Core QuestionnaireResponse）</a>
+        </p>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">- Health Concerns</td>
+      <td align="left">
+        <a href="StructureDefinition-Condition-twcore.html">臺灣核心-病情、問題或診斷（TW Core Condition）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Functional Status</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-Observation-simple-twcore.html">臺灣核心-通用檢驗檢查（TW Core Simple Observation）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Condition-twcore.html">臺灣核心-病情、問題或診斷（TW Core Condition）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Observation-screening-assessment-twcore.html">臺灣核心-健康狀態篩檢與評估（TW Core Observation Screening
+            Assessment）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-QuestionnaireResponse-twcore.html">臺灣核心-問卷題目回覆（TW Core QuestionnaireResponse）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Disability Status</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-Observation-simple-twcore.html">臺灣核心-通用檢驗檢查（TW Core Simple Observation）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Condition-twcore.html">臺灣核心-病情、問題或診斷（TW Core Condition）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Observation-screening-assessment-twcore.html">臺灣核心-健康狀態篩檢與評估（TW Core Observation Screening
+            Assessment）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-QuestionnaireResponse-twcore.html">臺灣核心-問卷題目回覆（TW Core QuestionnaireResponse）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Mental/Cognitive Status</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-Observation-simple-twcore.html">臺灣核心-通用檢驗檢查（TW Core Simple Observation）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Condition-twcore.html">臺灣核心-病情、問題或診斷（TW Core Condition）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Observation-screening-assessment-twcore.html">臺灣核心-健康狀態篩檢與評估（TW Core Observation Screening
+            Assessment）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-QuestionnaireResponse-twcore.html">臺灣核心-問卷題目回覆（TW Core QuestionnaireResponse）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Pregnancy Status</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-Observation-pregnancy-status-twcore.html">臺灣核心-妊娠狀態（TW Core Observation Pregnancy Status）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Observation-pregnancy-intent-twcore.html">臺灣核心-妊娠計畫（TW Core Observation Pregnancy Intent）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Alcohol Use</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-Observation-simple-twcore.html">臺灣核心-通用檢驗檢查（TW Core Simple Observation）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Condition-twcore.html">臺灣核心-病情、問題或診斷（TW Core Condition）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Observation-screening-assessment-twcore.html">臺灣核心-健康狀態篩檢與評估（TW Core Observation Screening
+            Assessment）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-QuestionnaireResponse-twcore.html">臺灣核心-問卷題目回覆（TW Core QuestionnaireResponse）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Substance Use</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-Observation-simple-twcore.html">臺灣核心-通用檢驗檢查（TW Core Simple Observation）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Condition-twcore.html">臺灣核心-病情、問題或診斷（TW Core Condition）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Observation-screening-assessment-twcore.html">臺灣核心-健康狀態篩檢與評估（TW Core Observation Screening
+            Assessment）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-QuestionnaireResponse-twcore.html">臺灣核心-問卷題目回覆（TW Core QuestionnaireResponse）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Physical Activity</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-Observation-simple-twcore.html">臺灣核心-通用檢驗檢查（TW Core Simple Observation）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Condition-twcore.html">臺灣核心-病情、問題或診斷（TW Core Condition）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Observation-screening-assessment-twcore.html">臺灣核心-健康狀態篩檢與評估（TW Core Observation Screening
+            Assessment）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-QuestionnaireResponse-twcore.html">臺灣核心-問卷題目回覆（TW Core QuestionnaireResponse）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- SDOH Assessment</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-Observation-simple-twcore.html">臺灣核心-通用檢驗檢查（TW Core Simple Observation）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Condition-twcore.html">臺灣核心-病情、問題或診斷（TW Core Condition）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Observation-screening-assessment-twcore.html">臺灣核心-健康狀態篩檢與評估（TW Core Observation Screening
+            Assessment）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-QuestionnaireResponse-twcore.html">臺灣核心-問卷題目回覆（TW Core QuestionnaireResponse）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Smoking Status</td>
+      <td align="left">
+        <a href="StructureDefinition-Observation-smoking-status-twcore.html">臺灣核心-吸菸狀態（TW Core Smoking Status Observation）</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="疫苗接種記錄"><strong>疫苗接種記錄：</strong></h4>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left" style="width: 500px"><strong>Immunizations</strong></th>
+      <th align="left">
+        <a href="StructureDefinition-Immunization-twcore.html">臺灣核心-疫苗接種（TW Core Immunization）</a>
+      </th>
+    </tr>
+  </thead>
+</table>
+
+<h4 id="用於醫療目的的儀器機器器具植入物軟體或其他物品"><strong>用於醫療目的的儀器、機器、器具、植入物、軟體或其他物品：</strong></h4>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left"><strong>Medical Devices</strong></th>
+      <th align="left">
+        <a href="StructureDefinition-Device-twcore.html">臺灣核心-植入式裝置（TW Core Implantable Device）</a>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">
+        - Unique Device Identifier（s） for a Patient&#39;s Implantable Device（s）
+      </td>
+      <td align="left">
+        <a href="StructureDefinition-Device-twcore.html">臺灣核心-植入式裝置（TW Core Implantable Device）</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="分析臨床樣本以獲得有關患者健康的資訊"><strong>分析臨床樣本以獲得有關患者健康的資訊：</strong></h4>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left"><strong>Laboratory</strong></th>
+      <th align="left">
+        <p>
+          <a href="StructureDefinition-Observation-laboratoryResult-twcore.html">臺灣核心-實驗室檢驗檢查（TW Core Observation Laboratory Result）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-DiagnosticReport-twcore.html">臺灣核心-診斷報告（TW Core DiagnosticReport）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Specimen-twcore.html">臺灣核心-檢體（TW Core Specimen）</a>
+        </p>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">- Tests</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-Observation-laboratoryResult-twcore.html">臺灣核心-實驗室檢驗檢查（TW Core Observation Laboratory Result）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-DiagnosticReport-twcore.html">臺灣核心-診斷報告（TW Core DiagnosticReport）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Values/Results</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-Observation-laboratoryResult-twcore.html">臺灣核心-實驗室檢驗檢查（TW Core Observation Laboratory Result）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-DiagnosticReport-twcore.html">臺灣核心-診斷報告（TW Core DiagnosticReport）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Specimen Type</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-Observation-laboratoryResult-twcore.html">臺灣核心-實驗室檢驗檢查（TW Core Observation Laboratory Result）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Specimen-twcore.html">臺灣核心-檢體（TW Core Specimen）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Result Status</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-Observation-laboratoryResult-twcore.html">臺灣核心-實驗室檢驗檢查（TW Core Observation Laboratory Result）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-DiagnosticReport-twcore.html">臺灣核心-診斷報告（TW Core DiagnosticReport）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Result Unit of Measure</td>
+      <td align="left">
+        <a href="StructureDefinition-Observation-laboratoryResult-twcore.html">臺灣核心-實驗室檢驗檢查（TW Core Observation Laboratory Result）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Result Reference Range</td>
+      <td align="left">
+        <a href="StructureDefinition-Observation-laboratoryResult-twcore.html">臺灣核心-實驗室檢驗檢查（TW Core Observation Laboratory Result）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Result Interpretation</td>
+      <td align="left">
+        <a href="StructureDefinition-Observation-laboratoryResult-twcore.html">臺灣核心-實驗室檢驗檢查（TW Core Observation Laboratory Result）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Specimen Identifier</td>
+      <td align="left">
+        <a href="StructureDefinition-Specimen-twcore.html">臺灣核心-檢體（TW Core Specimen）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Specimen Source Site</td>
+      <td align="left">
+        <a href="StructureDefinition-Specimen-twcore.html">臺灣核心-檢體（TW Core Specimen）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Specimen Condition Acceptability</td>
+      <td align="left">
+        <a href="StructureDefinition-Specimen-twcore.html">臺灣核心-檢體（TW Core Specimen）</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="用於診斷治癒緩解治療或預防疾病的藥物"><strong>用於診斷、治癒、緩解、治療或預防疾病的藥物：</strong></h4>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left"><strong>Medications</strong></th>
+      <th align="left">
+        <p>
+          <a href="StructureDefinition-Medication-twcore.html">臺灣核心-藥品（TW Core Medication）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-MedicationRequest-twcore.html">臺灣核心-藥品請求（TW Core MedicationRequest）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-MedicationDispense-twcore.html">臺灣核心-配藥或藥品調劑（TW Core MedicationDispense）</a>
+        </p>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">- Medications</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-Medication-twcore.html">臺灣核心-藥品（TW Core Medication）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-MedicationRequest-twcore.html">臺灣核心-藥品請求（TW Core MedicationRequest）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Dose</td>
+      <td align="left">
+        <a href="StructureDefinition-MedicationRequest-twcore.html">臺灣核心-藥品請求（TW Core MedicationRequest）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Dose Unit of Measure</td>
+      <td align="left">
+        <a href="StructureDefinition-MedicationRequest-twcore.html">臺灣核心-藥品請求（TW Core MedicationRequest）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Indication</td>
+      <td align="left">
+        <a href="StructureDefinition-MedicationRequest-twcore.html">臺灣核心-藥品請求（TW Core MedicationRequest）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Medication Instructions</td>
+      <td align="left">
+        <a href="StructureDefinition-MedicationRequest-twcore.html">臺灣核心-藥品請求（TW Core MedicationRequest）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Medication Adherence</td>
+      <td align="left">
+        <a href="StructureDefinition-MedicationRequest-twcore.html">臺灣核心-藥品請求（TW Core MedicationRequest）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Fill Status</td>
+      <td align="left">
+        <a href="StructureDefinition-MedicationRequest-twcore.html">臺灣核心-藥品請求（TW Core MedicationRequest）</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="用於對個人進行分類以進行識別記錄匹配和其他目的的資料"><strong>用於對個人進行分類以進行識別、記錄匹配和其他目的的資料：</strong></h4>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left"><strong>Patient Demographics</strong></th>
+      <th align="left">
+        <p>
+          <a href="StructureDefinition-Patient-twcore.html">臺灣核心-病人（TW Core Patient）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Observation-sexual-orientation-twcore.html">臺灣核心-性傾向（TW Core Observation Sexual Orientation）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Observation-occupation-twcore.html">臺灣核心-職業（TW Core Observation Occupation）</a>
+        </p>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">- 完整中文姓名</td>
+      <td align="left">
+        <a href="StructureDefinition-Patient-twcore.html">臺灣核心-病人（TW Core Patient）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- First Name</td>
+      <td align="left">
+        <a href="StructureDefinition-Patient-twcore.html">臺灣核心-病人（TW Core Patient）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Last Name</td>
+      <td align="left">
+        <a href="StructureDefinition-Patient-twcore.html">臺灣核心-病人（TW Core Patient）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Previous Name</td>
+      <td align="left">
+        <a href="StructureDefinition-Patient-twcore.html">臺灣核心-病人（TW Core Patient）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- ID Card Number</td>
+      <td align="left">
+        <a href="StructureDefinition-Patient-twcore.html">臺灣核心-病人（TW Core Patient）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Sex</td>
+      <td align="left">
+        <a href="StructureDefinition-Patient-twcore.html">臺灣核心-病人（TW Core Patient）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Date of Birth</td>
+      <td align="left">
+        <a href="StructureDefinition-Patient-twcore.html">臺灣核心-病人（TW Core Patient）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Date of Death</td>
+      <td align="left">
+        <a href="StructureDefinition-Patient-twcore.html">臺灣核心-病人（TW Core Patient）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Race</td>
+      <td align="left">-</td>
+    </tr>
+    <tr>
+      <td align="left">- Address</td>
+      <td align="left">
+        <a href="StructureDefinition-Patient-twcore.html">臺灣核心-病人（TW Core Patient）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Previous Address</td>
+      <td align="left">
+        <a href="StructureDefinition-Patient-twcore.html">臺灣核心-病人（TW Core Patient）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Email</td>
+      <td align="left">
+        <a href="StructureDefinition-Patient-twcore.html">臺灣核心-病人（TW Core Patient）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Phone Number</td>
+      <td align="left">
+        <a href="StructureDefinition-Patient-twcore.html">臺灣核心-病人（TW Core Patient）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Related Person&#39;s Name</td>
+      <td align="left">
+        <a href="StructureDefinition-RelatedPerson-twcore.html">臺灣核心-相關人士（TW Core RelatedPerson）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Related Person&#39;s Relationship</td>
+      <td align="left">
+        <a href="StructureDefinition-RelatedPerson-twcore.html">臺灣核心-相關人士（TW Core RelatedPerson）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Occupation</td>
+      <td align="left">
+        <a href="StructureDefinition-Observation-occupation-twcore.html">臺灣核心-職業（TW Core Observation Occupation）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Occupation Industry</td>
+      <td align="left">
+        <a href="StructureDefinition-Observation-occupation-twcore.html">臺灣核心-職業（TW Core Observation Occupation）</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="針對患者治療的結論以及未來治療的建議規劃"><strong>針對患者治療的結論以及未來治療的建議/規劃：</strong></h4>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left"><strong>Patient Summary and Plan</strong></th>
+      <th align="left">
+        <a href="StructureDefinition-CarePlan-twcore.html">臺灣核心-照護計畫（TW Core CarePlan）</a>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">- Assessment and Plan of Treatment</td>
+      <td align="left">
+        <a href="StructureDefinition-CarePlan-twcore.html">臺灣核心-照護計畫（TW Core CarePlan）</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="診斷或就醫的原因"><strong>診斷或就醫的原因：</strong></h4>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left"><strong>Problems</strong></th>
+      <th align="left">
+        <a href="StructureDefinition-Condition-twcore.html">臺灣核心-病情、問題或診斷（TW Core Condition）</a>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">- Date of Resolution</td>
+      <td align="left">
+        <a href="StructureDefinition-Condition-twcore.html">臺灣核心-病情、問題或診斷（TW Core Condition）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Date of Diagnosis</td>
+      <td align="left">
+        <a href="StructureDefinition-Condition-twcore.html">臺灣核心-病情、問題或診斷（TW Core Condition）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- SDOH Problems/Health Concerns</td>
+      <td align="left">
+        <a href="StructureDefinition-Condition-twcore.html">臺灣核心-病情、問題或診斷（TW Core Condition）</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="作為提供護理的一部分為患者或在患者身上進行的相關處置"><strong>作為提供護理的一部分，為患者或在患者身上進行的相關處置：</strong></h4>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left"><strong>Procedures</strong></th>
+      <th align="left">
+        <p>
+          <a href="StructureDefinition-Procedure-twcore.html">臺灣核心-處置或手術（TW Core Procedure）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-ServiceRequest-twcore.html">臺灣核心-服務請求（TW Core ServiceRequest）</a>
+        </p>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">- Procedure</td>
+      <td align="left">
+        <a href="StructureDefinition-Procedure-twcore.html">臺灣核心-處置或手術（TW Core Procedure）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Performance Time</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-Procedure-twcore.html">臺灣核心-處置或手術（TW Core Procedure）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-DiagnosticReport-twcore.html">臺灣核心-診斷報告（TW Core DiagnosticReport）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Immunization-twcore.html">臺灣核心-疫苗接種（TW Core Immunization）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Reason for Referral</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-ServiceRequest-twcore.html">臺灣核心-服務請求（TW Core ServiceRequest）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Procedure-twcore.html">臺灣核心-處置或手術（TW Core Procedure）</a>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- SDOH Interventions</td>
+      <td align="left">
+        <p>
+          <a href="StructureDefinition-ServiceRequest-twcore.html">臺灣核心-服務請求（TW Core ServiceRequest）</a>
+        </p>
+        <p>
+          <a href="StructureDefinition-Procedure-twcore.html">臺灣核心-處置或手術（TW Core Procedure）</a>
+        </p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="元資料metadata或有關資料的額外資訊涉及資料創建者和創建時間電子數位簽章"><strong>元資料（metadata）或有關資料的額外資訊，涉及資料創建者和創建時間（電子/數位簽章）：</strong></h4>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left"><strong>Provenance</strong></th>
+      <th align="left">
+        <a href="StructureDefinition-Provenance-twcore.html">臺灣核心-出處（TW Core Provenance）</a>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">- Author Time Stamp</td>
+      <td align="left">
+        <a href="StructureDefinition-Provenance-twcore.html">臺灣核心-出處（TW Core Provenance）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Author Organization</td>
+      <td align="left">
+        <a href="StructureDefinition-Provenance-twcore.html">臺灣核心-出處（TW Core Provenance）</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="患者的生理測量顯示身體維持生命功能的狀態"><strong>患者的生理測量，顯示身體維持生命功能的狀態：</strong></h4>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left"><strong>Vital Signs</strong></th>
+      <th align="left">
+        <a href="StructureDefinition-Observation-vitalSigns-twcore.html">臺灣核心-生命體徵（TW Core Observation Vital Signs）</a>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">- Average Blood Pressure</td>
+      <td align="left">
+        <a href="StructureDefinition-Observation-averageBloodPressure-twcore.html">臺灣核心-平均血壓（TW Core Observation Average Blood Pressure）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Diastolic blood pressure</td>
+      <td align="left">
+        <a href="StructureDefinition-Observation-bloodPressure-twcore.html">臺灣核心-血壓（TW Core Observation Blood Pressure）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Systolic blood pressure</td>
+      <td align="left">
+        <a href="StructureDefinition-Observation-bloodPressure-twcore.html">臺灣核心-血壓（TW Core Observation Blood Pressure）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- ECG/EKG</td>
+      <td align="left">
+        <a href="StructureDefinition-Observation-ecg-twcore.html">臺灣核心-心電圖（TW Core Observation ECG）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Body height</td>
+      <td align="left">
+        <a href="StructureDefinition-Observation-body-height-twcore.html">臺灣核心-身高（TW Core Observation Body Height）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Body weight</td>
+      <td align="left">
+        <a href="StructureDefinition-Observation-body-temperature-twcore.html">臺灣核心-體溫（TW Core Observation Body Temperature）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Heart rate</td>
+      <td align="left">
+        <a href="StructureDefinition-Observation-heart-rate-twcore.html">臺灣核心-心率（TW Core Observation Heart Rate）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Respiratory rate</td>
+      <td align="left">
+        <a href="StructureDefinition-Observation-respiratory-rate-twcore.html">臺灣核心-呼吸速率（TW Core Observation Respiratory Rate）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Body temperature</td>
+      <td align="left">
+        <a href="StructureDefinition-Observation-body-temperature-twcore.html">臺灣核心-體溫（TW Core Observation Body Temperature）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Pulse oximetry</td>
+      <td align="left">
+        <a href="StructureDefinition-Observation-pulse-oximetry-twcore.html">臺灣核心-脈搏血氧飽和度（TW Core Observation Pulse Oximetry）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Inhaled oxygen concentration</td>
+      <td align="left">
+        <a href="StructureDefinition-Observation-pulse-oximetry-twcore.html">臺灣核心-脈搏血氧飽和度（TW Core Observation Pulse Oximetry）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- BMI Percentile （2-20 years old）</td>
+      <td align="left">
+        <a href="StructureDefinition-Observation-pediatric-bmi-age-twcore.html">臺灣核心-兒童及青少年身體質量指數（TW Core Pediatric BMI for Age
+          Observation）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">- Weight-for-length Percentile （Birth - 36 months）</td>
+      <td align="left">
+        <a href="StructureDefinition-Observation-pediatric-weight-height-twcore.html">臺灣核心-兒童生長曲線（TW Core Pediatric Weight for Height
+          Observation）</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="left">
+        - Occipital Frontal Head Circumference Percentile （Birth - 36 months）
+      </td>
+      <td align="left">
+        <a href="StructureDefinition-Observation-pediatric-head-circumference-twcore.html">臺灣核心-兒童頭圍百分位數（TW Core Observation Pediatric Head
+          Occipital Frontal Circumference Percentile）</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mohw.gov.tw/">衛生福利部</a>.  Package tw.gov.mohw.twcore#1.0.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Wed, Dec 10, 2025 09:20+0000">2025-12-10</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="qa.html">QA Report</a>
+                 
+                
+| <a style="color: #81BEF7" target="_blank" href="https://twcore.mohw.gov.tw/ig/twcore/history.html">Version History</a> |
+                 <!--<a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <a style="color: #81BEF7" href="todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="https://emr.mohw.gov.tw/myemr/Html/Contact">聯絡我們</a>
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

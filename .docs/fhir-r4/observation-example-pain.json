@@ -1,0 +1,82 @@
+{
+  "resourceType": "Observation",
+  "id": "pain-assessment-001",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Observation"
+    ]
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "vital-signs",
+          "display": "Vital Signs"
+        }
+      ],
+      "text": "生命徵象"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "72514-3",
+        "display": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "364840001",
+        "display": "Pain assessment"
+      }
+    ],
+    "text": "疼痛評估"
+  },
+  "subject": {
+    "reference": "Patient/patient-001",
+    "display": "王小明"
+  },
+  "effectiveDateTime": "2024-12-15T14:30:00+08:00",
+  "valueQuantity": {
+    "value": 6,
+    "unit": "分",
+    "system": "http://unitsofmeasure.org",
+    "code": "{score}"
+  },
+  "interpretation": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+          "code": "H",
+          "display": "High"
+        }
+      ],
+      "text": "中度至重度疼痛"
+    }
+  ],
+  "note": [
+    {
+      "text": "病患主訴右側肋骨處持續性疼痛，活動時加劇。已給予止痛藥物。"
+    }
+  ],
+  "performer": [
+    {
+      "reference": "Practitioner/practitioner-001",
+      "display": "李醫師"
+    }
+  ],
+  "method": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "273544004",
+        "display": "Verbal numeric rating scale"
+      }
+    ],
+    "text": "口述數字評分法 (0-10)"
+  }
+}
+
